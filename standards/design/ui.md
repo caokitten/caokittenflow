@@ -1,0 +1,1 @@
+Inspect rendered hierarchy, alignment, typography, spacing, contrast, consistency and overflow at relevant viewport sizes. Compare with project components. Apply [profile guidance](../../profiles/INDEX.md) separately. State which visuals were actually inspected.

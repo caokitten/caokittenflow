@@ -1,0 +1,1 @@
+Check correctness, error paths, naming and dead code. Flag comments whose removal loses no understanding. Preserve rationale, invariants, public contracts, license notices and tooling directives. Prefer clear code to explanatory repetition. Keep suggestions separate from defects.

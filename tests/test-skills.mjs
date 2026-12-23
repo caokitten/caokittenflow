@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
-import {adapters} from '../skills/ck-cross-review/scripts/subscription.mjs';
+import {adapters} from '../adapters/agents/subscription.mjs';
 const root=new URL('../',import.meta.url);
 const readme=readFileSync(new URL('README.md',root),'utf8');
 const names=readdirSync(new URL('skills/',root),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
 assert.ok(names.length);
 assert.deepEqual(readdirSync(root).filter(n=>n.endsWith('.mjs')),[]);
-for(const [,name] of readme.matchAll(/^\|[^\n]+?\| \/(ck-[\w-]+) \|/gm))
+for(const [,name] of readme.matchAll(/^\|[^\n]+?\| \/(cks?(?:-[\w-]+)?) \|/gm))
   assert.ok(names.includes(name),'Stale README entry: '+name);
 for (const name of names){
-  assert.match(name,/^ck-[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.match(name,/^(?:cks|cks?-[a-z0-9]+(?:-[a-z0-9]+)*)$/);
   assert.ok(readme.includes('| /'+name+' | $'+name+' |'),name+' missing in README');
   const file=new URL('../skills/'+name+'/SKILL.md',import.meta.url);
   const content=readFileSync(file,'utf8');

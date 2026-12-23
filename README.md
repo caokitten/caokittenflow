@@ -5,30 +5,41 @@
 | 任务 | Antigravity | Codex |
 |---|---|---|
 | 澄清关键决策 | /ck-grill | $ck-grill |
-| 让另一模型独立复核 | /ck-cross-review | $ck-cross-review |
+| 单 Agent 审查 | /ck-review | $ck-review |
+| 通用多 Agent 协作 | /cks | $cks |
+| 多 Agent 审查 | /cks-review | $cks-review |
 | 按风险开发、维护或扩展插件 | /ck-develop | $ck-develop |
 | 快速学习和练习 | /ck-learn | $ck-learn |
 | 跨会话交接 | /ck-handoff | $ck-handoff |
 | 检查技能是否需要调整 | /ck-maintain-skills | $ck-maintain-skills |
 
-在仓库根目录运行 `node scripts/install.mjs`，将 skills 下各目录链接到 ~/.agents/skills。再次运行可补齐缺失入口，同名冲突停止。更新源文件后重新加载技能。移动仓库前先解除对应目录链接，不要删除源目录。其他宿主可以复制整个技能文件夹或直接加载 SKILL.md。
+在仓库根目录运行 `node scripts/install.mjs`，将 skills 下各目录链接到 ~/.agents/skills。再次运行可补齐缺失入口，同名冲突停止。更新源文件后重新加载技能。移动仓库前先解除对应目录链接，不要删除源目录。其他宿主保留 skills/、standards/、profiles/、adapters/ 相对结构。跟随链接后从真实 SKILL.md 路径解析引用。
 
-[Antigravity CLI](https://antigravity.google/docs/skills/) 用 /skills reload 刷新。在已信任的工作区输入 / 查看候选。[Codex](https://developers.openai.com/codex/skills/) 使用 $ 加技能名或 /skills 选择。若当前会话未刷新则新开会话。宿主也可以根据 description 自主选择。普通聊天无需加载。
+[Antigravity CLI](https://antigravity.google/docs/skills/) 用 /skills reload 刷新。在已信任的工作区输入 / 查看候选。[Codex](https://developers.openai.com/codex/skills/) 使用 $ 加技能名或 /skills 选择。若当前会话未刷新则新开会话。普通技能可按 description 匹配。cks 系列必须由用户明确选择，Codex 另有显式调用策略。普通聊天无需加载。
 
 ## 试用
 
 - `/ck-grill 我想做一个博客搜索插件，只讨论会改变方案的决定。`
 - `$ck-develop 修复标题搜索忽略空白的问题，验证正文不会命中。`
-- `$ck-cross-review 请用 Gemini 审查上面的公开方案，先不要改代码。`
-- `/ck-maintain-skills 检查最近的 CLI 更新是否影响 ck-cross-review，先审计不改动。`
+- `$cks-review 请用 Gemini 审查上面的公开方案，先不要改代码。`
+- `/ck-maintain-skills 检查最近的 CLI 更新是否影响 cks-review，先审计不改动。`
+
+## 审查范围与权限
+
+- `/ck-review 全面审查博客项目` 由当前 Agent 盘点 API、浏览器路径和适用维度。允许在独立临时环境创建测试，无法安全验证时标明缺口。
+- `/cks-review 只看本次改动` 至少需要一名真实协作者。默认优先宿主原生协作并继承会话模型。任务分配由主 Agent 决定。无法协作时报告阻塞。
+- `$cks 对比两份计划` 可用于任意领域。仅明确授权后才能外发材料。协作不自动允许写入。
+- 审查默认在会话内报告。永久修改、保存报告或添加长期测试须明确授权。需要修复时由主 Agent 复核后另行实施。
+
+[共享索引](standards/INDEX.md) 按需加载领域规则。[项目文件规范](standards/files.md) 覆盖本套技能的文件操作。[偏好目录](profiles/INDEX.md) 支持选择与导入，风格偏好单独列出。其他项目可在自己的 Agent 规则中引用这份文件规范。
 
 ## 跨模型调用
 
-主会话负责选择、脱敏、发起与复核。脚本只请求一次目标模型，Gemini 与 Codex 可互审。详见 [调用与费用边界](skills/ck-cross-review/references/invoke.md)。在仓库根目录运行以下预检，不发送推理请求。
+主会话负责选择、脱敏、发起与复核。脚本只请求一次目标模型，Gemini 与 Codex 可互审。详见 [调用与费用边界](adapters/agents/invoke.md)。在仓库根目录运行以下预检，不发送推理请求。
 
 ~~~sh
-node skills/ck-cross-review/scripts/review.mjs codex --check
-node skills/ck-cross-review/scripts/review.mjs gemini --check
+node adapters/agents/review.mjs codex --check
+node adapters/agents/review.mjs gemini --check
 ~~~
 
 继承原型保护策略。两个额度窗口各需至少剩余 20%。Codex 要求 ChatGPT Plus/Pro 登录且无额外积分。Gemini 要求确认关闭超额积分，CLI 的额度查询无法证明开关状态。子进程只继承白名单环境变量。失败不切换服务或付费 API。保护范围仅限本脚本发起的调用。

@@ -1,0 +1,1 @@
+Verify examples, paths, configuration and migration instructions against behavior. Distinguish intended contracts from observed implementation. Identify stale or conflicting guidance and the authoritative owner before suggesting edits.

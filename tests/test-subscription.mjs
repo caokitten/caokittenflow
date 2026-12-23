@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {cleanEnv,adapters,checkCodex,checkGemini} from '../skills/ck-cross-review/scripts/subscription.mjs';
+import {cleanEnv,adapters,checkCodex,checkGemini} from '../adapters/agents/subscription.mjs';
 import {run} from '../experiments/flow.mjs';
 const flow=JSON.parse(readFileSync(new URL('../experiments/workflows/plan-review.json',import.meta.url)));
 const quota=['Weekly','Five Hour'].map(k=>'Gemini Models\t'+k+' Limit Remaining\t59%\tdate').join('\n');

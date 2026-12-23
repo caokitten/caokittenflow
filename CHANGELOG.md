@@ -2,6 +2,9 @@
 
 ## 2026-12-23
 
+- 将 ck-cross-review 拆为 ck-review、cks、cks-review。旧的跨模型需求使用 cks-review 并指定目标模型。重装后核对旧链接归属再解除。外部 CLI 迁至 adapters/agents/，旧版流程仍复用同一订阅保护。
+- 审查默认只读。新增领域索引、文件管理、协作规范和可选偏好。请保留完整仓库目录。Codex CLI 0.179.0 使用显式调用策略，Antigravity CLI 1.6.2 通过指令约束用户授权。真实协作场景见 tests/cases/review.md。
+
 - ck-grill 在规划和实施中按风险调整讨论深度。涉及用户界面时，用实际操作路径、视觉层次与异常恢复检查遗漏。未确认的重要默认项随计划集中审阅。入口不变。
 
 - **入口改名**。六个技能统一增加 ck-。例如 Antigravity 的 `/grill` 改为 `/ck-grill`，Codex 的 `$grill` 改为 `$ck-grill`。不保留无前缀别名。更新已保存的提示词，重新加载技能。

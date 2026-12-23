@@ -1,0 +1,1 @@
+Assess the supplied artifact against the brief, composition, legibility, continuity, timing and export constraints as applicable. Inspect actual material. Report unavailable views, frames or audio and separate style preferences from defects.

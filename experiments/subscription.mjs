@@ -1,1 +1,1 @@
-export * from '../skills/ck-cross-review/scripts/subscription.mjs';
+export * from '../adapters/agents/subscription.mjs';

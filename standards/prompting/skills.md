@@ -1,0 +1,1 @@
+Review trigger precision, missing context, needless constraints, reachable references, authority boundaries and termination. Compare positive, adjacent negative and edge cases. Distinguish structural validation from measured model behavior.

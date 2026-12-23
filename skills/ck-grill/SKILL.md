@@ -22,3 +22,5 @@ Infer reversible defaults from evidence. Distinguish proposals from confirmed de
 Before concluding, check what could still make a technically successful result unusable. For each material gap, supply evidence, expose a provisional choice and its impact, or flag the unresolved decision. Verify the proposed outcome against an observable acceptance scenario.
 
 Fold consequential defaults and open decisions into the existing plan for one review. During execution, reopen only material changes. End a standalone discussion with a concise decision chain. Continue only within existing authorization.
+
+Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.

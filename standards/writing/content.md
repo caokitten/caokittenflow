@@ -1,0 +1,1 @@
+Check author intent, audience, argument, evidence, sources, omissions and redundant phrasing. Preserve voice and uncertainty. Separate factual corrections from editorial preferences. Consult [profiles](../../profiles/INDEX.md) if supplied.

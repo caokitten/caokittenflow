@@ -8,3 +8,5 @@ description: 在模型或宿主更新、触发误判、工作流退化或用户�
 修改前保留可回退基线，优先用版本差异，无版本管理时在工作区外保留受影响文件的备份。比较一个应触发、一个相邻但不应触发的场景和一个边界案例。涉及模型能力变化时对同一输入比较可观察结果和成本；未实测就标为假设。
 审计请求只给建议。获准修改时做最小差异，优先删除过时限制，保留仍有效的偏好、费用保护和授权边界。修改自身也只做一轮，不递归调用或自动发布。
 按 [检查表](references/check.md) 复验。报告版本、证据、差异、通过与未测项、回退方法。无收益时保持原样。
+
+Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.

@@ -1,0 +1,1 @@
+Trace actual responsibilities, dependencies, state and change costs. Use DRY, KISS, YAGNI, SOLID, cohesion and coupling where useful. Distinguish duplicated knowledge from coincidentally similar code. Recommend restructuring only with a concrete failure, cost or credible change scenario.

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readdirSync,readFileSync,realpathSync,existsSync} from 'node:fs';
+import {join,dirname,relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=realpathSync(fileURLToPath(new URL('../',import.meta.url)));
+const read=p=>readFileSync(p,'utf8');
+function walk(dir){
+  for(const d of readdirSync(dir,{withFileTypes:true})){
+    const path=join(dir,d.name);
+    if(d.isDirectory()) walk(path);
+    if(!d.isFile()||!path.endsWith('.md'))continue;
+    const s=read(path);
+    for(const [,ref] of s.matchAll(/\]\(([^)]+)\)/g)){
+      if(/^(https?:|#)/.test(ref))continue;
+      const target=realpathSync(join(dirname(path),ref.split('#')[0]));
+      assert.ok(!relative(root,target).startsWith('..'),path+' -> '+ref);
+    }
+  }
+}
+for(const area of ['skills','standards','profiles','adapters','docs'])walk(join(root,area));
+for(const name of ['ck-review','cks','cks-review']){
+  const base=join(root,'skills',name);
+  assert.ok(existsSync(join(base,'SKILL.md')));
+  if(name.startsWith('cks')) assert.match(read(join(base,'agents/openai.yaml')),/^ +allow_implicit_invocation: false$/m);
+}
+assert.ok(!existsSync(join(root,'skills/ck-cross-review/SKILL.md')));
+console.log('OK: shared references, explicit collaboration policies and retired entry');

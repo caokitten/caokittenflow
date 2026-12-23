@@ -1,0 +1,1 @@
+Check semantic names, keyboard reachability, visible focus, reading order, contrast, zoom and reduced motion where relevant. Preserve accessible names when shortening visible text. Distinguish observed barriers from checks requiring assistive technology.

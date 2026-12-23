@@ -8,7 +8,7 @@ const pending=[];
 for(const name of readdirSync(src)){
   const from=join(src,name), to=join(dst,name);
   if(!existsSync(join(from,'SKILL.md'))) continue;
-  if(!/^ck-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw Error('Invalid skill name: '+name);
+  if(!/^(?:cks|cks?-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(name)) throw Error('Invalid skill name: '+name);
   if(lstatSync(to,{throwIfNoEntry:false})){
     if(realpathSync(to)!==realpathSync(from)) throw Error('Name conflict: '+to);
   } else pending.push([from,to]);

@@ -1,13 +1,15 @@
 import {adapters} from './subscription.mjs';
-import {readFileSync,mkdtempSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
+let scratch;
 const [target,...flags]=process.argv.slice(2);
 try {
   if (!['gemini','codex'].includes(target) || flags.some(f=>!['--check','--confirmed-google-overages-off'].includes(f)))
     throw Error('review.mjs codex|gemini [--check] [--confirmed-google-overages-off]');
-  const api=adapters(mkdtempSync(join(tmpdir(),'caokittenflow-review-')),flags.includes('--confirmed-google-overages-off'));
+  scratch=mkdtempSync(join(tmpdir(),'caokittenflow-review-'));
+  const api=adapters(scratch,flags.includes('--confirmed-google-overages-off'));
   if(flags.includes('--check')){
     await api.check(target);
     console.log(target+' quota OK. Google overage switch must be verified separately.');
@@ -21,3 +23,9 @@ try {
     }));
   }
 } catch(e) { console.error(e.message); process.exitCode=1; }
+finally {
+  if (scratch) {
+    try { rmdirSync(scratch); }
+    catch { console.error('Review scratch retained:', scratch); }
+  }
+}
