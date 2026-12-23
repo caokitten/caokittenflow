@@ -9,6 +9,7 @@
 | 通用多 Agent 协作 | /cks | $cks |
 | 多 Agent 审查 | /cks-review | $cks-review |
 | 按风险开发、维护或扩展插件 | /ck-develop | $ck-develop |
+| 管理当前项目文档 | /ck-docs | $ck-docs |
 | 快速学习和练习 | /ck-learn | $ck-learn |
 | 跨会话交接 | /ck-handoff | $ck-handoff |
 | 检查技能是否需要调整 | /ck-maintain-skills | $ck-maintain-skills |
@@ -16,6 +17,10 @@
 在仓库根目录运行 `node scripts/install.mjs`，将 skills 下各目录链接到 ~/.agents/skills。再次运行可补齐缺失入口，同名冲突停止。更新源文件后重新加载技能。移动仓库前先解除对应目录链接，不要删除源目录。其他宿主保留 skills/、standards/、profiles/、adapters/ 相对结构。跟随链接后从真实 SKILL.md 路径解析引用。
 
 [Antigravity CLI](https://antigravity.google/docs/skills/) 用 /skills reload 刷新。在已信任的工作区输入 / 查看候选。[Codex](https://developers.openai.com/codex/skills/) 使用 $ 加技能名或 /skills 选择。若当前会话未刷新则新开会话。普通技能可按 description 匹配。cks 系列必须由用户明确选择，Codex 另有显式调用策略。普通聊天无需加载。
+
+## 项目文档管理
+
+[ck-docs](skills/ck-docs/SKILL.md) 在当前会话负责的项目或指定模块工作。单独调用只盘点。使用 `$ck-docs 只同步 web 模块此次变更涉及的使用说明和索引` 可限定写入范围。沿用目标项目约定，缺少约定时参考[文档归属表](skills/ck-docs/references/placement.md)。技能仓库本身的维护由 ck-maintain-skills 负责。
 
 ## 试用
 
