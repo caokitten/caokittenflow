@@ -9,3 +9,4 @@ Use project requirements first. Load only relevant references, combining domains
 - [Writing](writing/content.md) for articles. [Prompts](prompting/skills.md) for agent instructions. [Media](media/quality.md) for images, video and audio.
 
 - [Document ownership](documentation/placement.md) and [quality](documentation/quality.md) when knowledge changes. Use [character budgets](../docs/doc-check.md) for length checks.
+- [Continuity](context/continuity.md) for context loss, transfers, recovery and snapshot retirement.

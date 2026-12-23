@@ -1,10 +1,12 @@
 ---
 name: ck-handoff
-description: 用户要切换模型、会话或协作者，或希望压缩当前任务上下文供接手时使用。
+description: Prepare a focused transfer, pause a task, or preserve hard-to-recover context when a session change, compaction or interruption threatens continuity.
 ---
 
-围绕下一次任务写交接摘要，记录时间、目标、用户授权边界、关键决策及理由、已验证结果、未解问题、下一步和验收方式。区分已执行与仅建议。
-已有文档、变更和测试只给定位线索。接手者要复核易变化的分支、文件和外部状态。跨设备时使用相对路径或可访问的资源标识，写明缺失材料。
-移除密钥、个人信息与无关对话。默认直接返回可复制文本。要求落盘时用指定位置或唯一临时文件，返回位置；未经授权不向其他服务发送。
+Use the [continuity policy](../../standards/context/continuity.md) relative to the real skill path. Stay in the current agent.
 
-Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.
+Prefer native continuity. Create a proactive checkpoint only when losing specific context would materially affect the next decision and the host or existing records cannot reliably restore it. Do not mirror conversations, checkpoint on a timer or assume a pre-compaction event.
+
+Tailor the delta to the recipient. For a worker, send only the assigned goal, boundaries, accessible evidence and expected result through the existing channel. Preserve independent judgment. For a full transfer or pause, include unresolved intent, rationale and a verifiable next action. Separate hypotheses from observations. Never dispatch a new agent or send data externally on the strength of a handoff request alone.
+
+For a write, refresh the task's one owned snapshot only if meaningful context changed. Apply the project handoff budget before delivery. Otherwise return compact copyable text or an existing reference. Identify anything the recipient cannot access.

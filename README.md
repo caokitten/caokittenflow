@@ -13,12 +13,19 @@
 | 管理当前项目文档 | /ck-docs | $ck-docs |
 | 多 Agent 协作开发 | /cks-develop | $cks-develop |
 | 快速学习和练习 | /ck-learn | $ck-learn |
-| 跨会话交接 | /ck-handoff | $ck-handoff |
+| 交接与按需快照 | /ck-handoff | $ck-handoff |
+| 核实状态并恢复任务 | /ck-resume | $ck-resume |
 | 检查技能是否需要调整 | /ck-maintain-skills | $ck-maintain-skills |
 
 在仓库根目录运行 `node scripts/install.mjs`，将 skills 下各目录链接到 ~/.agents/skills。再次运行可补齐缺失入口，同名冲突停止。更新源文件后重新加载技能。移动仓库前先解除对应目录链接，不要删除源目录。其他宿主保留 skills/、standards/、profiles/、adapters/ 相对结构。跟随链接后从真实 SKILL.md 路径解析引用。
 
 [Antigravity CLI](https://antigravity.google/docs/skills/) 用 /skills reload 刷新。在已信任的工作区输入 / 查看候选。[Codex](https://developers.openai.com/codex/skills/) 使用 $ 加技能名或 /skills 选择。若当前会话未刷新则新开会话。普通技能可按 description 匹配。cks 系列必须由用户明确选择，Codex 另有显式调用策略。普通聊天无需加载。
+
+## 交接与恢复
+
+- `$ck-handoff 暂停搜索模块开发，保留明天接手所需的上下文`。已有进度用引用，补充未沉淀的取舍、假设和待核实操作。
+- `/ck-resume 搜索模块`。复核实际状态后在仍有效的授权内继续。只看现状可追加“仅恢复上下文”。
+- 宿主能可靠续接时无需额外落盘。必要时使用已忽略的 .ck/handoffs/<task-id>.md，按任务维护当前有效快照。完成或取消时有权才标记关闭，不按日期自动删除。详见[连续性规范](standards/context/continuity.md)。
 
 ## 项目文档管理
 

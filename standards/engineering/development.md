@@ -8,7 +8,7 @@ Reuse context, decisions and valid evidence. Use a reference for a rule, a skill
 
 - For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
 - For writes respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync directly affected docs and indexes unless excluded. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
-- Use [ck-handoff](../../skills/ck-handoff/SKILL.md) when work needs to resume elsewhere. Avoid creating records solely to connect steps in one session.
+- Use [ck-handoff](../../skills/ck-handoff/SKILL.md) only for material continuity gaps that the host cannot cover. Use [ck-resume](../../skills/ck-resume/SKILL.md) when resuming interrupted work. On completion retire any active owned snapshot per the [continuity policy](../context/continuity.md).
 
 ## Evidence and delivery
 
