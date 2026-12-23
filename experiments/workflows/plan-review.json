@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "plan-review",
+  "steps": [
+    {
+      "role": "planner",
+      "instruction": "根据原始需求给出最小可行计划、约束、风险与验收标准。仅列出会改变方案的关键待决事项，附推荐与权衡。不要实施。",
+      "inputs": ["request"],
+      "output": "plan"
+    },
+    {
+      "role": "reviewer",
+      "instruction": "独立核对需求与计划。指出有依据的遗漏、错误、过度设计及替代方案。区分阻塞问题与可选建议，未发现问题可明确通过。",
+      "inputs": ["request", "plan"],
+      "output": "review"
+    },
+    {
+      "role": "planner",
+      "instruction": "逐条核实审查意见，给出修订后的完整计划、采纳或拒绝理由及验收标准。重大分歧保留给用户决定。仅输出计划，不执行。",
+      "inputs": ["request", "plan", "review"],
+      "output": "final"
+    }
+  ]
+}
