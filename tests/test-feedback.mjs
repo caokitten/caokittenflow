@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,copyFileSync,readdirSync,readFileSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';
+import {chmodSync,mkdtempSync,mkdirSync,copyFileSync,readdirSync,readFileSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 const base=mkdtempSync(join(tmpdir(),'ck-private-'));
@@ -43,12 +43,30 @@ try {
   assert.match(blocked.stderr,/Private skill feedback/);
   assert.equal(save().status,1);
   ok(git(source,'rm','--cached','-r','.ck/feedback'));
+  assert.deepEqual(readdirSync(project,{recursive:true}),before);
+  ok(git(source,'-c','user.name=test','-c','user.email=test@example.invalid','commit','-qm','fixture'));
+  const wt=join(base,'linked');
+  ok(git(source,'worktree','add','--detach',wt));
+  for(const cwd of [wt,project]){
+    mkdirSync(join(cwd,'.ck/feedback'),{recursive:true});
+    writeFileSync(join(cwd,'.ck/feedback/test.json'),'{}');
+    ok(git(cwd,'add','-f','.ck/feedback/test.json'));
+    const result=spawnSync(process.execPath,[join(source,check),'--staged'],{cwd,env,encoding:'utf8'});
+    assert.equal(result.status,cwd===wt?2:0,result.stderr);
+    if(cwd===wt)assert.match(result.stderr,/Private skill feedback/);
+  }
   writeFileSync(join(source,'.gitignore'),'');
   assert.equal(save().status,1);
   copyFileSync(new URL('../.gitignore',import.meta.url),join(source,'.gitignore'));
   rmSync(store,{recursive:true});
+  mkdirSync(store);
+  if(process.platform==='win32')ok(spawnSync('icacls',[store,'/grant','*S-1-1-0:(OI)(CI)R']));
+  else chmodSync(store,0o755);
+  assert.equal(save().status,1);
+  assert.deepEqual(readdirSync(store),[]);
+  rmSync(store,{recursive:true});
   symlinkSync(project,store,linkType);
   assert.equal(save().status,1);
-  assert.deepEqual(readdirSync(project,{recursive:true}),before);
+  assert.deepEqual(readdirSync(project).sort(),[".ck",".git"]);
   console.log('OK: source isolation, linked installation, dedup, staged guard, unsafe paths');
 }finally{rmSync(base,{recursive:true,force:true});}

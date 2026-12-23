@@ -1,0 +1,128 @@
+# caokittenflow
+
+[English](README.md) · 简体中文 · [MIT](LICENSE)
+
+一套给 AI Agent 使用的 Markdown Skills，适用于 Antigravity CLI 和 Codex。按需组合需求讨论、开发、审查和交接。
+
+在 Codex 中试试这条请求。
+
+```text
+$ck-grill 给博客加搜索。先看现有项目能复用什么，给出推荐方案和计划。
+只有会改变用户体验、维护成本或需要我授权的决定才问我。先不写代码。
+```
+
+## 快速开始
+
+准备 Git 和 Node.js 20+，无需 npm 依赖。保留克隆目录。
+
+```sh
+git clone https://github.com/caokitten/caokittenflow.git
+cd caokittenflow
+node scripts/install.mjs
+```
+
+在目标项目的 Agent 对话框中试用。
+
+| 宿主 | 刷新与发现 | 第一次试用 |
+|---|---|---|
+| [Antigravity CLI](https://antigravity.google/docs/skills/) | 在已信任的工作区运行 `/skills reload`，输入 `/` 查看候选 | `/ck-files 只盘点当前项目的文档分布，不修改文件。` |
+| [Codex](https://developers.openai.com/codex/skills/) | 输入 `$` 或打开 `/skills`，未刷新时新开会话 | `$ck-files 只盘点当前项目的文档分布，不修改文件。` |
+
+脚本把技能链接到 `~/.agents/skills/`（Windows 目录联接），遇同名冲突停止。更新后重跑可补齐缺失链接。卸载或移动仓库前，仅解除指向本仓库的链接。
+
+其他宿主需保留相对结构，从真实的 `SKILL.md` 路径解析引用。
+
+## 全部技能
+
+**`ck-` 由当前 Agent 独立完成。** 普通技能也可以由宿主根据描述匹配。**`cks` 和 `cks-` 表示你明确要求多 Agent 协作。** 默认优先使用宿主原生协作，能继承时使用当前会话模型。无法取得真实协作者的结果时，主 Agent 应说明缺口。
+
+| 任务 | Antigravity | Codex |
+|---|---|---|
+| [澄清关键决策](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
+| [单 Agent 审查](skills/ck-review/SKILL.md) | /ck-review | $ck-review |
+| [通用多 Agent 协作](skills/cks/SKILL.md) | /cks | $cks |
+| [多 Agent 审查](skills/cks-review/SKILL.md) | /cks-review | $cks-review |
+| [按风险开发、维护或扩展插件](skills/ck-develop/SKILL.md) | /ck-develop | $ck-develop |
+| [管理项目文件和生命周期](skills/ck-files/SKILL.md) | /ck-files | $ck-files |
+| [管理当前项目文档](skills/ck-docs/SKILL.md) | /ck-docs | $ck-docs |
+| [多 Agent 协作开发](skills/cks-develop/SKILL.md) | /cks-develop | $cks-develop |
+| [系统学习和练习](skills/ck-learn/SKILL.md) | /ck-learn | $ck-learn |
+| [项目内即时解释](skills/ck-explain/SKILL.md) | /ck-explain | $ck-explain |
+| [交接与按需快照](skills/ck-handoff/SKILL.md) | /ck-handoff | $ck-handoff |
+| [核实状态并恢复任务](skills/ck-resume/SKILL.md) | /ck-resume | $ck-resume |
+| [检查技能是否需要调整](skills/ck-maintain-skills/SKILL.md) | /ck-maintain-skills | $ck-maintain-skills |
+
+## 如何组合使用
+
+以博客搜索为例，各步骤可独立使用。
+
+| 阶段 | 在 Codex 中输入 |
+|---|---|
+| 讨论方案 | `$ck-grill 对比本地索引与搜索服务，考虑移动端交互、空结果和部署限制。` |
+| 实施 | `$ck-develop 按已确认的本地索引方案实现标题搜索，验证正文不会命中。` |
+| 临时提问 | `$ck-explain 用当前搜索功能解释什么是倒排索引，先不改变开发计划。` |
+| 独立复核 | `$cks-review 只审查这次变更，重点检查移动端和索引更新，不修改项目。` |
+| 暂停 | `$ck-handoff 留下明天接手搜索模块需要的上下文。` |
+| 继续 | `$ck-resume 恢复搜索模块，仅汇报现状，先不继续开发。` |
+
+单人复核用 `$ck-review`。在 Antigravity CLI 中将前缀换成 `/`。
+
+- **学习与解释**　两者共享 [Clear Tutor](profiles/learning/clear-tutor.md)。若要隔离上下文，先打开宿主的旁路会话。
+- **文件与文档**　`ck-files` 管位置与生命周期，`ck-docs` 管内容和索引。默认只盘点，全面整改需明确提出。见[字符预算与 Git 检查](docs/doc-check.md)。
+- **交接与恢复**　优先原生续接，必要时才保存[交接快照](standards/context/continuity.md)。恢复时核实状态与授权。
+
+## 设计原则
+
+- **只追问关键决策。** 先查已有信息，沿真实使用路径寻找盲区。质疑需求时提供依据、影响和替代方案。
+- **先复用，再实现。** 优先检查现有代码、依赖和宿主能力。若社区实现可能改变设计，再[比较开源方案](standards/reuse.md)，考虑适配、维护、性能与许可。
+- **按影响选择领域。** 简单修正可直达相关规则。涉及多个领域时，从[领域索引](standards/INDEX.md)选择所需规范。修复移动端遮挡也应考虑浏览器验证，无需为此启动完整审查。
+- **复用已有证据。** 同一版本、环境和覆盖范围内的有效验证可以沿用。独立审查、需求变化或证据不足时补查。TDD 和额外审查由任务需要决定。
+- **分离规范与偏好。** 质量要求放在共享规范里，视觉风格、写作和教学倾向由[偏好档案](profiles/INDEX.md)提供。明确的用户要求和项目约束优先。
+
+## 权限、隐私与费用
+
+审查默认只读，允许在隔离环境中创建临时测试。永久改动、保存报告和添加长期测试需要明确授权。选择多 Agent 不自动授权外发材料或修改项目。Skill 提供行为指引，实际隔离依赖宿主权限与运行环境。
+
+跨模型文本审查是可选能力。使用前请阅读[调用与费用边界](adapters/agents/invoke.md)，准备对应 CLI 和已登录的订阅账号。以下命令分别检查额度与账号条件，不发送推理请求。
+
+```sh
+node adapters/agents/review.mjs codex --check
+node adapters/agents/review.mjs gemini --check
+```
+
+两个额度窗口均需至少剩余 20%。Codex 要求 ChatGPT Plus 或 Pro 且无额外积分。Gemini 需手动确认关闭 Use AI Credits。预检标志单独使用。实际调用消耗额度，失败不回退到付费 API。保护仅限适配器。
+
+## 仓库结构
+
+```text
+skills/
+  ck-grill/SKILL.md          单 Agent 入口示例
+  cks-review/SKILL.md        多 Agent 入口示例
+  ck-maintain-skills/
+    SKILL.md                 触发条件、任务目标与权限
+    references/              特定场景才加载的说明
+    scripts/                 技能专属的确定性操作
+standards/                   跨技能共享的领域规范
+profiles/                    可选择的个人偏好与文档预算
+adapters/                    模型 CLI、Git 和偏好导入
+scripts/                     安装等仓库级工具
+tests/                       离线回归与行为案例
+docs/                        维护指南与项目文档检查
+experiments/                 早期编排原型，日常使用无需运行
+```
+
+例如 [cks-review](skills/cks-review/SKILL.md) 复用 [cks](skills/cks/SKILL.md) 的协作约定与 [ck-review](skills/ck-review/SKILL.md) 的审查方法。两种开发入口共享[开发规范](standards/engineering/development.md)。
+
+## 维护与验证
+
+模型升级或出现退化时，用 `$ck-maintain-skills` 结合[行为案例](tests/cases/)，[评估相较原生能力的增益](skills/ck-maintain-skills/references/evaluate.md)。
+
+经授权保存的脱敏反馈只写入本仓库的 `.ck/feedback/`，不进入 Git，也不写入 Agent 正在处理的其他项目。记录为本地明文，目录权限检查失败时停止保存。
+
+在仓库根目录运行离线回归（需要 Git 和 Node.js）。通过检查不代表模型行为有所提升。
+
+```sh
+node --test tests/*.mjs
+```
+
+[维护规范](docs/maintenance.md) · [变更记录](CHANGELOG.md) · [早期流程与迁移](experiments/legacy.md)

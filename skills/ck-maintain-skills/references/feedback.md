@@ -1,6 +1,6 @@
 # Local feedback
 
-Record only a recurring or consequential mismatch between expected and observed skill behavior, within existing authorization. A transient request changes this session only. No recording on audit-only, read-only or no-storage requests. Never persist raw conversations, code, secrets, logs, user identifiers, project names or paths.
+Record only a recurring or consequential mismatch or a decision-relevant evaluation summary, within existing authorization. A transient request changes this session only. No recording on audit-only, read-only or no-storage requests. Never persist raw conversations, code, secrets, logs, user identifiers, project names or paths.
 
 Summarize in neutral language. Pass one UTF-8 JSON object on stdin to node "<real skill directory>/scripts/feedback.mjs". Example:
 

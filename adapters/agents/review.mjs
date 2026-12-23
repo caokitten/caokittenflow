@@ -1,4 +1,4 @@
-import {adapters} from './subscription.mjs';
+import {adapters,parseMode} from './subscription.mjs';
 import {readFileSync,mkdtempSync,rmdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -6,11 +6,10 @@ import {join} from 'node:path';
 let scratch;
 const [target,...flags]=process.argv.slice(2);
 try {
-  if (!['gemini','codex'].includes(target) || flags.some(f=>!['--check','--confirmed-google-overages-off'].includes(f)))
-    throw Error('review.mjs codex|gemini [--check] [--confirmed-google-overages-off]');
+  const mode=parseMode(target,flags);
   scratch=mkdtempSync(join(tmpdir(),'caokittenflow-review-'));
-  const api=adapters(scratch,flags.includes('--confirmed-google-overages-off'));
-  if(flags.includes('--check')){
+  const api=adapters(scratch,target==='gemini' && mode==='run');
+  if(mode==='check'){
     await api.check(target);
     console.log(target+' quota OK. Google overage switch must be verified separately.');
   } else {

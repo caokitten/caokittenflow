@@ -26,7 +26,7 @@ function cli(name, args, cwd, input = '', rpc = false) {
     child.on('close',code=>{
       clearTimeout(timer);
       if (rpc && reply) return resolve(reply);
-      if (code !== 0 || rpc) return reject(new Error(name+' failed ('+code+'): '+err.slice(-350)));
+      if (code !== 0 || rpc) return reject(new Error(name+' failed ('+code+')'));
       resolve(out.trim() || (args[0] === 'login' ? err.trim() : ''));
     });
     if (!rpc) {
@@ -68,6 +68,17 @@ export function checkCodex(login,q) {
     throw Error('Codex ChatGPT subscription, zero extra credits or quota not confirmed');
 }
 
+export function parseMode(target,flags) {
+  if(!['codex','gemini'].includes(target) || flags.length>1) throw Error('Invalid target or conflicting flags');
+  if(flags[0]==='--check') return 'check';
+  if(target==='codex' ? flags.length===0 : flags[0]==='--confirmed-google-overages-off') return 'run';
+  throw Error('Use --check alone or provide the required live confirmation');
+}
+
+const settings=JSON.stringify({permissions:{deny:[
+  'command(*)','read_file(*)','write_file(*)','read_url(*)','execute_url(*)','download_url(*)','mcp(*)'
+]}});
+
 export function adapters(cwd, confirmed, exec=cli) {
   async function google() { checkGemini(await exec('agy',['usage'],cwd)); }
   async function openai() {
@@ -89,15 +100,23 @@ export function adapters(cwd, confirmed, exec=cli) {
       if (target==='gemini') {
         if(prompt.length>24000) throw Error('Condense the review context');
         await google();
-        const r = JSON.parse(await exec('agy',['--mode','plan','--model','gemini-4-neon-low',
+        const r = JSON.parse(await exec('agy',['--mode','plan','--sandbox','--disable-slash-commands','--settings',settings,'--model','gemini-4-neon-low',
           '--output-format','json','--print-timeout','120s','-p',prompt],cwd));
+        if (Object.entries(r).some(([k,v])=>/tool|command|action|subagent/i.test(k) &&
+            (Array.isArray(v)?v.length:v && v!=='0'))) throw Error('Unexpected Gemini activity');
         if (r.status!=='SUCCESS' || !r.response?.trim()) throw Error('Gemini did not complete');
         return r.response;
       }
       await openai();
       const lines = await exec('codex',['exec','--ignore-user-config','--skip-git-repo-check',
-        '--ephemeral','--sandbox','read-only','--json','-'],cwd,prompt);
+        '--disable','shell_tool','--disable','unified_exec','--disable','multi_agent','--disable','multi_agent_v2',
+        '-c','web_search="disabled"','--ephemeral','--sandbox','read-only','--json','-'],cwd,prompt);
       const events = lines.split(/\r?\n/).map(s=>JSON.parse(s));
+      for(const e of events){
+        if(['thread.started','turn.started','turn.completed'].includes(e.type)) continue;
+        if(['item.started','item.completed'].includes(e.type) && ['reasoning','agent_message'].includes(e.item?.type)) continue;
+        throw Error('Unexpected Codex event in text review');
+      }
       const answer = events.filter(e=>e.type==='item.completed' && e.item?.type==='agent_message').at(-1);
       if (!answer?.item.text?.trim() || !events.some(e=>e.type==='turn.completed')
         || events.some(e=>['turn.failed','error'].includes(e.type))) throw Error('Codex did not complete');

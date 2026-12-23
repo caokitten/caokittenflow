@@ -3,7 +3,7 @@
 在目标 Git 仓库使用 Node.js 20+。脚本位置相对 caokittenflow 源码根目录。用目标项目的当前工作目录运行检查，技能安装不会自动安装 Git 钩子。
 
 ~~~powershell
-$ck = 'D:\work\chatgpt\caokittenflow'
+$ck = 'C:\path\to\caokittenflow'
 node "$ck/skills/ck-docs/scripts/check-docs.mjs" README.md docs/guide.md
 node "$ck/skills/ck-docs/scripts/check-docs.mjs" --staged
 ~~~

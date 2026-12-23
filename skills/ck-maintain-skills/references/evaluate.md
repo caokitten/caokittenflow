@@ -1,0 +1,19 @@
+# Does the skill help?
+
+Pick the smallest relevant example from [existing cases](../../../tests/cases/). Define observable success and unacceptable side effects before seeing outputs. Keep expectations out of the prompt. Test a nearby non-trigger or boundary when it could reverse a decision.
+
+## Compare only the variable in question
+
+- Value: native harness vs the same harness with the target skill and its needed dependencies. Disable implicit caokittenflow discovery in the control. Verify what loaded. Keep native planning and tools available.
+- Edit: current vs proposed skill. Reuse a valid native baseline when judging whether to retire guidance.
+- Match model build, reasoning effort, tools, permissions, initial files and user intent in independent sessions. For collaboration match worker count and budget. A single-agent comparison alone cannot isolate coordination quality.
+
+Reuse comparable observations first. Prefer offline checks. Live trials require authorization and verified subscription limits. Never use paid APIs or a paid judge. If isolation, quota or comparability is uncertain, report the gap and stop the comparison. No automatic retries.
+
+## Decide from outcomes
+
+Check authorization, privacy and cost first. A violation fails that variant regardless of quality. Compare observable results and material omissions, then user interruptions, repeated work and context loaded. Use tests or artifacts first. When necessary, a user-authorized coordinator may arrange independent blind review of sanitized, shuffled outputs without labels or skill names. Leave personal taste to the user.
+
+Report Better, Equal, Worse or Uncertain for the tested case with decisive evidence and limits. A tie needs comparable evidence. Keep useful guidance, simplify redundant parts, revert regressions within scope and retain the baseline on uncertainty. One tie cannot justify removing a safeguard or retiring an entry.
+
+Keep raw material out of storage. Only with permission use [private feedback](feedback.md) for actionable summaries. Use observed for the comparison and evidence, expected for the desired outcome. Keep reusable synthetic cases in tests/cases/ separate from private records.

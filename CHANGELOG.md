@@ -2,6 +2,12 @@
 
 ## 2026-12-23
 
+- ck-maintain-skills 按需对照原生能力与技能增益，复用现有案例和私有反馈。
+
+- 规划、开发和审查按需选择领域，复用本地能力、开源参考与已有证据。仅恢复时不清理快照。
+- 反馈写入增加目录权限检查，提交检查覆盖关联工作树。既有目录权限过宽时停止保存。
+- CLI 预检与执行标志互斥，原有单独用法不变。收紧外部文本审查权限。核对本机 [agy 1.6.3](https://antigravity.google/docs/permissions/?tab=cli) 与 [Codex 0.179.0](https://developers.openai.com/codex/cli/reference/) 帮助及官方说明。仅离线回归，未验证真实推理。
+
 - ck-maintain-skills 按反馈、行为退化和版本变化开展审计。候选反馈仅保存在技能库私有目录，增加 Git 忽略和本仓库提交检查。
 
 - ck-learn 改为按实际理解调整学习路径。新增只读 ck-explain，优先复用宿主旁路。共享 Clear Tutor 教学偏好与示例。

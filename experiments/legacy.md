@@ -36,7 +36,7 @@ export function start(flow, request, roles) {
 
 ## 使用本机订阅运行规划和审查
 
-在项目目录运行 `node live.mjs --check` 仅检查 agy usage 和 Codex 认证、额度，不发送推理。运行 `node ../tests/test-subscription.mjs` 使用模拟响应测试三步交接。
+在项目目录运行 `node live.mjs --check` （参数不可与执行确认标志混用）仅检查 agy usage 和 Codex 认证、额度，不发送推理。运行 `node ../tests/test-subscription.mjs` 使用模拟响应测试三步交接。
 
 首次使用先在 agy 的 /config 核对 Use AI Credits 已关闭，确认登录个人订阅且没有启用 API 计费。该设置无法从 usage 的百分比推断。仅在本次确认后使用下面的命令。
 

@@ -1,16 +1,17 @@
-import {mkdtempSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {rmdirSync,mkdtempSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {adapters} from './subscription.mjs';
+import {adapters,parseMode} from './subscription.mjs';
 import {run} from './flow.mjs';
 
 const flow=JSON.parse(readFileSync(new URL('./workflows/plan-review.json',import.meta.url)));
-const dir=mkdtempSync(join(tmpdir(),'caokittenflow-'));
-const api=adapters(dir, process.argv[2]==='--confirmed-google-overages-off');
 try {
+  const mode=parseMode('gemini',process.argv.slice(2));
+  const dir=mkdtempSync(join(tmpdir(),'caokittenflow-'));
+  const api=adapters(dir,mode==='run');
   await api.check();
   console.error('Subscription quota checks passed. Google overage setting needs separate confirmation.');
-  if (process.argv[2]==='--check') process.exit(0);
+  if (mode==='check') { rmdirSync(dir); process.exit(0); }
   const request=readFileSync(0,'utf8').trim();
   if (!request || request.length>3000) throw Error('Request must be 1–3000 characters');
   const record=join(dir,'artifacts');

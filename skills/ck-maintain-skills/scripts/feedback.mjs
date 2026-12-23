@@ -22,6 +22,37 @@ function candidate(){
   };
   return {skill:data.skill,observed:clean(data.observed),expected:clean(data.expected)};
 }
+function privateStore(dir){
+  if(process.platform!=='win32'){
+    if(!lstatSync(dir,{throwIfNoEntry:false})) mkdirSync(dir,{mode:0o700});
+    const stat=lstatSync(dir);
+    if(stat.uid!==process.getuid() || (stat.mode & 0o077)) throw Error('Shared feedback directory');
+    return;
+  }
+  // Restrict only a newly created store. Never rewrite existing permissions.
+  execFileSync(join(process.env.SystemRoot,'System32','WindowsPowerShell','v1.0','powershell.exe'),
+    ['-NoProfile','-NonInteractive','-Command',`
+      $ErrorActionPreference='Stop'
+      $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
+      $dir=$env:CK_PRIVATE_DIR
+      if(-not [IO.Directory]::Exists($dir)){
+        $acl=[Security.AccessControl.DirectorySecurity]::new()
+        $acl.SetAccessRuleProtection($true,$false)
+        $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','ContainerInherit,ObjectInherit','None','Allow'))
+        [void][IO.Directory]::CreateDirectory($dir,$acl)
+      }
+      $acl=[IO.Directory]::GetAccessControl($dir)
+      $trusted=@($sid.Value,'S-1-5-18','S-1-5-32-544')
+      if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $trusted){exit 1}
+      $inherits=$false
+      foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){
+        if($rule.AccessControlType -ne 'Allow'){continue}
+        if($rule.IdentityReference.Value -notin $trusted){exit 1}
+        if($rule.IdentityReference.Value -eq $sid.Value -and ($rule.InheritanceFlags -band 1)){$inherits=$true}
+      }
+      if(-not $inherits){exit 1}
+    `],{env:{...env,CK_PRIVATE_DIR:dir},stdio:'pipe',windowsHide:true,timeout:10000});
+}
 function save(){
   const item=candidate();
   const id=createHash('sha256').update(JSON.stringify(item)).digest('hex').slice(0,20);
@@ -32,7 +63,9 @@ function save(){
     throw Error('Private untracked storage not verified');
   for(const part of ['.ck','.ck/feedback']){
     const dir=join(root,part);
-    if(!lstatSync(dir,{throwIfNoEntry:false})) mkdirSync(dir,{mode:0o700});
+    if(lstatSync(dir,{throwIfNoEntry:false})?.isSymbolicLink())throw Error('Linked path');
+    if(part==='.ck/feedback')privateStore(dir);
+    else if(!lstatSync(dir,{throwIfNoEntry:false})) mkdirSync(dir,{mode:0o700});
     const stat=lstatSync(dir);
     if(!stat.isDirectory()||stat.isSymbolicLink()||realpathSync(dir)!==dir)
       throw Error('Unsafe feedback directory');

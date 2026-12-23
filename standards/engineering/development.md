@@ -2,6 +2,8 @@
 
 Establish the intended behavior, scope, constraints and observable acceptance evidence from the task and existing project. Respect prior decisions. Investigate missing facts in proportion to risk. Prefer the smallest maintainable change that preserves unrelated behavior.
 
+For nontrivial work consult [relevant domains](../INDEX.md) and weigh existing solutions before design. Apply relevant checks directly during implementation and verification, even without a review.
+
 ## Compose by need
 
 Reuse context, decisions and valid evidence. Use a reference for a rule, a skill for additional judgment, and a script for a deterministic check. Follow only relevant links. In an embedded task, inherit the caller's scope and permissions, fill the gap and return the useful delta. Avoid restarting discovery, planning or reporting.
