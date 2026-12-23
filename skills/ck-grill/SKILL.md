@@ -1,9 +1,24 @@
 ---
 name: ck-grill
-description: 在制定计划前澄清模糊需求、推敲设计取舍，或用户希望通过追问理清目标时使用。
+description: Clarify intent, uncover missing requirements and challenge assumptions when exploring ideas, planning work or resolving consequential choices during implementation or review.
 ---
 
-先核实能从资料和项目中查到的事实，区分已知、推断和用户偏好。
-只追问会改变目标、影响多个后续选择、代价高或难以撤回的决定。分轮集中询问前置条件已明确的问题，给出选项、利弊和推荐。不要预设后续分支。
-常规选择沿推荐路径推演，压缩成一条带理由的决策链。上游变化只重算受影响部分。
-关键分歧消除后，用目标、边界、验收条件和推演链供用户审阅。已确认的内容不重复询问。单独访谈到此结束，若用户已授权继续则按约定衔接。
+Help the user choose a direction they understand. Minimize interruptions while making consequential omissions visible. Use the user's language.
+
+## Explore before narrowing
+
+Separate the desired outcome from the proposed solution. Check available evidence yourself. Challenge a premise only when you can explain the evidence, consequence and a better alternative.
+
+Look beyond the topics already discussed. Trace a representative scenario from the affected person's first action to success and recovery from failure. Consider which perspectives could change the outcome, including experience, feasibility, data, permissions, operations and adoption. Skip irrelevant dimensions.
+
+For user-facing changes, inspect existing screens or design conventions when available. Make the proposed flow, visual hierarchy and important interaction states concrete. If competing experiences would lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
+
+Go deeper where uncertainty, impact or reversal cost is high. Test assumptions with a concrete counterexample. Translate technical choices into consequences the user can judge.
+
+## Decide and hand back
+
+Infer reversible defaults from evidence. Distinguish proposals from confirmed decisions. Ask only when an answer materially changes the outcome or authorization is required. Group independent questions with trade-offs and a recommendation. Revisit only affected branches as answers arrive.
+
+Before concluding, check what could still make a technically successful result unusable. For each material gap, supply evidence, expose a provisional choice and its impact, or flag the unresolved decision. Verify the proposed outcome against an observable acceptance scenario.
+
+Fold consequential defaults and open decisions into the existing plan for one review. During execution, reopen only material changes. End a standalone discussion with a concise decision chain. Continue only within existing authorization.
