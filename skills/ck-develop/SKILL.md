@@ -1,9 +1,8 @@
 ---
 name: ck-develop
-description: 开发功能、维护项目、修复缺陷或扩展插件时使用，按影响范围调整工作量。
+description: Build, maintain or repair software and plugins in the current agent, including implementation from an existing plan.
 ---
 
-从真实技能路径读取[ck-files](../ck-files/SKILL.md)，按任务查阅[共享规范](../../standards/INDEX.md)。先读相关项目约定，定位实际行为和验收依据。小改动直接做最小修改并针对性验证。只要求计划时不落地代码。
-关键需求有歧义时使用 ck-grill。跨模块或难撤销的改动先比较替代方案，按能独立验证的行为切分。按风险使用 ck-review 复核方案或变更，不创建协作者。用户明确要求协作时由主会话切换到 cks 或 cks-review。
-用现有工具验证每项行为。失败时先区分实现、环境和需求问题。根据证据修复并复测，重复失败且无新证据时说明阻塞。对照差异，按 [ck-docs](../ck-docs/SKILL.md) 在当前项目检查文档；开发默认同步受影响的说明与索引，必要时精简、按主题拆分本次要改的文档，尊重只读或不改文档的要求，不顺带重组项目。
-简述变更、验证证据和剩余风险。提交、推送、发布按用户授权执行。
+Work within the current agent. Do not delegate. If assigned a slice by a coordinator, keep to that scope and return the change, evidence and unresolved risks.
+
+Apply the [development principles](../../standards/engineering/development.md) from the real skill path. Adapt the approach to the task. Preserve explicit requirements, including plan-only requests.

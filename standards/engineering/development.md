@@ -1,0 +1,19 @@
+# Development
+
+Establish the intended behavior, scope, constraints and observable acceptance evidence from the task and existing project. Respect prior decisions. Investigate missing facts in proportion to risk. Prefer the smallest maintainable change that preserves unrelated behavior.
+
+## Compose by need
+
+Reuse context, decisions and valid evidence. Use a reference for a rule, a skill for additional judgment, and a script for a deterministic check. Follow only relevant links. In an embedded task, inherit the caller's scope and permissions, fill the gap and return the useful delta. Avoid restarting discovery, planning or reporting.
+
+- For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
+- For writes respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync directly affected docs and indexes unless excluded. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
+- Use [ck-handoff](../../skills/ck-handoff/SKILL.md) when work needs to resume elsewhere. Avoid creating records solely to connect steps in one session.
+
+## Evidence and delivery
+
+Verify changed behavior using [appropriate checks](testing.md). Reuse results when the tested revision, environment and coverage still support the claim. After a change, recheck affected paths and integration points. Respect mandatory project checks and user requests. Diagnose failures before retrying. Report any unverified outcome.
+
+Use [ck-review](../../skills/ck-review/SKILL.md) for systematic assessment when requested or justified by residual risk, such as a changed public contract or unclear coverage. Keep review separate from authorized implementation. No automatic full review or extra review round.
+
+Summarize the result, supporting evidence and remaining risks once. Keep commits, pushes and releases within authorization.
