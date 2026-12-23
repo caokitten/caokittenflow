@@ -1,0 +1,12 @@
+# Maintain meaning with less text
+
+Write for the intended reader. One topic per document, one owner per fact. Remove repeated meaning and filler, preserve rationale, warnings and examples that change outcomes. Link to stable source material. Redact secrets, private data and unnecessary logs.
+
+- Plan: goal, decisions, dependencies, next actions, acceptance and open questions. Reference the spec. Avoid transcripts and speculative code.
+- Progress: replace the current snapshot with verified state, blockers, next action and references. Keep history in commits or issues.
+- Specs and guides: describe observable behavior, boundaries, prerequisites and usable steps. Check commands and update public examples after interface changes.
+- Testing: keep durable instructions near the test suite or docs/testing/. Record setup, isolation, command, expected result, coverage and known gaps. Keep temporary tests, screenshots and execution logs outside the project during review.
+- Reviews and handoffs: order findings by impact, cite evidence, distinguish unresolved concerns and unverified paths. Avoid duplicating the plan.
+- Architecture and decisions: update current structure separately from historical reasoning. Link superseding decisions.
+
+Check freshness when behavior, dependencies, paths or decisions change. Age alone is not proof. Correct confirmed drift within scope, flag uncertain intent, and preserve historical context. On completion extract durable knowledge from task materials only when useful. Retire superseded files only within explicit authority.

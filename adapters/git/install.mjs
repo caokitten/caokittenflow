@@ -1,0 +1,17 @@
+import {execFileSync} from 'node:child_process';
+import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {isAbsolute,join,resolve} from 'node:path';
+const target=process.argv[2];
+if(!target||!isAbsolute(target))throw Error('Pass an absolute target repository root');
+const git=(...args)=>execFileSync('git',args,{cwd:target,encoding:'utf8'}).trimEnd();
+if(resolve(git('rev-parse','--show-toplevel'))!==resolve(target))throw Error('Select repository root');
+if(git('config','--list','--name-only').split(/\r?\n/).includes('core.hookspath'))throw Error('Existing hooksPath');
+const dir=resolve(target,git('rev-parse','--git-path','hooks'));
+const hook=join(dir,'pre-commit');
+if(existsSync(hook))throw Error('Existing pre-commit hook; integrate manually');
+const quote=s=>"'"+s.replaceAll('\\','/').replaceAll("'","'\\''")+"'";
+const script=fileURLToPath(new URL('../../skills/ck-docs/scripts/check-docs.mjs',import.meta.url));
+mkdirSync(dir,{recursive:true});
+writeFileSync(hook,'#!/bin/sh\n# caokittenflow docs\nexec '+quote(process.execPath)+' '+quote(script)+' --staged\n',{flag:'wx',mode:0o755});
+console.log(hook);

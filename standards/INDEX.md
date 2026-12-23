@@ -7,3 +7,5 @@ Use project requirements first. Load only relevant references, combining domains
 - [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for endpoints and contracts. [Frontend](engineering/frontend.md) for browser paths. For full software reviews inventory all applicable interfaces, pages and user journeys.
 - [UI](design/ui.md), [UX](design/ux.md), [accessibility](design/accessibility.md) and [microcopy](design/microcopy.md) for user-visible surfaces. Select [profiles](../profiles/INDEX.md) separately for style.
 - [Writing](writing/content.md) for articles. [Prompts](prompting/skills.md) for agent instructions. [Media](media/quality.md) for images, video and audio.
+
+- [Document ownership](documentation/placement.md) and [quality](documentation/quality.md) when knowledge changes. Use [character budgets](../docs/doc-check.md) for length checks.

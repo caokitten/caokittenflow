@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 const base=mkdtempSync(join(tmpdir(),'ck-docs-test-'));
-const script=fileURLToPath(new URL('../skills/ck-docs/scripts/inventory.mjs',import.meta.url));
+const script=fileURLToPath(new URL('../skills/ck-files/scripts/inventory.mjs',import.meta.url));
 const run=(...args)=>spawnSync(process.execPath,[script,...args],{cwd:base,encoding:'utf8'});
 try {
   const module=join(base,'sample','web');

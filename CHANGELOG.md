@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- 新增 ck-files，拆分文件生命周期和文档内容维护。盘点脚本移至 skills/ck-files/scripts/。新增按类型和路径配置的字符检查及可选 Git 钩子。
+
 - 新增 ck-docs，在当前目标项目或模块管理文档，默认只读。提供可选的只读目录盘点脚本。
 
 - 将 ck-cross-review 拆为 ck-review、cks、cks-review。旧的跨模型需求使用 cks-review 并指定目标模型。重装后核对旧链接归属再解除。外部 CLI 迁至 adapters/agents/，旧版流程仍复用同一订阅保护。

@@ -1,0 +1,28 @@
+{
+  "limits": {
+    "instructions": [1600, 3200],
+    "skill": [2400, 4800],
+    "progress": [800, 1600],
+    "plan": [3000, 6000],
+    "review": [2200, 4400],
+    "handoff": [1200, 2400],
+    "decision": [1600, 3200],
+    "guide": [4500, 9000],
+    "document": [4000, 8000]
+  },
+  "paths": {
+    "**/AGENTS.md": "instructions",
+    "**/SKILL.md": "skill",
+    "**/progress.md": "progress",
+    "**/review.md": "review",
+    "**/reviews/**/*.md": "review",
+    "**/handoff.md": "handoff",
+    "**/handoffs/**/*.md": "handoff",
+    "**/plan.md": "plan",
+    "**/plans/**/*.md": "plan",
+    "**/adr/**/*.md": "decision",
+    "**/README.md": "guide",
+    "**/*.md": "document",
+    "**/*.mdx": "document"
+  }
+}

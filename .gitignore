@@ -23,6 +23,8 @@ node_modules/
 /.secrets/
 
 # Local agent runs and handoff material
+/.ck/*
+!/.ck/docs.json
 /.caokittenflow/
 /.workflow/
 /runs/

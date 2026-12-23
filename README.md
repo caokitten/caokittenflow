@@ -9,6 +9,7 @@
 | 通用多 Agent 协作 | /cks | $cks |
 | 多 Agent 审查 | /cks-review | $cks-review |
 | 按风险开发、维护或扩展插件 | /ck-develop | $ck-develop |
+| 管理项目文件和生命周期 | /ck-files | $ck-files |
 | 管理当前项目文档 | /ck-docs | $ck-docs |
 | 快速学习和练习 | /ck-learn | $ck-learn |
 | 跨会话交接 | /ck-handoff | $ck-handoff |
@@ -20,7 +21,9 @@
 
 ## 项目文档管理
 
-[ck-docs](skills/ck-docs/SKILL.md) 在当前会话负责的项目或指定模块工作。单独调用只盘点。使用 `$ck-docs 只同步 web 模块此次变更涉及的使用说明和索引` 可限定写入范围。沿用目标项目约定，缺少约定时参考[文档归属表](skills/ck-docs/references/placement.md)。技能仓库本身的维护由 ck-maintain-skills 负责。
+[ck-files](skills/ck-files/SKILL.md) 负责物理归属与生命周期。一次性材料放系统临时目录，需要跨会话延续的材料按需放 .ck/，长期知识归项目文档。参见[字符预算、项目覆盖和 Git 钩子](docs/doc-check.md)。
+
+[ck-docs](skills/ck-docs/SKILL.md) 在当前会话负责的项目或指定模块工作。单独调用只盘点，明确请求全面整改时才全量整理。开发时主动同步本次变更影响的说明。使用 `$ck-docs 只同步 web 模块此次变更涉及的使用说明和索引` 可限定写入范围。沿用目标项目约定，缺少约定时参考[文档归属表](standards/documentation/placement.md)。技能仓库本身的维护由 ck-maintain-skills 负责。
 
 ## 试用
 
