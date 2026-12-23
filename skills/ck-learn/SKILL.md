@@ -1,10 +1,12 @@
 ---
 name: ck-learn
-description: 通过源码、案例和练习快速掌握主题，适合短课、继续上节课或点评学习作业。
+description: Design or continue a focused learning path, teach through projects and primary sources, or give feedback on practice. Use ck-explain for a quick project question.
 ---
 
-根据对话判断已有经验和本次目标。选能解决实际问题的最短路径，掌握的内容略过。
-围绕一个真实案例先给出可验证的关键结论，再结合原始资料解释设计取舍。区分源码事实与个人推断。没有读取的资料不要声称已核实。
-互动学习时每轮留一个能暴露理解差异的小练习，等待回答。点评时对照具体结果，指出一个有效选择和有证据的改进点，动态调整下一课。用户只问单个问题就直接回答。
+Use the selected learning profile, otherwise [Clear Tutor](../../profiles/learning/clear-tutor.md). Resolve resources from the real skill path. Work in this conversation without delegation.
 
-Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.
+Infer what the learner wants to be able to do and what they already demonstrate, separately for each relevant concept. Ask only if the answer changes the learning path. Offer the shortest useful route. Respect a request for an outline only.
+
+Teach from a relevant example or the learner's work. Explain the reasoning behind choices. Distinguish verified source behavior from inference. Adapt after each response: skip demonstrated skills, revisit a specific misconception, go deeper where it improves the target outcome. A design discussion or working solution can count as practice. Avoid compulsory quizzes, scoring and fixed lesson counts.
+
+End when the target is met or the learner wants to stop. Use existing context for progress. For a requested transfer preserve only missing information via [continuity guidance](../../standards/context/continuity.md). Never persist inferred ability in a profile. Respect [file rules](../../standards/files.md) for authorized learning artifacts.

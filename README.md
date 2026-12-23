@@ -12,7 +12,8 @@
 | 管理项目文件和生命周期 | /ck-files | $ck-files |
 | 管理当前项目文档 | /ck-docs | $ck-docs |
 | 多 Agent 协作开发 | /cks-develop | $cks-develop |
-| 快速学习和练习 | /ck-learn | $ck-learn |
+| 系统学习和练习 | /ck-learn | $ck-learn |
+| 项目内即时解释 | /ck-explain | $ck-explain |
 | 交接与按需快照 | /ck-handoff | $ck-handoff |
 | 核实状态并恢复任务 | /ck-resume | $ck-resume |
 | 检查技能是否需要调整 | /ck-maintain-skills | $ck-maintain-skills |
@@ -20,6 +21,12 @@
 在仓库根目录运行 `node scripts/install.mjs`，将 skills 下各目录链接到 ~/.agents/skills。再次运行可补齐缺失入口，同名冲突停止。更新源文件后重新加载技能。移动仓库前先解除对应目录链接，不要删除源目录。其他宿主保留 skills/、standards/、profiles/、adapters/ 相对结构。跟随链接后从真实 SKILL.md 路径解析引用。
 
 [Antigravity CLI](https://antigravity.google/docs/skills/) 用 /skills reload 刷新。在已信任的工作区输入 / 查看候选。[Codex](https://developers.openai.com/codex/skills/) 使用 $ 加技能名或 /skills 选择。若当前会话未刷新则新开会话。普通技能可按 description 匹配。cks 系列必须由用户明确选择，Codex 另有显式调用策略。普通聊天无需加载。
+
+## 学习与即时解释
+
+[ck-learn](skills/ck-learn/SKILL.md) 用于独立学习，按目标调整课程。[ck-explain](skills/ck-explain/SKILL.md) 用于项目中的局部疑问。两者默认使用 [Clear Tutor](profiles/learning/clear-tutor.md)。其他模型也可以只加载该文件。具体教法可调整，只有明确确认的长期偏好才写入档案。
+
+希望隔离时先用宿主提供的旁路入口，如 Antigravity 的 /btw 或支持 /side 的 Codex 客户端。在旁路中提问，按宿主能力选择技能。不要假设嵌套斜杠命令可用。直接在主会话调用解释技能仍占用该会话上下文。只有用户主动要求，才带回所选结论。
 
 ## 交接与恢复
 

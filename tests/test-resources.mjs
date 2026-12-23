@@ -18,7 +18,7 @@ function walk(dir){
   }
 }
 for(const area of ['skills','standards','profiles','adapters','docs'])walk(join(root,area));
-for(const name of ['ck-review','cks','cks-review','ck-develop','cks-develop','ck-handoff','ck-resume']){
+for(const name of ['ck-review','cks','cks-review','ck-develop','cks-develop','ck-handoff','ck-resume','ck-learn','ck-explain']){
   const base=join(root,'skills',name);
   assert.ok(existsSync(join(base,'SKILL.md')));
   if(name.startsWith('cks')) assert.match(read(join(base,'agents/openai.yaml')),/^ +allow_implicit_invocation: false$/m);
