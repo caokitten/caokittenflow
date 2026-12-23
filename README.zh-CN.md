@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [MIT](LICENSE)
 
-一套给 AI Agent 使用的 Markdown Skills，适用于 Antigravity CLI 和 Codex。按需组合需求讨论、开发、审查和交接。
+一套面向 AI Agent 的 Markdown 技能集。13 个技能可独立使用，也可按需组合，涵盖需求讨论、开发、审查、学习与协作。
 
 在 Codex 中试试这条请求。
 

@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
-13 Markdown skills for Antigravity CLI and Codex. Use one for a quick question or combine them to plan, build, review and hand off a project.
+A collection of 13 composable Markdown skills for AI agents. Use one for a quick question or combine them to plan, build, review and hand off a project.
 
 Try this in Codex when you know the goal but haven't chosen an approach.
 
