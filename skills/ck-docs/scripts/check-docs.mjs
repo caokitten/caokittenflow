@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {readFileSync,lstatSync} from 'node:fs';
+import {readFileSync,lstatSync,realpathSync} from 'node:fs';
 import {isAbsolute,relative,resolve} from 'node:path';
 
 
@@ -67,6 +67,11 @@ function main(args){
       if(stat?.isSymbolicLink())throw Error('Refuse linked path: '+path);
     }
     return decode(readFileSync(path));
+  }
+  if(staged && realpathSync(root)===realpathSync(new URL('../../../',import.meta.url))){
+    for(const path of index.keys()){
+      if(/^\.ck\/feedback(?:\/|$)/i.test(path))throw Error('Private skill feedback must not be staged');
+    }
   }
   const select=rules(JSON.parse(read(config,true)));
   const names=staged?git('diff','--cached','--no-renames','--name-only','--diff-filter=ACMT','-z').toString().split('\0').filter(Boolean)

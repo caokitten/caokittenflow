@@ -73,6 +73,8 @@ node adapters/agents/review.mjs gemini --check
 
 ## 维护
 
+[ck-maintain-skills](skills/ck-maintain-skills/SKILL.md) 根据实际反馈、模型和宿主变化按需审计。日常使用只记录已授权、有长期价值的脱敏候选。记录位于技能库的 `.ck/feedback/`，不写入当前项目。详见[维护与私有反馈](docs/maintenance.md)。
+
 从 [维护规范](docs/maintenance.md) 开始，查看 [变更记录](CHANGELOG.md)。在仓库根目录运行 `node --test tests/*.mjs` 执行离线回归。首次运行的终端信任和账号隐私选项由用户管理。
 
 [旧版流程](experiments/legacy.md) 仅作对照和回归。原命令改为 `node experiments/cli.mjs` 和 `node experiments/live.mjs`。

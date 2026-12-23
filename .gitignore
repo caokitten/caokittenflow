@@ -25,6 +25,8 @@ node_modules/
 # Local agent runs and handoff material
 /.ck/*
 !/.ck/docs.json
+# Private skill feedback, never versioned
+/.ck/feedback/
 /.caokittenflow/
 /.workflow/
 /runs/

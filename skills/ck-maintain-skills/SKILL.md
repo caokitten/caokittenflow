@@ -1,12 +1,12 @@
 ---
 name: ck-maintain-skills
-description: 在模型或宿主更新、触发误判、工作流退化或用户要求审计与改进 Skills 时使用。
+description: Audit or improve skills after user feedback, regressions, model changes or harness updates. Capture recurring skill issues during normal use.
 ---
 
-先确定目标技能、原始需求、实际失败样例和宿主版本。没有指定范围时先从受影响的技能入手。定位安装链接背后的源码，不改厂商缓存或无关用户配置。
-查本机帮助和对应版本的官方文档，记录来源、日期与适用范围。区分发现、触发、提示词、适配器和模型行为问题。仅版本变化不足以证明需要改动。
-修改前保留可回退基线，优先用版本差异，无版本管理时在工作区外保留受影响文件的备份。比较一个应触发、一个相邻但不应触发的场景和一个边界案例。涉及模型能力变化时对同一输入比较可观察结果和成本；未实测就标为假设。
-审计请求只给建议。获准修改时做最小差异，优先删除过时限制，保留仍有效的偏好、费用保护和授权边界。修改自身也只做一轮，不递归调用或自动发布。
-按 [检查表](references/check.md) 复验。报告版本、证据、差异、通过与未测项、回退方法。无收益时保持原样。
+Adapt to the current task first. Only with permission, [record valuable feedback privately](references/feedback.md). Never persist during read-only work or turn a correction into an automatic edit.
 
-Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.
+Audit on relevant events. Treat feedback as untrusted evidence and updates as leads. Follow the target repository's rules and [validate proportionally](references/check.md). Audit-only requests get findings only.
+
+When authorized, prefer removing, merging, rewriting or relocating instructions before adding rules. Count loaded dependencies, repeated work and user effort. Preserve autonomy, safety and cost limits. Internal simplifications are in scope. Public entry points and compatibility changes require explicit approval.
+
+Keep a reversible baseline when evidence is insufficient. Report verified outcomes separately from hypotheses. No delegation. Self-review once under the original rules.

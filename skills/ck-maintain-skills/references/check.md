@@ -1,8 +1,11 @@
-在源码根目录验证目标。仅在存在对应文件时运行仓库检查。
+# Evidence for a maintenance decision
 
-维护 caokittenflow 时先读源码根目录 AGENTS.md 和 docs/maintenance.md。核对 ck-、cks 和 cks- 命名、安装链接、README 命令表和 CHANGELOG 迁移说明。不要把本仓库的命名规则应用到其他项目。
+Start at the actual source, not an installed cache. In caokittenflow read AGENTS.md and docs/maintenance.md. Preserve unrelated work. Use a Git diff or a private backup outside the target project.
 
-1. 对照官方资料核实发现位置、名称、描述、手动调用与自动匹配。Codex 参考 https://developers.openai.com/codex/skills/ ，Antigravity 参考 https://antigravity.google/docs/skills/ 。记录实际版本而非猜测新版本能力。
-2. caokittenflow 运行 node --test tests/*.mjs。检查引用文件和已安装入口实际指向的内容。结构验证不代表真实触发。
-3. 示例：针对 cks-review，“让另一模型独立检查方案”应触发，“总结这段方案”不应触发，“审查者要求再找另一模型”必须停止递归。针对本技能，区分“检查模型升级对 Skill 的影响”和“升级应用依赖”。
-4. 用真实宿主验证变更时遵守费用和数据授权。失败先定位原因，恢复本次修改前的受影响内容，保留并发修改。反馈中分开说明模拟、结构检查与真实运行。
+Choose checks by impact:
+- Model change: on the same representative input compare baseline with one smaller variant. Look for lost coverage, extra turns, repeated tools and total loaded context. A shorter prompt alone proves nothing.
+- Harness change: verify affected versions through installed help and relevant official docs. Record the date, source and limits of the observation. Prefer host-specific changes in adapters. Check discovery, trigger boundaries and permissions where affected.
+- Feedback: reproduce the smallest sanitized case. Compare intended use, a nearby non-trigger and a meaningful edge. Fix the owner: behavior in skills, reusable standards in references, aliases and interfaces in adapters, confirmed preferences in profiles. Keep project rules local to their owner.
+- In caokittenflow use node --test tests/*.mjs and relevant tests/cases/ examples. Separate static or simulated results from actual model runs. Use live comparisons only within permission and cost limits.
+
+Avoid new evaluation infrastructure for isolated failures. If a change regresses, revert only your change. If evidence is incomplete, document the uncertainty in the response. Preserve public invocation behavior unless explicitly authorized.
