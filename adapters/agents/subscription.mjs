@@ -61,9 +61,11 @@ export function checkGemini(usage) {
 }
 
 export function checkCodex(login,q) {
+  const balance=q?.credits?.balance;
   if (login.trim()!=='Logged in using ChatGPT' || !['plus','pro'].includes(q?.planType)
     || q.limitId!=='codex' || q.credits?.hasCredits!==false || q.credits.unlimited!==false
-    || !/^0(\.0+)?$/.test(String(q.credits.balance)) || q.rateLimitReachedType || q.spendControlReached
+    || !(balance===0 || (typeof balance==='string' && /^0(\.0+)?$/.test(balance)))
+    || q.rateLimitReachedType || q.spendControlReached
     || ![q.primary,q.secondary].every(w=>Number.isFinite(w?.usedPercent) && w.usedPercent>=0 && w.usedPercent<=80))
     throw Error('Codex ChatGPT subscription, zero extra credits or quota not confirmed');
 }
@@ -78,6 +80,22 @@ export function parseMode(target,flags) {
 const settings=JSON.stringify({permissions:{deny:[
   'command(*)','read_file(*)','write_file(*)','read_url(*)','execute_url(*)','download_url(*)','mcp(*)'
 ]}});
+
+// One request must yield exactly one complete text turn.
+function codexReply(lines){
+  const events=lines.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  if(events[0]?.type==='thread.started')events.shift();
+  if(events.shift()?.type!=='turn.started' || events.pop()?.type!=='turn.completed')
+    throw Error('Incomplete Codex turn');
+  let answer;
+  for(const e of events){
+    if(!['item.started','item.completed'].includes(e?.type) || !['reasoning','agent_message'].includes(e.item?.type))
+      throw Error('Unexpected Codex event in text review');
+    if(e.type==='item.completed' && e.item.type==='agent_message')answer=e.item.text;
+  }
+  if(typeof answer!=='string'||!answer.trim())throw Error('Missing Codex response');
+  return answer;
+}
 
 export function adapters(cwd, confirmed, exec=cli) {
   async function google() { checkGemini(await exec('agy',['usage'],cwd)); }
@@ -111,16 +129,7 @@ export function adapters(cwd, confirmed, exec=cli) {
       const lines = await exec('codex',['exec','--ignore-user-config','--skip-git-repo-check',
         '--disable','shell_tool','--disable','unified_exec','--disable','multi_agent','--disable','multi_agent_v2',
         '-c','web_search="disabled"','--ephemeral','--sandbox','read-only','--json','-'],cwd,prompt);
-      const events = lines.split(/\r?\n/).map(s=>JSON.parse(s));
-      for(const e of events){
-        if(['thread.started','turn.started','turn.completed'].includes(e.type)) continue;
-        if(['item.started','item.completed'].includes(e.type) && ['reasoning','agent_message'].includes(e.item?.type)) continue;
-        throw Error('Unexpected Codex event in text review');
-      }
-      const answer = events.filter(e=>e.type==='item.completed' && e.item?.type==='agent_message').at(-1);
-      if (!answer?.item.text?.trim() || !events.some(e=>e.type==='turn.completed')
-        || events.some(e=>['turn.failed','error'].includes(e.type))) throw Error('Codex did not complete');
-      return answer.item.text;
+      return codexReply(lines);
     }
   };
 }

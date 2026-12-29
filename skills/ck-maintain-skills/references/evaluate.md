@@ -1,6 +1,6 @@
 # Does the skill help?
 
-Pick the smallest relevant example from [existing cases](../../../tests/cases/). Define observable success and unacceptable side effects before seeing outputs. Keep expectations out of the prompt. Test a nearby non-trigger or boundary when it could reverse a decision.
+Pick a representative [case](../../../tests/cases/). Give both groups the same requirements. Define success and unacceptable side effects up front. Keep scoring checks private, including a boundary or non-trigger when useful. For critical code, assess [test effectiveness](../../../standards/engineering/testing.md) before crediting coverage.
 
 ## Compare only the variable in question
 

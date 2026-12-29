@@ -1,10 +1,11 @@
 # Select by target
 
-Use project requirements first. For broad, uncertain or costly changes trace the intended outcome through affected surfaces, dependencies and failure recovery. Select only domains that could change a decision or verification. For narrow, understood tasks go directly to the needed rule. Revisit only changed assumptions.
+Use project requirements first. For narrow tasks go directly to the needed rule. Otherwise trace the intended outcome through affected surfaces, shared dependencies and failure recovery. Choose domains and checks by impact. Reserve exhaustive inventories for full reviews or explicit requirements. Revisit only changed assumptions.
 
 Use principles, likely omissions and observable evidence by default. Check explicit safety, authorization, cost and deterministic gates individually. Stop on unverified prerequisites. Follow useful links once, never expand the whole tree.
 
 - [Reuse](reuse.md) when planning, building or evaluating a nontrivial capability that may already exist.
+- [Engineering decisions and debt](engineering/maintenance.md) when accepting a material limitation, revisiting a trade-off or assessing deferred work.
 - [Files](files.md) before creating or moving anything. [Collaboration](collaboration.md) only for user-selected teams.
 - [Development](engineering/development.md) for implementing changes and reusing evidence. [Architecture](engineering/architecture.md) for boundaries and evolution. [Code](engineering/code-quality.md) for implementation and comments. [Documentation](engineering/documentation.md) for maintenance and public contracts.
 - [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for endpoints and contracts. [Frontend](engineering/frontend.md) for browser paths. For full software reviews inventory all applicable interfaces, pages and user journeys.

@@ -18,6 +18,7 @@ function walk(dir){
   }
 }
 for(const area of ['skills','standards','profiles','adapters','docs'])walk(join(root,area));
+assert.match(read(join(root,'standards/INDEX.md')),/\]\(engineering\/maintenance\.md\)/);
 for(const name of readdirSync(join(root,'skills'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
   const base=join(root,'skills',name);
   assert.ok(existsSync(join(base,'SKILL.md')));

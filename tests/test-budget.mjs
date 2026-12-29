@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,mkdirSync,rmSync,existsSync,symlinkSync,unlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +11,8 @@ env.GIT_CONFIG_GLOBAL=join(cwd,'absent');
 const call=(bin,...args)=>spawnSync(bin,args,{cwd,env,encoding:'utf8'});
 const git=(...args)=>call('git',...args);
 const ok=r=>assert.equal(r.status,0,r.stderr);
-const install=()=>call(process.execPath,fileURLToPath(new URL('../adapters/git/install.mjs',import.meta.url)),cwd);
+const installer=fileURLToPath(new URL('../adapters/git/install.mjs',import.meta.url));
+const install=(target=cwd,extra={})=>spawnSync(process.execPath,[installer,target],{cwd,env:{...env,...extra},encoding:'utf8'});
 const write=(p,s)=>writeFileSync(join(cwd,p),s);
 const commit=()=>git('-c','user.email=test@example.invalid','-c','user.name=test','commit','-m','example');
 try{
@@ -52,5 +53,25 @@ try{
   write('.ck/docs.json','{"limits":{"note":[9,2]}}');
   ok(git('add','.ck/docs.json'));
   assert.match(commit().stderr,/Invalid/);
+  const other=join(cwd,'other'),chosen=join(cwd,'chosen'),linked=join(cwd,'linked');
+  ok(git('init','-q',other));
+  ok(git('init','-q',chosen));
+  const otherGit=join(other,'.git');
+  ok(install(chosen,{GIT_DIR:otherGit,GIT_COMMON_DIR:otherGit,GIT_WORK_TREE:chosen}));
+  assert.ok(!existsSync(join(otherGit,'hooks/pre-commit')));
+  assert.ok(existsSync(join(chosen,'.git/hooks/pre-commit')));
+
+  const shared=join(cwd,'shared'),hooks=join(otherGit,'hooks');
+  mkdirSync(shared);
+  rmSync(hooks,{recursive:true,force:true});
+  symlinkSync(shared,hooks,process.platform==='win32'?'junction':'dir');
+  try{
+    assert.notEqual(install(other).status,0);
+    assert.ok(!existsSync(join(shared,'pre-commit')));
+  }finally{unlinkSync(hooks);}
+  ok(git('-C',other,'-c','user.name=test','-c','user.email=test@example.invalid','commit','--allow-empty','-qm','fixture'));
+  ok(git('-C',other,'worktree','add','-q','--detach',linked));
+  ok(install(linked));
+  assert.ok(existsSync(join(hooks,'pre-commit')));
   console.log('OK: staged config and text, exclude, Unicode, CRLF, warn, block, existing hook');
 }finally{rmSync(cwd,{recursive:true,force:true});}

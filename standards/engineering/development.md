@@ -1,6 +1,6 @@
 # Development
 
-Establish the intended behavior, scope, constraints and observable acceptance evidence from the task and existing project. Respect prior decisions. Investigate missing facts in proportion to risk. Prefer the smallest maintainable change that preserves unrelated behavior.
+Establish intended behavior, constraints and observable acceptance evidence. Respect prior decisions. Trace affected callers, contracts, configuration and tests in proportion to risk. Fix the cause with the smallest complete change, preserving safeguards and unrelated behavior.
 
 For nontrivial work consult [relevant domains](../INDEX.md) and weigh existing solutions before design. Apply relevant checks directly during implementation and verification, even without a review.
 

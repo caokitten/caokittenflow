@@ -32,6 +32,8 @@ node "$ck/skills/ck-docs/scripts/check-docs.mjs" --staged
 node "$ck/adapters/git/install.mjs" (Get-Location).Path
 ~~~
 
-安装器仅添加本地 pre-commit，遇到已有钩子或自定义 hooksPath 会停止。可在已有钩子中集成上面的 --staged 命令并传递非零退出码。钩子依赖当前 Node 和技能库的绝对位置。移动前检查安装输出路径，只移除自己安装且带 caokittenflow docs 标识的钩子，再重新安装。Git 工作树可能共享钩子。本地钩子可绕过，不随克隆传播。
+安装器仅在目标仓库的公共 Git 目录添加本地 pre-commit，忽略父进程指定的其他工作树。关联工作树共享钩子。遇到符号链接重定向、已有钩子或自定义 hooksPath 时停止。可在已有钩子中集成上面的 --staged 命令并传递非零退出码。
+
+钩子依赖当前 Node 和技能库的绝对位置。移动前检查安装输出路径，只移除自己安装且带 caokittenflow docs 标识的钩子，再重新安装。本地钩子可绕过，不随克隆传播。
 
 检查器只报告，不修改、暂存或提交文档。失败后先删除重复内容，再按主题拆分并维护索引。语义、安全和过期判断由 [ck-docs](../skills/ck-docs/SKILL.md) 负责。

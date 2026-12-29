@@ -8,6 +8,6 @@ Write for the intended reader. One topic per document, one owner per fact. Remov
 - Testing: keep durable instructions near the test suite or docs/testing/. Record setup, isolation, command, expected result, coverage and known gaps. Keep temporary tests, screenshots and execution logs outside the project during review.
 - Handoffs: preserve only the [missing context](../context/continuity.md) needed for recovery. Link to Progress.
 - Reviews: order findings by impact, cite evidence, distinguish unresolved concerns and unverified paths. Avoid duplicating the plan.
-- Architecture and decisions: update current structure separately from historical reasoning. Link superseding decisions.
+- Architecture and decisions: separate current structure from historical reasoning. For [engineering trade-offs](../engineering/maintenance.md), link superseding decisions and retain their original context.
 
 Check freshness when behavior, dependencies, paths or decisions change. Age alone is not proof. Correct confirmed drift within scope, flag uncertain intent, and preserve historical context. On completion extract durable knowledge from task materials only when useful. Retire superseded files only within explicit authority.

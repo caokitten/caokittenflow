@@ -7,6 +7,9 @@ const quota=['Weekly','Five Hour'].map(k=>'Gemini Models\t'+k+' Limit Remaining\
 const q={limitId:'codex',planType:'plus',credits:{hasCredits:false,unlimited:false,balance:'0'},
   primary:{usedPercent:4},secondary:{usedPercent:40}};
 const login='Logged in using ChatGPT';
+const start={type:'turn.started'},end={type:'turn.completed'};
+const message=text=>({type:'item.completed',item:{type:'agent_message',text}});
+const stream=(...events)=>events.map(e=>JSON.stringify(e)).join('\n');
 const calls=[];
 async function mock(name,args,cwd,input){
   if(args[0]==='usage') return quota;
@@ -14,12 +17,17 @@ async function mock(name,args,cwd,input){
   if(args[0]==='app-server') return q;
   calls.push(name);
   if(name==='codex'){
+    assert.equal(args[args.indexOf('--sandbox')+1],'read-only');
     for(const feature of ['shell_tool','unified_exec','multi_agent','multi_agent_v2'])
       assert.equal(args[args.indexOf(feature)-1],'--disable');
     assert.ok(args.includes('web_search="disabled"'));
     assert.match(input,/initial-plan/);
-    return '{"type":"item.completed","item":{"type":"agent_message","text":"review-notes"}}\n{"type":"turn.completed"}';
+    return stream({type:'thread.started'},start,message('review-notes'),end);
   }
+  assert.ok(args.includes('--sandbox') && args.includes('--disable-slash-commands'));
+  const deny=JSON.parse(args[args.indexOf('--settings')+1]).permissions.deny;
+  for(const action of ['command','read_file','write_file','read_url','execute_url','download_url','mcp'])
+    assert.ok(deny.includes(action+'(*)'),action);
   if(calls.length===3) assert.match(args.at(-1),/review-notes/);
   return JSON.stringify({status:'SUCCESS',response:calls.length===1?'initial-plan':'revision'});
 }
@@ -32,7 +40,6 @@ assert.throws(()=>checkCodex(login,{...q,primary:{usedPercent:98}}));
 await assert.rejects(run(flow,{request:'test'},adapters('.',false,mock).invoke));
 assert.equal(await run(flow,{request:'test'},adapters('.',true,mock).invoke),'revision');
 assert.deepEqual(calls,['agy','codex','agy']);
-console.log('OK: subscription guards and mocked agy -> codex -> agy');
 const check='--check',confirm='--confirmed-google-overages-off';
 for(const target of ['gemini','codex']){
   assert.equal(parseMode(target,[check]),'check');
@@ -43,20 +50,24 @@ assert.throws(()=>parseMode('gemini',[]));
 assert.throws(()=>parseMode('codex',[confirm]));
 assert.equal(parseMode('gemini',[confirm]),'run');
 assert.equal(parseMode('codex',[]),'run');
-const unsafe=adapters('.',true,async(name,args)=>{
-  if(args[0]==='exec')return [
-    {type:'item.started',item:{type:'command_execution'}},
-    {type:'item.completed',item:{type:'agent_message',text:'ok'}},
-    {type:'turn.completed'}
-  ].map(x=>JSON.stringify(x)).join('\n');
-  if(args[0]==='--mode'){
-    assert.ok(args.includes('--sandbox') && args.includes('--disable-slash-commands'));
-    assert.ok(JSON.parse(args[args.indexOf('--settings')+1]).permissions.deny.includes('command(*)'));
-    return JSON.stringify({status:'SUCCESS',response:'ok',toolCalls:[{}]});
-  }
-  return mock(name,args);
-});
-await assert.rejects(unsafe.invoke({role:'reviewer'}),/Unexpected Codex/);
+const unsafe=adapters('.',true,async(name,args)=>args[0]==='--mode'
+  ? JSON.stringify({status:'SUCCESS',response:'ok',toolCalls:[{}]}) : mock(name,args));
 await assert.rejects(unsafe.invoke({role:'planner'}),/Unexpected Gemini/);
+for(const events of [
+  [start,{type:'item.started',item:{type:'command_execution'}},message('ok'),end],
+  [start,message('first'),end,start,message('partial')],
+  [start,end,message('late')], [message('early'),end], [start,message('unfinished')],
+  [start,message('ok'),end,end], [start,message('empty'),message(' '),end]
+]){
+  const api=adapters('.',false,async(name,args)=>args[0]==='exec'?stream(...events):mock(name,args));
+  await assert.rejects(api.invoke({role:'reviewer'}),/Codex/);
+}
+checkGemini(quota.replaceAll('59%','20%'));
 assert.throws(()=>checkGemini(quota.replace('59%','19%')));
-assert.throws(()=>checkCodex(login,{...q,credits:{...q.credits,balance:'1'}}));
+for(const key of ['primary','secondary']){
+  checkCodex(login,{...q,[key]:{usedPercent:80}});
+  assert.throws(()=>checkCodex(login,{...q,[key]:{usedPercent:81}}));
+}
+for(const balance of ['1',[0],null,{},false])
+  assert.throws(()=>checkCodex(login,{...q,credits:{...q.credits,balance}}));
+console.log('OK: subscription guards, event boundaries and mocked agy -> codex -> agy');

@@ -48,7 +48,7 @@ function privateStore(dir){
       foreach($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){
         if($rule.AccessControlType -ne 'Allow'){continue}
         if($rule.IdentityReference.Value -notin $trusted){exit 1}
-        if($rule.IdentityReference.Value -eq $sid.Value -and ($rule.InheritanceFlags -band 1)){$inherits=$true}
+        if($rule.IdentityReference.Value -eq $sid.Value -and $rule.InheritanceFlags.HasFlag([Security.AccessControl.InheritanceFlags]::ObjectInherit)){$inherits=$true}
       }
       if(-not $inherits){exit 1}
     `],{env:{...env,CK_PRIVATE_DIR:dir},stdio:'pipe',windowsHide:true,timeout:10000});
@@ -76,10 +76,14 @@ function save(){
     console.log('Recorded',rel);
   }catch(e){
     if(e.code!=='EEXIST'||!lstatSync(path).isFile())throw e;
+    const saved=JSON.parse(readFileSync(path,'utf8'));
+    if(!saved || typeof saved.recorded!=='string' || new Date(saved.recorded).toISOString()!==saved.recorded ||
+       Object.keys(saved).length!==4 || Object.keys(item).some(key=>saved[key]!==item[key]))
+      throw Error('Invalid existing record');
     console.log('Already recorded',rel);
   }
 }
 try{save()}catch(e){
-  console.error('Feedback not saved. Check sanitized input, source checkout and ignored private directory.');
+  console.error('Feedback not saved. Check sanitized input, source checkout, private directory and existing record.');
   process.exitCode=1;
 }

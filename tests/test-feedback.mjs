@@ -33,8 +33,28 @@ try {
   assert.match(save().stdout,/Already recorded/);
   const names=readdirSync(store);
   assert.equal(names.length,1);
-  const record=JSON.parse(readFileSync(join(store,names[0]),'utf8'));
+  const file=join(store,names[0]);
+  const record=JSON.parse(readFileSync(file,'utf8'));
   assert.deepEqual(Object.keys(record).sort(),['expected','observed','recorded','skill']);
+  for(const invalid of ['',JSON.stringify(sample),JSON.stringify({...record,expected:'different'})]){
+    writeFileSync(file,invalid);
+    assert.equal(save().status,1);
+    assert.equal(readFileSync(file,'utf8'),invalid);
+  }
+  writeFileSync(file,JSON.stringify(record));
+  if(process.platform==='win32'){
+    for(const [flags,status] of [['ContainerInherit',1],['ObjectInherit',0]]){
+      ok(spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`
+        $ErrorActionPreference='Stop'
+        $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User
+        $acl=[Security.AccessControl.DirectorySecurity]::new()
+        $acl.SetAccessRuleProtection($true,$false)
+        $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl',$env:FLAGS,'None','Allow'))
+        [IO.Directory]::SetAccessControl($env:STORE,$acl)
+      `],{env:{...env,STORE:store,FLAGS:flags},encoding:'utf8'}));
+      assert.equal(save().status,status,flags);
+    }
+  }
   ok(git(source,'add','.'));
   assert.equal(git(source,'ls-files','.ck/feedback').stdout,'');
   ok(git(source,'add','-f','.ck/feedback'));
