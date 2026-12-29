@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- 新增 [ck-git](skills/ck-git/SKILL.md)，按需处理本地版本管理、团队与社区贡献、GitHub 交付和版本发布。开发与审查复用[版本控制规范](standards/version-control/git.md)。更新后重跑 `node scripts/install.mjs` 并刷新技能。见[行为验收](tests/cases/git.md)。
+- 新增 [ck-git](skills/ck-git/SKILL.md)，按需处理本地版本管理、团队与社区贡献、GitHub 交付和版本发布。跨提交复用有效证据，按影响补验并保留必需检查。开发与审查复用[版本控制规范](standards/version-control/git.md)。更新后重跑 `node scripts/install.mjs` 并刷新技能。见[行为验收](tests/cases/git.md)。
 - 规划、开发和审查按需[复核工程决策与技术债务](standards/engineering/maintenance.md)，沿用已有记录。补充隐式引用检查和关键测试的有效性验证。
 - 接口和前端验证按影响范围展开，全面审查仍逐项核对。文件盘点排除常见构建目录和 Git 忽略的未跟踪项。
 - 修复 Git 钩子可能装错仓库、损坏反馈被误判为重复及 Windows 文件权限继承检查。预检失败时清理空临时目录。
