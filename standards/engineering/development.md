@@ -15,8 +15,8 @@ Reuse valid evidence. Use a reference for a rule, a skill for missing judgment, 
 
 ## Evidence and delivery
 
-Verify changed behavior using [appropriate checks](testing.md). Reuse results when the tested revision, environment and coverage still support the claim. After a change, recheck affected paths and integration points. Respect mandatory project checks and user requests. Diagnose failures before retrying. Report any unverified outcome.
+Verify behavior with [appropriate checks](testing.md). Credit only what the check exercised, even if it exited successfully. Reuse evidence while revision, environment and coverage support the claim. Recheck affected paths and integrations. Preserve mandatory and requested checks. Diagnose failures before retrying. Report gaps.
 
-Use [ck-review](../../skills/ck-review/SKILL.md) for systematic assessment when requested or justified by residual risk, such as a changed public contract or unclear coverage. Keep review separate from authorized implementation. No automatic full review or extra review round.
+Use [ck-review](../../skills/ck-review/SKILL.md) for requested assessments or material residual risk. Scope extra review to the gap. Review grants no implementation or delivery rights.
 
 Summarize the result, evidence and remaining risks once. If a hard-won method clearly transfers, briefly suggest [distillation](../../skills/ck-distill/SKILL.md) once at delivery. Wait for a request before distilling. Keep commits, pushes and releases within authorization.

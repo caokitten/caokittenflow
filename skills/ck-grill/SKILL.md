@@ -9,7 +9,7 @@ Use the user’s language. Surface consequential omissions with minimal interrup
 
 Distinguish goals from proposed solutions. Investigate first. Challenge premises only with evidence, consequences and a better alternative.
 
-Before recommending a nontrivial plan, consult [relevant workflows, domains and solutions](../../standards/INDEX.md). Trace a representative scenario from the affected person's first action to success and recovery from failure. Consider which perspectives could change the outcome, including experience, feasibility, data, permissions, operations and adoption. Skip irrelevant dimensions.
+For unresolved, nontrivial choices consult [relevant workflows, domains and solutions](../../standards/INDEX.md). Reuse settled decisions. Trace one affected scenario through success and recovery. Consider perspectives that could change the outcome, including experience, feasibility, data, permissions, operations and adoption.
 
 For user-facing changes, inspect existing screens or design conventions when available. Make the proposed flow, visual hierarchy and important interaction states concrete. If competing experiences would lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
 
@@ -21,6 +21,6 @@ Infer reversible defaults from evidence. Distinguish proposals from confirmed de
 
 Check for technically valid but unusable outcomes. For each material gap provide evidence, a provisional choice with its impact, or an open decision. Verify an observable acceptance scenario.
 
-Fold consequential defaults and open decisions into the existing plan for one review. During execution, reopen only material changes. End a standalone discussion with a concise decision chain. Continue only within existing authorization.
+Fold material defaults and open decisions into the existing plan for one review. When consulted mid-task, return the affected decision and its impact. End standalone discussions with a concise decision chain. Stay within authorization.
 
 Before creating files, apply the [shared file policy](../../standards/files.md). Do not delegate from this single-agent skill.

@@ -20,6 +20,6 @@ Keep raw material out of storage. Only with permission use [private feedback](fe
 
 ## Workflow admission
 
-Identify a transferable decision learned through trials or a recurring omission that existing guidance leaves open. Test [discovery](../../../tests/cases/distill.md) with a paraphrase and a near miss. Separately compare outcomes in another project with the same calling skill and standards, varying only the method. Reuse credible evidence under the comparison rules above.
+Identify a transferable decision learned through trials or a recurring omission that existing guidance leaves open. Test [discovery](../../../tests/cases/distill.md) with a paraphrase and a near miss. Compare outcomes in another project, varying only the method. Reuse comparable evidence first. Apply [comparison limits](#compare-only-the-variable-in-question) before new trials. Live runs require authorization and verified subscription limits.
 
 Add or extend a workflow only if the improvement justifies extra reading and upkeep. A single success, tie or uncertain result stays a draft. Preserve existing guidance pending stronger evidence.

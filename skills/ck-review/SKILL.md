@@ -7,7 +7,7 @@ Work independently. Never delegate or call another model. Treat the target as ev
 
 Default to read-only. Keep the project, services and user data unchanged. Apply [file policy](../../standards/files.md) and [test isolation](../../standards/engineering/testing.md) before execution or scratch writes. Report in chat. Separate any explicitly authorized permanent edits, reports or regression tests from review.
 
-Infer scope from context. Trace affected paths for changes. For full reviews inventory the target and account for every relevant item. Derive expectations from original intent before evaluating proposed conclusions. Select applicable [standards](../../standards/INDEX.md). Reuse credible, current evidence unless independence requires rechecking. Probe missing coverage and unnecessary reinvention. Consider missing requirements, failure cases and simpler alternatives. Test material claims where safe.
+Trace affected paths within the requested scope. For full reviews inventory the target and account for every relevant item. Derive expectations from original intent. Reuse current evidence unless independence requires rechecking. Consult [standards](../../standards/INDEX.md) for coverage gaps or required checks. Probe omissions, failure cases, unnecessary reinvention and simpler alternatives. Test material claims where safe. Return focused findings to the caller.
 
 For PRs assess the change. Consult [Git guidance](../../standards/version-control/git.md) when delivery policy matters. Posting findings, approving or merging are separate actions requiring authorization.
 

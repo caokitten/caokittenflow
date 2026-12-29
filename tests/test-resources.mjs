@@ -32,20 +32,26 @@ routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standard
 routes('standards/alignment.md','files.md#agent-instructions');
 routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md');
 routes('skills/ck-review/SKILL.md','../../standards/INDEX.md','../../standards/engineering/testing.md');
+routes('skills/cks/SKILL.md','../../standards/collaboration.md');
+routes('skills/cks-review/SKILL.md','../cks/SKILL.md','../ck-review/SKILL.md');
+routes('skills/cks-develop/SKILL.md','../cks/SKILL.md');
 for(const skill of ['ck-develop','cks-develop']){
   routes('skills/'+skill+'/SKILL.md','../../standards/engineering/development.md');
 }
+routes('standards/engineering/api.md','testing.md');
 routes('standards/engineering/development.md','../alignment.md','../INDEX.md','../files.md#agent-instructions',
+  'testing.md','../../skills/ck-grill/SKILL.md','../../skills/ck-git/SKILL.md','../../skills/ck-review/SKILL.md',
   '../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
 routes('standards/reuse.md','../workflows/INDEX.md');
 routes('skills/ck-distill/SKILL.md','../../workflows/INDEX.md','../ck-maintain-skills/references/evaluate.md#workflow-admission','../../standards/documentation/quality.md#lessons');
 routes('skills/ck-docs/SKILL.md','../../standards/documentation/quality.md#lessons','../../standards/files.md#agent-instructions');
 routes('skills/ck-files/SKILL.md','../../standards/files.md','../ck-docs/SKILL.md');
-routes('standards/documentation/placement.md','../files.md#agent-instructions');
+routes('standards/documentation/placement.md','../files.md#agent-instructions','quality.md#lessons');
 routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md');
+routes('skills/ck-maintain-skills/references/evaluate.md','#compare-only-the-variable-in-question');
 routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md');
-routes('standards/documentation/placement.md','quality.md#lessons');
-routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md');
+routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md',
+  '../../standards/engineering/development.md#evidence-and-delivery','../ck-review/SKILL.md','../ck-develop/SKILL.md');
 routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');
 const library=join(root,'workflows');
 const methods=readdirSync(library,{recursive:true}).map(f=>f.replaceAll('\\','/'))
