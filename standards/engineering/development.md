@@ -17,4 +17,6 @@ Reuse evidence. Consult a rule, script or skill only for the gap. Keep both call
 
 Apply [test isolation](testing.md). Credit only exercised behavior. Reuse results while revision, environment and coverage match. Recheck affected integrations and honor required checks. Diagnose before retrying.
 
-Use [ck-review](../../skills/ck-review/SKILL.md) for requested reviews or material residual risk. Keep it focused and read-only. Report results, evidence and gaps once. Suggest [distillation](../../skills/ck-distill/SKILL.md) only for transferable methods and wait for a request. Keep commits, pushes and releases within authorization.
+Use [ck-review](../../skills/ck-review/SKILL.md) for requested reviews or material residual risk. Keep it focused and read-only. Report results, evidence and gaps once. Keep commits, pushes and releases within authorization.
+
+Only the lead may [offer](../INDEX.md#offering-options) distillation for a proven, new and transferable lesson from recurring work. Skip existing methods and prior suggestions. Open [ck-distill](../../skills/ck-distill/SKILL.md) only on request.

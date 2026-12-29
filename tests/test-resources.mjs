@@ -31,7 +31,32 @@ function sectionRoutes(file,title,...targets){
   assert.ok(section,file+' missing '+title);
   for(const target of targets)assert.ok(section.includes(']('+target+')'),title+' -> '+target);
 }
-routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md',
+  '../profiles/INDEX.md','../docs/doc-check.md','collaboration.md','../skills/ck-maintain-skills/SKILL.md');
+routes('profiles/INDEX.md','../adapters/profiles/import.md','learning/clear-tutor.md');
+routes('standards/writing/content.md','../../profiles/INDEX.md');
+routes('skills/ck-review/SKILL.md','../../standards/writing/content.md');
+routes('skills/ck-learn/SKILL.md','../../profiles/INDEX.md');
+routes('workflows/INDEX.md','../skills/ck-distill/SKILL.md');
+routes('skills/ck-docs/SKILL.md','../../docs/doc-check.md');
+routes('standards/collaboration.md','../adapters/agents/invoke.md');
+routes('skills/ck-maintain-skills/SKILL.md','references/feedback.md');
+// Critical boundaries must be visible on both direct and embedded paths.
+for(const file of ['skills/ck-maintain-skills/SKILL.md','skills/ck-maintain-skills/references/feedback.md']){
+  assert.match(read(join(root,file)),/explicit permission to list or read private feedback/i,file);
+}
+for(const file of ['profiles/INDEX.md','adapters/profiles/import.md']){
+  assert.match(read(join(root,file)),/saving does not enable automatic loading or sync/i,file);
+}
+// Direct entry points share the recommendation boundary without running help.
+for(const [file,base] of [
+  ['standards/prompting/skills.md','../'],['standards/engineering/development.md','../'],['profiles/INDEX.md','../standards/'],
+  ['workflows/INDEX.md','../standards/'],['standards/collaboration.md',''],
+  ['skills/ck-docs/SKILL.md','../../standards/'],['skills/ck-maintain-skills/SKILL.md','../../standards/']
+]){
+  routes(file,base+'INDEX.md#offering-options');
+  assert.doesNotMatch(read(join(root,file)),/ck-help\/SKILL\.md/);
+}
 routes('standards/INDEX.md','engineering/quality.md','design/interface.md','design/accessibility.md',
   'design/microcopy.md','documentation/quality.md#verify-a-claim','writing/content.md','media/quality.md');
 routes('standards/engineering/frontend.md','testing.md','../design/interface.md','../design/accessibility.md','../design/microcopy.md');
@@ -41,7 +66,7 @@ sectionRoutes('standards/documentation/quality.md','Verify a claim','../engineer
 routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standards/INDEX.md',
   '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
 routes('standards/alignment.md','files.md#agent-instructions');
-routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md','../../standards/reassessment.md');
+routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md','../../standards/reassessment.md','../../profiles/INDEX.md');
 routes('skills/ck-rethink/SKILL.md','../../standards/reassessment.md','../../standards/engineering/development.md');
 routes('standards/reassessment.md','../skills/ck-grill/SKILL.md#decide-and-hand-back',
   'engineering/testing.md','engineering/maintenance.md','documentation/quality.md#lessons');
@@ -92,6 +117,7 @@ const methods=readdirSync(library,{recursive:true}).map(f=>f.replaceAll('\\','/'
   .filter(f=>f.endsWith('.md') && f!=='INDEX.md');
 const listed=[];
 for(const [,label,file] of read(join(library,'INDEX.md')).matchAll(/\[([^\]]+)\]\(([^)]+\.md)\)/g)){
+  if(file.startsWith('../'))continue; // References to other owners are checked by checkLinks.
   const title=read(join(library,file)).match(/^# (.+)$/m)?.[1];
   assert.equal(label,title,'Wrong workflow target: '+file);
   listed.push(file);

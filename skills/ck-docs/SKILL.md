@@ -11,4 +11,6 @@ For a factual check go directly to [claim verification](../../standards/document
 
 Keep known owners. Check [placement](../../standards/documentation/placement.md) only if unclear and [file policy](../../standards/files.md) before creating or moving files. For a preview, return the proposed change and stop.
 
-Verify edits, examples, links and project character limits. In Git run the [checker](scripts/check-docs.mjs) with Node on changed docs from the target project. Consult [instructions](../../docs/doc-check.md) only for setup, overrides or manual checks. Deduplicate and reorganize before rechecking. Never truncate or evade limits. Never install hooks, stage files or change limits to pass. Report verified changes, open issues and the reading entry point.
+Verify edits, examples, links and project character limits. In Git run the [checker](scripts/check-docs.mjs) with Node on changed docs from the target project. Deduplicate and reorganize before rechecking. Never truncate or evade limits. Report verified changes, open issues and the reading entry point.
+
+For repeated drift or mismatched types, [consider offering](../../standards/INDEX.md#offering-options) [project limits or commit checks](../../docs/doc-check.md). In clean CI pass file paths. Use `--staged` only for staged changes. Never install hooks, stage files or change limits to pass.

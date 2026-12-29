@@ -2,7 +2,7 @@
 
 ## Visual hierarchy
 
-At relevant viewport sizes, can users find the next action and read its result? Inspect the rendered layout for clipping, overlap and misleading emphasis. Compare spacing, alignment and typography with project components. Report what you saw. Keep [style preferences](../../profiles/INDEX.md) separate from defects.
+At relevant viewport sizes, can users find the next action and read its result? Inspect the rendered layout for clipping, overlap and misleading emphasis. Compare spacing, alignment and typography with project components. Separate observed defects from taste. Skip style extraction for fault screenshots. Use [profiles](../../profiles/INDEX.md) for design references or recurring style choices.
 
 ## Interaction
 
