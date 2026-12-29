@@ -10,7 +10,7 @@ for(const name of readdirSync(src)){
   if(!existsSync(join(from,'SKILL.md'))) continue;
   if(!/^(?:cks|cks?-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(name)) throw Error('Invalid skill name: '+name);
   if(lstatSync(to,{throwIfNoEntry:false})){
-    if(realpathSync(to)!==realpathSync(from)) throw Error('Name conflict: '+to);
+    if(realpathSync.native(to)!==realpathSync.native(from)) throw Error('Name conflict: '+to);
   } else pending.push([from,to]);
 }
 mkdirSync(dst,{recursive:true});

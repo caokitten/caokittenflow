@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,readFileSync,readdirSync,realpathSync,rmSync} from 'node:fs';
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {shortPath} from './helpers/short-path.mjs';
 
 const root=realpathSync(fileURLToPath(new URL('../',import.meta.url)));
 const home=mkdtempSync(join(tmpdir(),'ck install-'));
 const env={...process.env,HOME:home,USERPROFILE:home};
-const install=()=>execFileSync(process.execPath,[join(root,'scripts/install.mjs')],{cwd:home,env});
+const install=(src=root)=>execFileSync(process.execPath,[join(src,'scripts/install.mjs')],{cwd:home,env,stdio:'pipe',encoding:'utf8'});
 try{
   install();
   install();
@@ -23,6 +24,17 @@ try{
       assert.equal(realpathSync(join(dirname(file),ref)),join(source,ref));
     }
   }
+  // Reinstall the same fixture through its short and long source paths.
+  mkdirSync(join(home,'scripts'));
+  copyFileSync(join(root,'scripts/install.mjs'),join(home,'scripts/install.mjs'));
+  mkdirSync(join(home,'skills/ck-sample'),{recursive:true});
+  writeFileSync(join(home,'skills/ck-sample/SKILL.md'),'fixture');
+  assert.match(install(shortPath(home)),/^Linked 1 /);
+  assert.match(install(home),/^Linked 0 /);
+  mkdirSync(join(home,'skills',names[0]));
+  writeFileSync(join(home,'skills',names[0],'SKILL.md'),'conflicting source');
+  assert.throws(()=>install(home),/Name conflict/);
+  assert.match(install(),/^Linked 0 /);
 }finally{
   rmSync(home,{recursive:true,force:true});
 }

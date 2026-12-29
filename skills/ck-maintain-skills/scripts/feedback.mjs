@@ -1,10 +1,11 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync,realpathSync,lstatSync,mkdirSync,writeFileSync} from 'node:fs';
-import {dirname,join,resolve} from 'node:path';
+import {dirname,join,relative,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {isFeedbackPath} from '../../../scripts/feedback-path.mjs';
 
-const root=resolve(dirname(realpathSync(fileURLToPath(import.meta.url))),'../../..');
+const root=resolve(dirname(realpathSync.native(fileURLToPath(import.meta.url))),'../../..');
 const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>!/^GIT_/i.test(key)));
 const git=(...args)=>execFileSync('git',args,{cwd:root,env,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trimEnd();
 function candidate(){
@@ -57,9 +58,9 @@ function save(){
   const item=candidate();
   const id=createHash('sha256').update(JSON.stringify(item)).digest('hex').slice(0,20);
   const rel='.ck/feedback/'+item.skill+'-'+id+'.json';
-  if(realpathSync(git('rev-parse','--show-toplevel'))!==root ||
+  if(realpathSync.native(git('rev-parse','--show-toplevel'))!==root ||
     !readFileSync(join(root,'AGENTS.md'),'utf8').includes('caokittenflow') ||
-    git('ls-files','--','.ck/feedback') || git('check-ignore','--',rel)!==rel)
+    git('ls-files','-z').split('\0').some(isFeedbackPath) || git('check-ignore','--',rel)!==rel)
     throw Error('Private untracked storage not verified');
   for(const part of ['.ck','.ck/feedback']){
     const dir=join(root,part);
@@ -67,7 +68,7 @@ function save(){
     if(part==='.ck/feedback')privateStore(dir);
     else if(!lstatSync(dir,{throwIfNoEntry:false})) mkdirSync(dir,{mode:0o700});
     const stat=lstatSync(dir);
-    if(!stat.isDirectory()||stat.isSymbolicLink()||realpathSync(dir)!==dir)
+    if(!stat.isDirectory()||stat.isSymbolicLink()||relative(dir,realpathSync.native(dir)))
       throw Error('Unsafe feedback directory');
   }
   const path=join(root,rel);

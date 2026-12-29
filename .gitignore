@@ -27,6 +27,8 @@ node_modules/
 !/.ck/docs.json
 # Private skill feedback, never versioned
 /.ck/feedback/
+# Git can retain the short spelling of the private directory on Windows.
+/*~[0-9]*/feedback/
 /.caokittenflow/
 /.workflow/
 /runs/
