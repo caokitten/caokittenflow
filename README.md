@@ -37,6 +37,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 |---|---|---|
 | [Take over an existing project](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [Clarify decisions](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
+| [Break a cycle of fixes or over-optimization](skills/ck-rethink/SKILL.md) | /ck-rethink | $ck-rethink |
 | [Review independently](skills/ck-review/SKILL.md) | /ck-review | $ck-review |
 | [Coordinate agents](skills/cks/SKILL.md) | /cks | $cks |
 | [Review as a team](skills/cks-review/SKILL.md) | /cks-review | $cks-review |
@@ -60,6 +61,7 @@ Pick the steps you need. In Antigravity, replace the leading `$` with `/`.
 $ck-align I'm taking over this blog. What should I preserve and verify before changing search?
 $ck-grill Compare a local index with hosted search. Consider mobile use and empty results.
 $ck-develop Build the agreed title search. Verify that body-only matches are excluded.
+$ck-rethink Faster indexing hasn't fixed stale results. Pause changes and recommend the next check.
 $ck-explain Explain an inverted index using this feature. Leave the plan unchanged.
 $cks-review Review the diff for stale results and mobile issues. Keep it read-only.
 $ck-git Check the target branch and draft a PR in chat. Don't push or post.
@@ -67,6 +69,8 @@ $ck-handoff Save only what tomorrow's developer will need.
 $ck-resume Check the current state and report back without resuming development.
 $ck-distill What made our search fix work? Draft a reusable method and its limits in chat.
 ```
+
+`$ck-rethink` pauses work for read-only advice, even during a repair. To continue immediately, ask for it in the same request.
 
 For a solo review use `$ck-review`. Open a native side conversation first to keep explanations out of the main thread. Handoffs prefer native continuity and use [snapshots](standards/context/continuity.md) only for gaps.
 

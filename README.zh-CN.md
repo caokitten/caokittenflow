@@ -40,6 +40,7 @@ node scripts/install.mjs
 |---|---|---|
 | [接手已有项目与适配规范](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [澄清关键决策](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
+| [跳出错误循环或优化陷阱](skills/ck-rethink/SKILL.md) | /ck-rethink | $ck-rethink |
 | [单 Agent 审查](skills/ck-review/SKILL.md) | /ck-review | $ck-review |
 | [通用多 Agent 协作](skills/cks/SKILL.md) | /cks | $cks |
 | [多 Agent 审查](skills/cks-review/SKILL.md) | /cks-review | $cks-review |
@@ -64,6 +65,7 @@ node scripts/install.mjs
 | 接手 | `$ck-align 今后由我维护这个博客。改搜索前，哪些约定需要保留，哪些需要核实？` |
 | 讨论方案 | `$ck-grill 对比本地索引与搜索服务，考虑移动端交互、空结果和部署限制。` |
 | 实施 | `$ck-develop 按已确认的本地索引方案实现标题搜索，验证正文不会命中。` |
+| 重新审视 | `$ck-rethink 索引构建更快了，搜索结果仍然过期。先停下修改，建议下一步查什么。` |
 | 临时提问 | `$ck-explain 用当前搜索功能解释什么是倒排索引，先不改变开发计划。` |
 | 独立复核 | `$cks-review 只审查这次变更，重点检查移动端和索引更新，不修改项目。` |
 | 准备贡献 | `$ck-git 核对目标分支，在对话里起草 PR，先不推送或发表。` |
@@ -73,6 +75,7 @@ node scripts/install.mjs
 
 单人复核用 `$ck-review`。在 Antigravity CLI 中将前缀换成 `/`。
 
+- **重新审视**　即使已授权修复，主动调用 `$ck-rethink` 也默认暂停实施，只读讨论。若希望判断后接着做，在本次请求中说明即可。
 - **版本与协作**　`ck-git` 按[仓库规范](standards/version-control/git.md)核对交付条件。获准开发时，可为新建的独立长期项目初始化本地 Git，按需提交已验证的阶段成果。已有项目初始化、远程写入、合并和发布需有相应授权。
 - **学习与解释**　两者共享 [Clear Tutor](profiles/learning/clear-tutor.md)。若要隔离上下文，先打开宿主的旁路会话。
 - **文件与文档**　`ck-files` 管位置与生命周期，`ck-docs` 管内容和索引。默认只盘点，全面整改需明确提出。见[字符预算与 Git 检查](docs/doc-check.md)。

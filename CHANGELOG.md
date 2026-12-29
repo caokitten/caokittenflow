@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- 新增 [ck-rethink](skills/ck-rethink/SKILL.md)。主动调用默认暂停实施并隔离验证，本次明确要求继续才交回原任务。重跑 `node scripts/install.mjs` 并刷新技能。离线检查覆盖路由和安装，[行为案例](tests/cases/rethink.md)另行验证。
 - 新增 [ck-align](skills/ck-align/SKILL.md)，默认只读评估已有项目。规划、开发和审查按需适配项目约定。重跑 `node scripts/install.mjs` 并刷新技能。离线检查覆盖路由和安装，[行为案例](tests/cases/align.md)另行验证。
 - 安装入口先解析 SKILL.md 的真实位置再读取相对链接。新增临时用户目录下的安装和引用检查。已有链接无需重建。
 - 项目经验优先沿用已有证据，必要时由 [ck-docs](skills/ck-docs/SKILL.md) 维护 [Lessons](standards/documentation/quality.md#lessons)。Progress 保留下一步，交接只补缺口。无需迁移旧文档。

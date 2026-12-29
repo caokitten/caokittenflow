@@ -31,6 +31,11 @@ routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standard
   '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
 routes('standards/alignment.md','files.md#agent-instructions');
 routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md');
+routes('skills/ck-rethink/SKILL.md','../../standards/reassessment.md','../../standards/engineering/development.md');
+routes('standards/reassessment.md','../skills/ck-grill/SKILL.md#decide-and-hand-back',
+  'engineering/testing.md','engineering/maintenance.md','documentation/quality.md#lessons');
+routes('standards/engineering/testing.md','../files.md');
+routes('tests/cases/rethink.md','../../skills/ck-maintain-skills/references/evaluate.md');
 routes('skills/ck-review/SKILL.md','../../standards/INDEX.md','../../standards/engineering/testing.md');
 routes('skills/cks/SKILL.md','../../standards/collaboration.md');
 routes('skills/cks-review/SKILL.md','../cks/SKILL.md','../ck-review/SKILL.md');
