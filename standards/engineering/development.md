@@ -6,11 +6,11 @@ Inherit valid decisions. Before implementation, consult [relevant domains and wo
 
 ## Compose by need
 
-Reuse context, decisions and valid evidence. Use a reference for a rule, a skill for additional judgment, and a script for a deterministic check. Follow only relevant links. In an embedded task, inherit the caller's scope and permissions, fill the gap and return the useful delta. Avoid restarting discovery, planning or reporting.
+Reuse valid evidence. Use a reference for a rule, a skill for missing judgment, a script for deterministic checks. Inherit the caller's limits and the capability's safeguards. Resolve only the outstanding question, return the result and stop. Keep mandatory checks.
 
 - For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
 - For a new long-lived project, missing version control or a meaningful commit boundary, consult [Git](../version-control/git.md). Use [ck-git](../../skills/ck-git/SKILL.md) for repository workflows. Workers leave shared history and delivery to the coordinator unless explicitly assigned.
-- Respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync affected docs and indexes unless excluded. For a costly finding, apply just [Lessons](../documentation/quality.md#lessons) while evidence is fresh. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
+- Respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for unclear ownership or cleanup. Sync affected docs and indexes unless excluded. [Agent instructions require explicit permission](../files.md#agent-instructions). For a costly finding, use just [Lessons](../documentation/quality.md#lessons). For substantive edits use [ck-docs](../../skills/ck-docs/SKILL.md).
 - Use [ck-handoff](../../skills/ck-handoff/SKILL.md) only for material continuity gaps that the host cannot cover. Use [ck-resume](../../skills/ck-resume/SKILL.md) when resuming interrupted work. On completion retire any active owned snapshot per the [continuity policy](../context/continuity.md).
 
 ## Evidence and delivery

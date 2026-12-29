@@ -7,3 +7,7 @@ Apply in the selected target project. Respect tighter user and project rules. In
 - Durable: use established source, asset, script and test locations. Keep lasting knowledge in [project documentation](documentation/placement.md). Development includes directly related docs. Review requires explicit authorization to persist anything. Keep source, generated output and credentials separate.
 
 Check ownership and path collisions before moving, preserve concurrent work and update references. Remove only task-owned disposable material after verifying containment. Do not purge historical state based on age. Compare final state to baseline and report unexpected changes and retained paths.
+
+## Agent instructions
+
+Changing instructions that govern agents, including AGENTS.md or equivalent local rules, requires explicit permission covering that change. Routine documentation sync, maintainer status and write access are insufficient. Reuse permission already given. Otherwise flag the stale instruction, leave it intact and continue independent work within scope.

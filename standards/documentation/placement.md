@@ -16,4 +16,4 @@ Follow conventions in the selected project. Use these fallbacks only when needed
 
 Prefer the owning package for module details. Link from the wider project only if needed and authorized. Keep the root concise. Reference the canonical owner instead of copying content. Update a generator or its inputs for generated docs. Keep draft plans, transcripts, test output and handoffs temporary unless explicitly retained.
 
-Before a requested move, map old to new paths, check inbound links, anchors, asset references, published URLs and naming collisions. Preserve history and concurrent edits. Recheck navigation after the move. Never change agent rules or impose this table on unrelated projects as a side effect.
+Before a requested move, map old to new paths, check inbound links, anchors, asset references, published URLs and naming collisions. Preserve history and concurrent edits. Recheck navigation after the move. [Agent instructions require explicit permission](../files.md#agent-instructions).
