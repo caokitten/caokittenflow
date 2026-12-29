@@ -25,14 +25,20 @@ let calls=[];
 async function fake(name,args){
   calls.push(name+':'+args[0]);
   if(args[0]==='usage') return ['Weekly','Five Hour'].map(k=>'Gemini Models\t'+k+' Limit Remaining\t20%').join('\n');
-  if(name==='agy') return JSON.stringify({status:'SUCCESS',response:'ok'});
+  if(args[0]==='models') return 'gemini-4-neon-low\tGemini Neon (Low)';
+  if(name==='agy') return [
+    {event:'init',conversation_id:'a',init:{}},
+    ...['user_input','agent_response'].map((step_type,step_index)=>({event:'step_update',
+      step_update:{conversation_id:'a',step_type,step_index,state:'DONE'}})),
+    {event:'result',result:{conversation_id:'a',num_turns:1,status:'SUCCESS',response:'ok'}}
+  ].map(e=>JSON.stringify(e)).join('\n');
   throw Error('unexpected');
 }
 const review={role:'gemini-reviewer',inputs:'demo'};
 await assert.rejects(adapters('.',false,fake).invoke(review),/Credits/);
 assert.deepEqual(calls,[]);
 assert.equal(await adapters('.',true,fake).invoke(review),'ok');
-assert.deepEqual(calls,['agy:usage','agy:--mode']);
+assert.deepEqual(calls,['agy:usage','agy:models','agy:--mode']);
 await assert.rejects(adapters('.',true,async()=> 'unknown').invoke(review),/quota/);
 await assert.rejects(adapters('.',true,fake).invoke({role:'unknown'}),/Unmapped/);
 console.log('OK:',names.length,'skills, bilingual commands, reverse review, confirmation and fail-closed checks');

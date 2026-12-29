@@ -44,7 +44,7 @@ export function start(flow, request, roles) {
 '设计个人博客按标题搜索的最小方案，包含验收条件。' | node live.mjs --confirmed-google-overages-off
 ~~~
 
-程序会将同一请求和阶段产物传给 Gemini Neon Low、Codex、Gemini Neon Low。产物保存在输出提示的系统临时目录 artifacts 下。只提交适合两家服务处理的非敏感材料，Gemini 提示会出现在进程命令行中。程序不读取项目源码。
+程序会将同一请求和阶段产物传给 Gemini Neon Low、Codex、Gemini Neon Low。产物保存在输出提示的系统临时目录 artifacts 下。只提交适合两家服务处理的非敏感材料，[Gemini 适配器](../adapters/agents/invoke.md#gemini)使用标准输入。程序不读取项目源码。此原型会保留原文，不用于技能评测。
 
 两个时间窗口都须至少剩余 20%，这是本项目的保守阈值。Codex 仅接受 ChatGPT Plus/Pro 且无额外积分。未知额度、中途出错或命令超时均停止，不重试、不切换服务商。确认参数只记录操作者声明，不会改变账户设置，也不能替代服务端的消费限制。
 
