@@ -2,7 +2,7 @@
 
 Establish intended behavior, constraints and observable acceptance evidence. Respect prior decisions. Trace affected callers, contracts, configuration and tests in proportion to risk. Fix the cause with the smallest complete change, preserving safeguards and unrelated behavior.
 
-For nontrivial work consult [relevant domains](../INDEX.md) and weigh existing solutions before design. Apply relevant checks directly during implementation and verification, even without a review.
+Inherit valid decisions. Before implementation, consult [relevant domains and workflows](../INDEX.md) for open, nontrivial choices. Apply relevant checks even when the plan is settled.
 
 ## Compose by need
 
@@ -19,4 +19,4 @@ Verify changed behavior using [appropriate checks](testing.md). Reuse results wh
 
 Use [ck-review](../../skills/ck-review/SKILL.md) for systematic assessment when requested or justified by residual risk, such as a changed public contract or unclear coverage. Keep review separate from authorized implementation. No automatic full review or extra review round.
 
-Summarize the result, supporting evidence and remaining risks once. Keep commits, pushes and releases within authorization.
+Summarize the result, evidence and remaining risks once. If a hard-won method clearly transfers, briefly suggest [distillation](../../skills/ck-distill/SKILL.md) once at delivery. Wait for a request before distilling. Keep commits, pushes and releases within authorization.

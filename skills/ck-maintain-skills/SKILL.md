@@ -1,6 +1,6 @@
 ---
 name: ck-maintain-skills
-description: Evaluate skill gains over native behavior, audit or improve skills after user feedback, regressions, model changes or harness updates. Capture recurring skill issues during normal use.
+description: Evaluate, improve or retire skills and workflows after feedback, regressions, model changes or harness updates. Capture recurring skill issues during normal use.
 ---
 
 Adapt to the current task first. Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Only with permission, [record valuable feedback privately](references/feedback.md). Never persist during read-only work or turn a correction into an automatic edit.

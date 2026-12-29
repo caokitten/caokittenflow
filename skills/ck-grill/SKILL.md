@@ -9,7 +9,7 @@ Use the user’s language. Surface consequential omissions with minimal interrup
 
 Distinguish goals from proposed solutions. Investigate first. Challenge premises only with evidence, consequences and a better alternative.
 
-For consequential gaps consult [relevant domains and existing solutions](../../standards/INDEX.md) before narrowing options. Trace a representative scenario from the affected person's first action to success and recovery from failure. Consider which perspectives could change the outcome, including experience, feasibility, data, permissions, operations and adoption. Skip irrelevant dimensions.
+Before recommending a nontrivial plan, consult [relevant workflows, domains and solutions](../../standards/INDEX.md). Trace a representative scenario from the affected person's first action to success and recovery from failure. Consider which perspectives could change the outcome, including experience, feasibility, data, permissions, operations and adoption. Skip irrelevant dimensions.
 
 For user-facing changes, inspect existing screens or design conventions when available. Make the proposed flow, visual hierarchy and important interaction states concrete. If competing experiences would lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
 

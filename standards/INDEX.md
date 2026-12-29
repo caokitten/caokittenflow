@@ -4,7 +4,7 @@ Use project requirements first. For narrow tasks go directly to the needed rule.
 
 Use principles, likely omissions and observable evidence by default. Check explicit safety, authorization, cost and deterministic gates individually. Stop on unverified prerequisites. Follow useful links once, never expand the whole tree.
 
-- [Reuse](reuse.md) when planning, building or evaluating a nontrivial capability that may already exist.
+- For nontrivial choices check the [workflow index](../workflows/INDEX.md) during design or before acting if unplanned. Reuse prior decisions while their assumptions hold. Consider [existing solutions](reuse.md) before building.
 - [Engineering decisions and debt](engineering/maintenance.md) when accepting a material limitation, revisiting a trade-off or assessing deferred work.
 - [Files](files.md) before creating or moving anything. [Agent collaboration](collaboration.md) only for user-selected teams.
 - [Git](version-control/git.md) for repository ownership, history, branches, contributions and releases.
@@ -16,4 +16,4 @@ Use principles, likely omissions and observable evidence by default. Check expli
 - [Document ownership](documentation/placement.md) and [quality](documentation/quality.md) when knowledge changes. Use [character budgets](../docs/doc-check.md) for length checks.
 - [Continuity](context/continuity.md) for context loss, transfers, recovery and snapshot retirement.
 
-The index is open. Apply relevant expertise even without a matching file. For recurring or high-impact gaps, offer a sanitized [maintenance candidate](../skills/ck-maintain-skills/SKILL.md) within its feedback rules. No automatic edits or persistence.
+Apply relevant expertise even without a match. For recurring or high-impact gaps suggest [maintenance](../skills/ck-maintain-skills/SKILL.md) within its feedback rules.

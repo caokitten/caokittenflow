@@ -4,37 +4,49 @@ import {join,dirname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=realpathSync(fileURLToPath(new URL('../',import.meta.url)));
 const read=p=>readFileSync(p,'utf8');
-function walk(dir){
-  for(const d of readdirSync(dir,{withFileTypes:true})){
-    const path=join(dir,d.name);
-    if(d.isDirectory()) walk(path);
-    if(!d.isFile()||!path.endsWith('.md'))continue;
-    const s=read(path);
-    for(const [,ref] of s.matchAll(/\]\(([^)]+)\)/g)){
-      if(/^https?:/.test(ref))continue;
-      const [file,section]=ref.split('#');
-      const target=file?realpathSync(join(dirname(path),file)):path;
-      assert.ok(!relative(root,target).startsWith('..'),path+' -> '+ref);
-      if(section){
-        const headings=[...read(target).matchAll(/^#{1,6} +(.+)$/gm)];
-        assert.ok(headings.some(([,title])=>title.trim().toLowerCase().replaceAll(' ','-')===section),
-          path+' -> missing heading '+ref);
-      }
+function checkLinks(path){
+  for(const [,ref] of read(path).matchAll(/\]\(([^)]+)\)/g)){
+    if(/^https?:/.test(ref))continue;
+    const [file,section]=ref.split('#');
+    const target=file?realpathSync(join(dirname(path),file)):path;
+    assert.ok(!relative(root,target).startsWith('..'),path+' -> '+ref);
+    if(section){
+      const headings=[...read(target).matchAll(/^#{1,6} +(.+)$/gm)];
+      assert.ok(headings.some(([,title])=>title.trim().toLowerCase().replaceAll(' ','-')===section),
+        path+' -> missing heading '+ref);
     }
   }
 }
-for(const area of ['skills','standards','profiles','adapters','docs'])walk(join(root,area));
+for(const file of ['README.md','README.zh-CN.md','CHANGELOG.md','AGENTS.md'])checkLinks(join(root,file));
+for(const area of ['skills','standards','workflows','profiles','adapters','docs']){
+  const dir=join(root,area);
+  for(const file of readdirSync(dir,{recursive:true}))if(file.endsWith('.md'))checkLinks(join(dir,file));
+}
 function routes(file,...targets){
   const source=read(join(root,file));
   for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
 }
-routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md');
-routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md');
-routes('standards/engineering/development.md','../INDEX.md','../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons');
+routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md');
+routes('standards/engineering/development.md','../INDEX.md','../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
+routes('standards/reuse.md','../workflows/INDEX.md');
+routes('skills/ck-distill/SKILL.md','../../workflows/INDEX.md','../ck-maintain-skills/references/evaluate.md#workflow-admission','../../standards/documentation/quality.md#lessons');
 routes('skills/ck-docs/SKILL.md','../../standards/documentation/quality.md#lessons');
-routes('standards/context/continuity.md','../documentation/quality.md#lessons');
+routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md');
 routes('standards/documentation/placement.md','quality.md#lessons');
+routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md');
 routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');
+const library=join(root,'workflows');
+const methods=readdirSync(library,{recursive:true}).map(f=>f.replaceAll('\\','/'))
+  .filter(f=>f.endsWith('.md') && f!=='INDEX.md');
+const listed=[];
+for(const [,label,file] of read(join(library,'INDEX.md')).matchAll(/\[([^\]]+)\]\(([^)]+\.md)\)/g)){
+  const title=read(join(library,file)).match(/^# (.+)$/m)?.[1];
+  assert.equal(label,title,'Wrong workflow target: '+file);
+  listed.push(file);
+}
+assert.ok(methods.length,'Empty workflow library');
+assert.deepEqual(listed.sort(),methods.sort(),'Index each workflow exactly once');
 for(const name of readdirSync(join(root,'skills'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
   const base=join(root,'skills',name);
   assert.ok(existsSync(join(base,'SKILL.md')));

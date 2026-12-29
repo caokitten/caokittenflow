@@ -48,7 +48,8 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 | [Explain a concept](skills/ck-explain/SKILL.md) | /ck-explain | $ck-explain |
 | [Hand off work](skills/ck-handoff/SKILL.md) | /ck-handoff | $ck-handoff |
 | [Resume a task](skills/ck-resume/SKILL.md) | /ck-resume | $ck-resume |
-| [Evaluate and maintain skills](skills/ck-maintain-skills/SKILL.md) | /ck-maintain-skills | $ck-maintain-skills |
+| [Distill a reusable method](skills/ck-distill/SKILL.md) | /ck-distill | $ck-distill |
+| [Maintain skills and workflows](skills/ck-maintain-skills/SKILL.md) | /ck-maintain-skills | $ck-maintain-skills |
 
 ## Example workflow
 
@@ -62,6 +63,7 @@ $cks-review Review the diff for stale results and mobile issues. Keep it read-on
 $ck-git Check the target branch and draft a PR in chat. Don't push or post.
 $ck-handoff Save only what tomorrow's developer will need.
 $ck-resume Check the current state and report back without resuming development.
+$ck-distill What made our search fix work? Draft a reusable method and its limits in chat.
 ```
 
 For a solo review use `$ck-review`. Open a native side conversation first to keep explanations out of the main thread. Handoffs prefer native continuity and use [snapshots](standards/context/continuity.md) only for gaps.
@@ -71,7 +73,8 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 ## Design principles
 
 - **Ask about consequential choices.** Trace a real user journey, surface omissions and explain the trade-offs behind a recommendation.
-- **Reuse before building.** Check existing code, dependencies and native features. [Compare upstream options](standards/reuse.md) when they could change the design.
+- **Reuse before building.** During design or before unplanned work, compare [relevant workflows](workflows/INDEX.md) with native and [upstream options](standards/reuse.md). Carry decisions forward while assumptions hold.
+- **Preserve useful evidence.** `ck-docs` uses [Lessons](standards/documentation/quality.md#lessons) for gaps in project records. Request `ck-distill` for a sanitized draft across sessions. [Check transfer](skills/ck-maintain-skills/references/evaluate.md#workflow-admission) before adding a method. Saving and publishing require separate authorization.
 - **Load guidance on demand.** A mobile layout fix may need a browser check without a full review. Select relevant [domains](standards/INDEX.md) and reuse evidence while the revision, environment and coverage still match.
 - **Keep preferences separate.** [Profiles](profiles/INDEX.md) capture style and teaching preferences. Project constraints and explicit user instructions take priority.
 
@@ -95,6 +98,7 @@ skills/<name>/SKILL.md   Purpose, instructions and permissions
               references/  Optional guidance
               scripts/     Skill-specific checks
 standards/               Shared domain guidance
+workflows/              Short index and reusable methods
 profiles/                Preferences and document budgets
 adapters/                Model CLIs, Git, GitHub and profile imports
 scripts/                 Installation

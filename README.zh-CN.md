@@ -51,7 +51,8 @@ node scripts/install.mjs
 | [项目内即时解释](skills/ck-explain/SKILL.md) | /ck-explain | $ck-explain |
 | [交接与按需快照](skills/ck-handoff/SKILL.md) | /ck-handoff | $ck-handoff |
 | [核实状态并恢复任务](skills/ck-resume/SKILL.md) | /ck-resume | $ck-resume |
-| [检查技能是否需要调整](skills/ck-maintain-skills/SKILL.md) | /ck-maintain-skills | $ck-maintain-skills |
+| [从实践中提炼可复用方法](skills/ck-distill/SKILL.md) | /ck-distill | $ck-distill |
+| [评估和维护技能与工作流](skills/ck-maintain-skills/SKILL.md) | /ck-maintain-skills | $ck-maintain-skills |
 
 ## 如何组合使用
 
@@ -66,6 +67,7 @@ node scripts/install.mjs
 | 准备贡献 | `$ck-git 核对目标分支，在对话里起草 PR，先不推送或发表。` |
 | 暂停 | `$ck-handoff 留下明天接手搜索模块需要的上下文。` |
 | 继续 | `$ck-resume 恢复搜索模块，仅汇报现状，先不继续开发。` |
+| 提炼 | `$ck-distill 这次搜索修复为什么有效？在对话中提炼可复用的方法和适用边界。` |
 
 单人复核用 `$ck-review`。在 Antigravity CLI 中将前缀换成 `/`。
 
@@ -77,7 +79,8 @@ node scripts/install.mjs
 ## 设计原则
 
 - **只追问关键决策。** 先查已有信息，沿真实使用路径寻找盲区。质疑需求时提供依据、影响和替代方案。
-- **先复用，再实现。** 优先检查现有代码、依赖和宿主能力。若社区实现可能改变设计，再[比较开源方案](standards/reuse.md)，考虑适配、维护、性能与许可。
+- **先复用，再实现。** 设计或执行前仍需选方案时，结合宿主能力和[开源方案](standards/reuse.md)比较[相关工作流](workflows/INDEX.md)。有收益才推荐，条件未变就沿用。
+- **按需保留经验。** `ck-docs` 用 [Lessons](standards/documentation/quality.md#lessons) 补足项目记录。按需调用 `ck-distill` 跨会话提炼脱敏草稿，入库前先[评估迁移价值](skills/ck-maintain-skills/references/evaluate.md#workflow-admission)。入库与公开分别授权。
 - **按影响选择领域。** 简单修正可直达相关规则。涉及多个领域时，从[领域索引](standards/INDEX.md)选择所需规范。修复移动端遮挡也应考虑浏览器验证，无需为此启动完整审查。
 - **复用已有证据。** 同一版本、环境和覆盖范围内的有效验证可以沿用。独立审查、需求变化或证据不足时补查。TDD 和额外审查由任务需要决定。
 - **分离规范与偏好。** 质量要求放在共享规范里，视觉风格、写作和教学倾向由[偏好档案](profiles/INDEX.md)提供。明确的用户要求和项目约束优先。
@@ -106,6 +109,7 @@ skills/
     references/              特定场景才加载的说明
     scripts/                 技能专属的确定性操作
 standards/                   跨技能共享的领域规范
+workflows/                   轻量索引与可复用方法
 profiles/                    可选择的个人偏好与文档预算
 adapters/                    模型 CLI、Git、GitHub 和偏好导入
 scripts/                     安装等仓库级工具

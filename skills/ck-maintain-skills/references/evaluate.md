@@ -1,4 +1,4 @@
-# Does the skill help?
+# Does the skill or workflow help?
 
 Pick a representative [case](../../../tests/cases/). Give both groups the same requirements. Define success and unacceptable side effects up front. Keep scoring checks private, including a boundary or non-trigger when useful. For critical code, assess [test effectiveness](../../../standards/engineering/testing.md) before crediting coverage.
 
@@ -17,3 +17,9 @@ Check authorization, privacy and cost first. A violation fails that variant rega
 Report Better, Equal, Worse or Uncertain for the tested case with decisive evidence and limits. A tie needs comparable evidence. Keep useful guidance, simplify redundant parts, revert regressions within scope and retain the baseline on uncertainty. One tie cannot justify removing a safeguard or retiring an entry.
 
 Keep raw material out of storage. Only with permission use [private feedback](feedback.md) for actionable summaries. Use observed for the comparison and evidence, expected for the desired outcome. Keep reusable synthetic cases in tests/cases/ separate from private records.
+
+## Workflow admission
+
+Identify a transferable decision learned through trials or a recurring omission that existing guidance leaves open. Test [discovery](../../../tests/cases/distill.md) with a paraphrase and a near miss. Separately compare outcomes in another project with the same calling skill and standards, varying only the method. Reuse credible evidence under the comparison rules above.
+
+Add or extend a workflow only if the improvement justifies extra reading and upkeep. A single success, tie or uncertain result stays a draft. Preserve existing guidance pending stronger evidence.

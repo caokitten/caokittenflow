@@ -4,6 +4,7 @@ Start at the actual source, not an installed cache. In caokittenflow read AGENTS
 
 Choose checks by impact:
 - For material edits, model or harness changes, reported regressions or explicit comparisons, [evaluate the affected behavior](evaluate.md). Skip unrelated trials.
+- For a [workflow](../../../workflows/INDEX.md), revisit its assumptions and [admission evidence](evaluate.md#workflow-admission). Adapt, merge or retire it with authorization. Keep its index entry and relevant cases in sync.
 - Harness change: verify affected versions through installed help and relevant official docs. Record the date, source and limits of the observation. Prefer host-specific changes in adapters. Check discovery, trigger boundaries and permissions where affected.
 - Feedback: reproduce the smallest sanitized case. Compare intended use, a nearby non-trigger and a meaningful edge. Fix the owner: behavior in skills, reusable standards in references, aliases and interfaces in adapters, confirmed preferences in profiles. Keep project rules local to their owner.
 - In caokittenflow use node --test tests/*.mjs and relevant tests/cases/ examples. Separate static or simulated results from actual model runs. Use live comparisons only within permission and cost limits.
