@@ -31,6 +31,8 @@ function sectionRoutes(file,title,...targets){
   assert.ok(section,file+' missing '+title);
   for(const target of targets)assert.ok(section.includes(']('+target+')'),title+' -> '+target);
 }
+routes('skills/ck-help/SKILL.md','../../README.md#skills','../../standards/INDEX.md','../../profiles/INDEX.md','../../workflows/INDEX.md');
+routes('tests/cases/help.md','../../skills/ck-help/SKILL.md');
 routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md',
   '../profiles/INDEX.md','../docs/doc-check.md','collaboration.md','../skills/ck-maintain-skills/SKILL.md');
 routes('profiles/INDEX.md','../adapters/profiles/import.md','learning/clear-tutor.md');

@@ -16,3 +16,5 @@ for(const name of readdirSync(src)){
 mkdirSync(dst,{recursive:true});
 for(const [from,to] of pending) symlinkSync(from,to,process.platform==='win32'?'junction':'dir');
 console.log('Linked '+pending.length+' skills in '+dst);
+if(pending.some(([,to])=>to===join(dst,'ck-help')))
+  console.log('Describe your goal to $ck-help (Codex) or /ck-help (Antigravity CLI) to find a skill or customization.');

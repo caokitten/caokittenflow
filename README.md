@@ -22,10 +22,10 @@ cd caokittenflow
 node scripts/install.mjs
 ```
 
-Open your project in your agent and try a read-only inventory.
+Describe a goal to `ck-help` in your project. It suggests a next step without changing anything.
 
-- [Antigravity CLI](https://antigravity.google/docs/skills/) — Run `/skills reload` in a trusted workspace, then enter `/ck-files Where does this project keep its docs? Don't edit anything.`
-- [Codex](https://developers.openai.com/codex/skills/) — Type `$` or open `/skills`. Start a fresh session if needed, then enter `$ck-files Where does this project keep its docs? Don't edit anything.`
+- [Antigravity CLI](https://antigravity.google/docs/skills/) — Run `/skills reload` in a trusted workspace, then try `/ck-help Can I reuse a style from a screenshot?`
+- [Codex](https://developers.openai.com/codex/skills/) — Type `$` or open `/skills`. Start a fresh session if needed, then try `$ck-help How can I keep project notes short?`
 
 The installer links each skill into `~/.agents/skills/` using junctions on Windows. It stops on name conflicts. After updating, rerun it to link new skills and refresh your session. Before moving or uninstalling, remove only links pointing to this checkout. Other hosts must resolve references from the real `SKILL.md` path and preserve the repository layout.
 
@@ -35,6 +35,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 
 | Task | Antigravity | Codex |
 |---|---|---|
+| [Find a skill, workflow or customization](skills/ck-help/SKILL.md) | /ck-help | $ck-help |
 | [Take over an existing project](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [Clarify decisions](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
 | [Break a cycle of fixes or over-optimization](skills/ck-rethink/SKILL.md) | /ck-rethink | $ck-rethink |
@@ -83,7 +84,7 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 - **Reuse before building.** During design or before unplanned work, compare [relevant workflows](workflows/INDEX.md) with native and [upstream options](standards/reuse.md). Carry decisions forward while assumptions hold.
 - **Preserve useful evidence.** `ck-docs` uses [Lessons](standards/documentation/quality.md#lessons) for gaps in project records. Request `ck-distill` for a sanitized draft across sessions. [Check transfer](skills/ck-maintain-skills/references/evaluate.md#workflow-admission) before adding a method. Saving and publishing require separate authorization.
 - **Load guidance on demand.** A mobile layout fix may need a browser check without a full review. Select relevant [domains](standards/INDEX.md) and reuse evidence while the revision, environment and coverage still match.
-- **Keep preferences separate.** [Profiles](profiles/INDEX.md) capture style and teaching preferences. Project constraints and explicit user instructions take priority.
+- **Discover options as needed.** Skills can [suggest](standards/INDEX.md#offering-options) importing [style or teaching preferences](profiles/INDEX.md). Project constraints and explicit instructions take priority. Saving requires permission. Supply the file next time or configure a default separately.
 
 ## Permissions, privacy and cost
 
@@ -121,7 +122,7 @@ For example, [cks-review](skills/cks-review/SKILL.md) combines the coordination 
 
 Run `node --test tests/*.mjs` from the repository root for offline checks. To [evaluate gains over native behavior](skills/ck-maintain-skills/references/evaluate.md), use `$ck-maintain-skills` with [representative cases](tests/cases/).
 
-Only authorized, sanitized feedback is saved as local plaintext in this checkout's Git-ignored `.ck/feedback/`. Unsafe directory permissions prevent storage.
+Listing or reading private feedback requires explicit permission, even in audits. Saving needs separate approval. Sanitized records stay in this checkout's Git-ignored `.ck/feedback/` as plaintext. Unsafe directory permissions prevent storage.
 
 [Maintenance guide](docs/maintenance.md) · [Document checks](docs/doc-check.md) · [Changelog](CHANGELOG.md) (Chinese)
 

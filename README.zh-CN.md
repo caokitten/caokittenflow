@@ -21,12 +21,12 @@ cd caokittenflow
 node scripts/install.mjs
 ```
 
-在目标项目的 Agent 对话框中试用。
+不知道命令名时，直接向 `ck-help` 描述目标。它只给建议和用法，不执行操作。
 
 | 宿主 | 刷新与发现 | 第一次试用 |
 |---|---|---|
-| [Antigravity CLI](https://antigravity.google/docs/skills/) | 在已信任的工作区运行 `/skills reload`，输入 `/` 查看候选 | `/ck-files 只盘点当前项目的文档分布，不修改文件。` |
-| [Codex](https://developers.openai.com/codex/skills/) | 输入 `$` 或打开 `/skills`，未刷新时新开会话 | `$ck-files 只盘点当前项目的文档分布，不修改文件。` |
+| [Antigravity CLI](https://antigravity.google/docs/skills/) | 在已信任的工作区运行 `/skills reload`，输入 `/` 查看候选 | `/ck-help 能从截图里提取我喜欢的设计风格吗？` |
+| [Codex](https://developers.openai.com/codex/skills/) | 输入 `$` 或打开 `/skills`，未刷新时新开会话 | `$ck-help 项目文档总是越写越长，有什么办法？` |
 
 脚本把技能链接到 `~/.agents/skills/`（Windows 目录联接），遇同名冲突停止。更新后重跑可补齐缺失链接。卸载或移动仓库前，仅解除指向本仓库的链接。
 
@@ -38,6 +38,7 @@ node scripts/install.mjs
 
 | 任务 | Antigravity | Codex |
 |---|---|---|
+| [查找技能、工作流与定制选项](skills/ck-help/SKILL.md) | /ck-help | $ck-help |
 | [接手已有项目与适配规范](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [澄清关键决策](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
 | [跳出错误循环或优化陷阱](skills/ck-rethink/SKILL.md) | /ck-rethink | $ck-rethink |
@@ -89,7 +90,7 @@ node scripts/install.mjs
 - **按需保留经验。** `ck-docs` 用 [Lessons](standards/documentation/quality.md#lessons) 补足项目记录。按需调用 `ck-distill` 跨会话提炼脱敏草稿，入库前先[评估迁移价值](skills/ck-maintain-skills/references/evaluate.md#workflow-admission)。入库与公开分别授权。
 - **按影响选择领域。** 简单修正可直达相关规则。涉及多个领域时，从[领域索引](standards/INDEX.md)选择所需规范。修复移动端遮挡也应考虑浏览器验证，无需为此启动完整审查。
 - **复用已有证据。** 同一版本、环境和覆盖范围内的有效验证可以沿用。独立审查、需求变化或证据不足时补查。TDD 和额外审查由任务需要决定。
-- **分离规范与偏好。** 质量要求放在共享规范里，视觉风格、写作和教学倾向由[偏好档案](profiles/INDEX.md)提供。明确的用户要求和项目约束优先。
+- **按需提示可选能力。** 有明显收益时，相关技能可[简短建议](standards/INDEX.md#offering-options)导入设计、写作或教学[偏好](profiles/INDEX.md)。偏好与质量要求分开，用户要求和项目约束优先。保存需授权，下次可指定文件或另行配置默认项。
 
 ## 权限、隐私与费用
 
@@ -131,7 +132,7 @@ experiments/                 早期编排原型，日常使用无需运行
 
 模型升级或出现退化时，用 `$ck-maintain-skills` 结合[行为案例](tests/cases/)，[评估相较原生能力的增益](skills/ck-maintain-skills/references/evaluate.md)。
 
-经授权保存的脱敏反馈只写入本仓库的 `.ck/feedback/`，不进入 Git，也不写入 Agent 正在处理的其他项目。记录为本地明文，目录权限检查失败时停止保存。
+即使在审计中，列举或读取私有反馈也需明确授权。保存须另获授权。脱敏记录只写入本仓库的 `.ck/feedback/`，不进入 Git，也不写入其他项目。记录为本地明文，目录权限检查失败时停止保存。
 
 在仓库根目录运行离线回归（需要 Git 和 Node.js）。通过检查不代表模型行为有所提升。
 
