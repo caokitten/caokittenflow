@@ -18,7 +18,12 @@ function walk(dir){
   }
 }
 for(const area of ['skills','standards','profiles','adapters','docs'])walk(join(root,area));
-assert.match(read(join(root,'standards/INDEX.md')),/\]\(engineering\/maintenance\.md\)/);
+function routes(file,...targets){
+  const source=read(join(root,file));
+  for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
+}
+routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md');
+routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');
 for(const name of readdirSync(join(root,'skills'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
   const base=join(root,'skills',name);
   assert.ok(existsSync(join(base,'SKILL.md')));

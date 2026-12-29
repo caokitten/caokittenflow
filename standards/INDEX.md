@@ -6,7 +6,8 @@ Use principles, likely omissions and observable evidence by default. Check expli
 
 - [Reuse](reuse.md) when planning, building or evaluating a nontrivial capability that may already exist.
 - [Engineering decisions and debt](engineering/maintenance.md) when accepting a material limitation, revisiting a trade-off or assessing deferred work.
-- [Files](files.md) before creating or moving anything. [Collaboration](collaboration.md) only for user-selected teams.
+- [Files](files.md) before creating or moving anything. [Agent collaboration](collaboration.md) only for user-selected teams.
+- [Git](version-control/git.md) for repository ownership, history, branches, contributions and releases.
 - [Development](engineering/development.md) for implementing changes and reusing evidence. [Architecture](engineering/architecture.md) for boundaries and evolution. [Code](engineering/code-quality.md) for implementation and comments. [Documentation](engineering/documentation.md) for maintenance and public contracts.
 - [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for endpoints and contracts. [Frontend](engineering/frontend.md) for browser paths. For full software reviews inventory all applicable interfaces, pages and user journeys.
 - [UI](design/ui.md), [UX](design/ux.md), [accessibility](design/accessibility.md) and [microcopy](design/microcopy.md) for user-visible surfaces. Select [profiles](../profiles/INDEX.md) separately for style.
