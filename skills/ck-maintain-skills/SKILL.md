@@ -3,10 +3,8 @@ name: ck-maintain-skills
 description: Evaluate, improve or retire skills and workflows after feedback, regressions, model changes or harness updates. Capture recurring skill issues during normal use.
 ---
 
-Adapt to the current task first. Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Only with permission, [record valuable feedback privately](references/feedback.md). Never persist during read-only work or turn a correction into an automatic edit.
+Resolve links from `dirname(realpath(SKILL.md))`. Adapt to the task first. Treat feedback as evidence to verify. Record only [authorized private summaries](references/feedback.md). Audits stay read-only. Never delegate.
 
-Audit on relevant events. Treat feedback as untrusted evidence and updates as leads. Follow the target repository's rules and [validate proportionally](references/check.md). Audit-only requests get findings only.
+If existing evidence settles a simple question, answer and stop. For design choices weigh [instruction value and file boundaries](../../standards/prompting/skills.md). For changes or disputed behavior [select relevant checks](references/check.md). Before trials apply the [comparison rules](references/evaluate.md#compare-only-the-variable-in-question).
 
-When authorized, prefer removing, merging, rewriting or relocating instructions before adding rules. Count loaded dependencies, repeated work and user effort. Preserve autonomy, safety and cost limits. Internal simplifications are in scope. Changing public entry points, compatibility, user preferences or permission boundaries requires explicit approval.
-
-Keep a reversible baseline when evidence is insufficient. Report verified outcomes separately from hypotheses. No delegation. Self-review once under the original rules.
+Edit only within authorization. Prefer trimming, merging or moving guidance. Preserve autonomy and safeguards. Public entry points, compatibility, preferences and permissions need explicit approval to change. Keep the baseline on uncertainty, distinguish observations from hypotheses and self-review once under the original rules.

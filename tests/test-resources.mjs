@@ -70,8 +70,16 @@ routes('skills/ck-distill/SKILL.md','../../workflows/INDEX.md','../ck-maintain-s
 routes('skills/ck-docs/SKILL.md','../../standards/documentation/quality.md#lessons','../../standards/files.md#agent-instructions');
 routes('skills/ck-files/SKILL.md','../../standards/files.md','../ck-docs/SKILL.md');
 routes('standards/documentation/placement.md','../files.md#agent-instructions','quality.md#lessons');
-routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md');
-routes('skills/ck-maintain-skills/references/evaluate.md','#compare-only-the-variable-in-question');
+routes('skills/ck-maintain-skills/SKILL.md','../../standards/prompting/skills.md','references/check.md',
+  'references/evaluate.md#compare-only-the-variable-in-question');
+routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md','agent-hooks.md',
+  'evaluate.md#targeted-ablation','evaluate.md#workflow-admission');
+const evaluation='skills/ck-maintain-skills/references/evaluate.md';
+for(const title of ['Targeted ablation','Workflow admission']){
+  sectionRoutes(evaluation,title,'#compare-only-the-variable-in-question','#decide-from-outcomes');
+}
+sectionRoutes(evaluation,'Compare only the variable in question','../../../standards/engineering/testing.md','#decide-from-outcomes');
+sectionRoutes(evaluation,'Decide from outcomes','feedback.md');
 routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md','../reassessment.md');
 routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md',
   '../../standards/engineering/development.md#evidence-and-delivery','../ck-review/SKILL.md','../ck-develop/SKILL.md');

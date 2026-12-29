@@ -4,6 +4,8 @@
 
 - 修复 Windows 短路径和大小写差异造成的安装、文档与反馈误判。反馈助手和本库提交检查也拦截以短目录名暂存的反馈。排除或未匹配的文件继续跳过，命中的链接仍拒绝。无需改配置。
 - [领域索引](standards/INDEX.md)支持按影响直达。原有架构与代码、UI 与 UX、工程文档核验的自定义引用请分别改指[工程质量](standards/engineering/quality.md)、[界面](standards/design/interface.md)和[事实核验](standards/documentation/quality.md#verify-a-claim)。核验命令前先隔离副作用。技能命令不变。
+- ck-maintain-skills 按任务收益判断指令和拆分。按需查阅宿主实验、[消融对照](skills/ck-maintain-skills/references/evaluate.md#targeted-ablation)与入库依据。各评估入口共享授权、盲测和结果判定规则。补充[验收案例](tests/cases/maintenance.md)，本轮修复做离线验证。
+
 - 新增 [ck-rethink](skills/ck-rethink/SKILL.md)。主动调用默认暂停实施并隔离验证，本次明确要求继续才交回原任务。重跑 `node scripts/install.mjs` 并刷新技能。离线检查覆盖路由和安装，[行为案例](tests/cases/rethink.md)另行验证。
 - 规划、开发和恢复遇到停滞时按需[重新审视](standards/reassessment.md)，有效试验和指定打磨继续原任务。无需改配置。见[自动介入对照](tests/cases/rethink.md#自主纠偏)。
 - 新增 [ck-align](skills/ck-align/SKILL.md)，默认只读评估已有项目。规划、开发和审查按需适配项目约定。重跑 `node scripts/install.mjs` 并刷新技能。离线检查覆盖路由和安装，[行为案例](tests/cases/align.md)另行验证。

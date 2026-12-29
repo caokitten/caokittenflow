@@ -1,20 +1,10 @@
-# Evidence for a maintenance decision
+# Choose checks by impact
 
-Start at the actual source, not an installed cache. In caokittenflow read AGENTS.md and docs/maintenance.md. Preserve unrelated work. Use a Git diff or a private backup outside the target project.
+Inspect the source and applicable project rules. Before editing caokittenflow read AGENTS.md and docs/maintenance.md. Preserve unrelated work and a reversible baseline.
 
-Choose checks by impact:
-- For material edits, model or harness changes, regressions or requested comparisons, [evaluate affected behavior](evaluate.md). When a capability is shared, check [direct and embedded use](../../../standards/prompting/skills.md) before changing callers. Skip unrelated trials.
-- For a [workflow](../../../workflows/INDEX.md), revisit its assumptions and [admission evidence](evaluate.md#workflow-admission). Adapt, merge or retire it with authorization. Keep its index entry and relevant cases in sync.
-- Harness change: verify affected versions through installed help and relevant official docs. Record the date, source and limits of the observation. Prefer host-specific changes in adapters. Check discovery, trigger boundaries and permissions where affected.
-- Feedback: reproduce the smallest sanitized case. Compare intended use, a nearby non-trigger and a meaningful edge. Fix the owner: behavior in skills, reusable standards in references, aliases and interfaces in adapters, confirmed preferences in profiles. Keep project rules local to their owner.
-- In caokittenflow use node --test tests/*.mjs and relevant tests/cases/ examples. Separate static or simulated results from actual model runs. Use live comparisons only within permission and cost limits.
+- For feedback reproduce the smallest sanitized case. Check intended use, a near miss and a boundary. Fix the owner. Keep preferences in profiles and host behavior in adapters.
+- For shared guidance check [direct and embedded use](../../../standards/prompting/skills.md). For disputed or costly instructions consider [targeted ablation](evaluate.md#targeted-ablation).
+- For workflows revisit [discovery](../../../workflows/INDEX.md) and [admission](evaluate.md#workflow-admission). Keep cases and index in sync.
+- For host changes verify installed help, current official docs, discovery and permissions. Record version, date, source and limits. Read [past hook experiments](agent-hooks.md) only when reconsidering hooks.
 
-Avoid new evaluation infrastructure for isolated failures. If a change regresses, revert only your change. If evidence is incomplete, document the uncertainty in the response. Preserve public invocation behavior unless explicitly authorized.
-
-## Agent hooks · 2026-12-23
-
-Defer Agent hooks. Keep Git checks and adapter guards. Revisit only for a recurring gap after retesting the installed build with isolated probes.
-
-- Codex 0.180.0-alpha.5, CLI with local mock and trusted test commands. SessionStart, UserPromptSubmit and PostToolUse injected context. PreToolUse denied execution. Blocking Stop once raised requests from 3 to 4.
-- Antigravity CLI 1.6.3 listed the workspace SessionStart hook. No marker on restart or /clear. Execution and return semantics unverified.
-- DSH 0.2.0-rc.2, installed Codex bridge with simulated host events. Context injection worked. This patched build parsed deny but called next, and Stop block did not steer. Never rely on it for enforcement.
+For material changes, regressions or requested comparisons use [comparison rules](evaluate.md#compare-only-the-variable-in-question). Reuse existing tests. In caokittenflow run `node --test tests/*.mjs` and select relevant [cases](../../../tests/cases/). Separate offline checks from model behavior. Report uncertainty and revert only your own regressions.

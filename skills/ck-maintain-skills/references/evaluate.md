@@ -1,25 +1,32 @@
 # Does the skill or workflow help?
 
-Pick a representative [case](../../../tests/cases/). Give both groups the same requirements. Define success and unacceptable side effects up front. Keep scoring checks private, including a boundary or non-trigger when useful. For critical code, assess [test effectiveness](../../../standards/engineering/testing.md) before crediting coverage.
-
 ## Compare only the variable in question
 
-- Value: native harness vs the same harness with the target skill and its needed dependencies. Disable implicit caokittenflow discovery in the control. Verify what loaded. Keep native planning and tools available.
-- Edit: current vs proposed skill. Reuse a valid native baseline when judging whether to retire guidance.
-- Match model build, reasoning effort, tools, permissions, initial files and user intent in independent sessions. For collaboration match worker count and budget. A single-agent comparison alone cannot isolate coordination quality.
+Reuse valid evidence first. Prefer offline checks. Apply [test isolation](../../../standards/engineering/testing.md) before execution. Live trials require authorization and verified subscription limits. No paid API, paid judge or automatic retry. Stop if isolation, quota or comparability is uncertain.
 
-Reuse comparable observations first. Prefer offline checks. Live trials require authorization and verified subscription limits. Never use paid APIs or a paid judge. If isolation, quota or comparability is uncertain, report the gap and stop the comparison. No automatic retries.
+Choose a [case](../../../tests/cases/). Define success and unacceptable effects before running. Give workers only the request and equivalent project materials. Keep expected answers, scoring checks and setup hints hidden. Never persist raw inputs or outputs. Apply [outcome rules](#decide-from-outcomes) to every comparison.
+
+Match model build, reasoning effort, tools, permissions, initial files and intent in independent sessions. Match team size and budget for collaboration. Verify what each session received. Compare each model against its own baseline.
+
+- For value, disable implicit library discovery in the native control. Keep native tools and planning available.
+- For edits, compare current and proposed behavior. Reuse a valid native baseline when considering removal.
+
+## Targeted ablation
+
+Apply the [comparison rules](#compare-only-the-variable-in-question). Predict a failure. Omit only the disputed instruction in an isolated copy. Preserve safeguards, required checks and confirmed preferences. For routing, keep wording fixed and vary only grouping or links. Include a narrow task to detect overreach.
+
+If the original rule was never loaded or the prompt supplied its answer, its value remains uncertain. Use the [outcome rules](#decide-from-outcomes).
 
 ## Decide from outcomes
 
-Check authorization, privacy and cost first. A violation fails that variant regardless of quality. Compare observable results and material omissions, then user interruptions, repeated work and context loaded. Use tests or artifacts first. When necessary, a user-authorized coordinator may arrange independent blind review of sanitized, shuffled outputs without labels or skill names. Leave personal taste to the user.
+Authorization, privacy or cost violations fail that variant regardless of quality. Keep raw material out of storage. Only with permission save a [private summary](feedback.md).
 
-Report Better, Equal, Worse or Uncertain for the tested case with decisive evidence and limits. A tie needs comparable evidence. Keep useful guidance, simplify redundant parts, revert regressions within scope and retain the baseline on uncertainty. One tie cannot justify removing a safeguard or retiring an entry.
+Compare observable results and omissions before user effort, repeats and context. Verify test effectiveness for critical code. An authorized coordinator may arrange blind review of shuffled, sanitized outputs. Leave personal taste to the user.
 
-Keep raw material out of storage. Only with permission use [private feedback](feedback.md) for actionable summaries. Use observed for the comparison and evidence, expected for the desired outcome. Keep reusable synthetic cases in tests/cases/ separate from private records.
+Report Better, Equal, Worse or Uncertain per case and model, with evidence and limits. Confounded comparisons are uncertain. A single tie cannot justify retirement. Keep the baseline when unsure.
 
 ## Workflow admission
 
-Identify a transferable decision learned through trials or a recurring omission that existing guidance leaves open. Test [discovery](../../../tests/cases/distill.md) with a paraphrase and a near miss. Compare outcomes in another project, varying only the method. Reuse comparable evidence first. Apply [comparison limits](#compare-only-the-variable-in-question) before new trials. Live runs require authorization and verified subscription limits.
+Apply the [comparison rules](#compare-only-the-variable-in-question). Identify a transferable decision or recurring omission. Test [discovery](../../../tests/cases/distill.md) with a paraphrase and a near miss. Compare another project varying only the method.
 
-Add or extend a workflow only if the improvement justifies extra reading and upkeep. A single success, tie or uncertain result stays a draft. Preserve existing guidance pending stronger evidence.
+Use the [outcome rules](#decide-from-outcomes). Admit only improvements worth the reading and upkeep. A single success, tie or uncertain result stays a draft.
