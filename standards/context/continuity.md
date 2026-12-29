@@ -4,9 +4,11 @@ Use the active project and task, never the skill installation as storage. Inheri
 
 ## Preserve only the delta
 
-Progress owns current milestones, blockers and status. Plans own steps, decisions belong in their canonical records. Link rather than copy. Without Progress include only enough verified state to resume. Do not create a Progress file for a handoff.
+Progress owns current status, blockers and the next action. Link to it and other accessible records once. If Progress is absent, stale or inaccessible, supply only the missing verified state and next action. Do not create Progress for a handoff.
 
-Capture only costly gaps: unresolved intent or choices, reasons to avoid a rejected path, pending side effects, a testable hypothesis, what to check next and why. Preserve relevant restrictions. Omit transcripts, secrets, personal data and private credentials. Use accessible references or a sanitized excerpt. A local path is not a cross-device transfer.
+Across sessions or agents, point to the relevant test, decision or [lesson](../documentation/quality.md#lessons) when it prevents repeated trials. Recheck its assumptions on resume. A temporary snapshot may expire independently of the project evidence.
+
+Capture unresolved choices, failed assumptions, pending effects or hypotheses only if losing them would affect recovery. Preserve restrictions. Omit transcripts, secrets and personal data. Use accessible references or a sanitized excerpt. A local path is not a cross-device transfer.
 
 ## Storage
 

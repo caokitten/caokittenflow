@@ -11,6 +11,7 @@ Follow conventions in the selected project. Use these fallbacks only when needed
 | Current structure and dependencies | docs/architecture/ | Module boundaries change |
 | Hard-to-reverse trade-offs | docs/adr/ | Preserve rationale, link superseding decisions |
 | Procedures and troubleshooting | docs/guides/ | Commands, prerequisites or recovery change |
+| [Lessons](quality.md#lessons) without another durable owner | docs/lessons.md | A costly finding would otherwise be lost |
 | Release impact | Existing changelog | User-visible or breaking change |
 
 Prefer the owning package for module details. Link from the wider project only if needed and authorized. Keep the root concise. Reference the canonical owner instead of copying content. Update a generator or its inputs for generated docs. Keep draft plans, transcripts, test output and handoffs temporary unless explicitly retained.

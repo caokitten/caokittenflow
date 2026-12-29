@@ -10,7 +10,7 @@ Reuse context, decisions and valid evidence. Use a reference for a rule, a skill
 
 - For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
 - For a new long-lived project, missing version control or a meaningful commit boundary, consult [Git](../version-control/git.md). Use [ck-git](../../skills/ck-git/SKILL.md) for repository workflows. Workers leave shared history and delivery to the coordinator unless explicitly assigned.
-- For writes respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync directly affected docs and indexes unless excluded. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
+- Respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync affected docs and indexes unless excluded. For a costly finding, apply just [Lessons](../documentation/quality.md#lessons) while evidence is fresh. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
 - Use [ck-handoff](../../skills/ck-handoff/SKILL.md) only for material continuity gaps that the host cannot cover. Use [ck-resume](../../skills/ck-resume/SKILL.md) when resuming interrupted work. On completion retire any active owned snapshot per the [continuity policy](../context/continuity.md).
 
 ## Evidence and delivery

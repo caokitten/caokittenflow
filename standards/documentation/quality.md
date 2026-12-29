@@ -2,7 +2,7 @@
 
 Write for the intended reader. One topic per document, one owner per fact. Remove repeated meaning and filler, preserve rationale, warnings and examples that change outcomes. Link to stable source material. Redact secrets, private data and unnecessary logs.
 
-- Plan: goal, decisions, dependencies, next actions, acceptance and open questions. Reference the spec. Avoid transcripts and speculative code.
+- Plan: goal, approach, dependencies, acceptance and open questions. Reference the spec. Avoid transcripts and speculative code.
 - Progress: replace the current snapshot with verified state, blockers, next action and references. Keep history in commits or issues.
 - Specs and guides: describe observable behavior, boundaries, prerequisites and usable steps. Check commands and update public examples after interface changes.
 - Testing: keep durable instructions near the test suite or docs/testing/. Record setup, isolation, command, expected result, coverage and known gaps. Keep temporary tests, screenshots and execution logs outside the project during review.
@@ -11,3 +11,9 @@ Write for the intended reader. One topic per document, one owner per fact. Remov
 - Architecture and decisions: separate current structure from historical reasoning. For [engineering trade-offs](../engineering/maintenance.md), link superseding decisions and retain their original context.
 
 Check freshness when behavior, dependencies, paths or decisions change. Age alone is not proof. Correct confirmed drift within scope, flag uncertain intent, and preserve historical context. On completion extract durable knowledge from task materials only when useful. Retire superseded files only within explicit authority.
+
+## Lessons
+
+Within authorized project documentation, preserve a verified finding only if it would change a future choice. Prefer its existing guide, decision, test or issue. If already covered, link only as needed and stop. Use [Lessons](placement.md) for durable gaps. Skip routine fixes and session logs.
+
+Keep conditions and versions, the failed assumption, observed result and a way to recheck. Mark uncertainty. Omit sensitive details. Use portable references and revise the same entry as evidence changes. Keep current status and next action in Progress.

@@ -11,9 +11,15 @@ function walk(dir){
     if(!d.isFile()||!path.endsWith('.md'))continue;
     const s=read(path);
     for(const [,ref] of s.matchAll(/\]\(([^)]+)\)/g)){
-      if(/^(https?:|#)/.test(ref))continue;
-      const target=realpathSync(join(dirname(path),ref.split('#')[0]));
+      if(/^https?:/.test(ref))continue;
+      const [file,section]=ref.split('#');
+      const target=file?realpathSync(join(dirname(path),file)):path;
       assert.ok(!relative(root,target).startsWith('..'),path+' -> '+ref);
+      if(section){
+        const headings=[...read(target).matchAll(/^#{1,6} +(.+)$/gm)];
+        assert.ok(headings.some(([,title])=>title.trim().toLowerCase().replaceAll(' ','-')===section),
+          path+' -> missing heading '+ref);
+      }
     }
   }
 }
@@ -24,6 +30,10 @@ function routes(file,...targets){
 }
 routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md');
 routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md');
+routes('standards/engineering/development.md','../INDEX.md','../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons');
+routes('skills/ck-docs/SKILL.md','../../standards/documentation/quality.md#lessons');
+routes('standards/context/continuity.md','../documentation/quality.md#lessons');
+routes('standards/documentation/placement.md','quality.md#lessons');
 routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');
 for(const name of readdirSync(join(root,'skills'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
   const base=join(root,'skills',name);
