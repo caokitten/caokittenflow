@@ -6,7 +6,7 @@ Use the active project and task, never the skill installation as storage. Inheri
 
 Progress owns current status, blockers and the next action. Link to it and other accessible records once. If Progress is absent, stale or inaccessible, supply only the missing verified state and next action. Do not create Progress for a handoff.
 
-Across sessions or agents, point to the relevant test, decision or [lesson](../documentation/quality.md#lessons) when it prevents repeated trials. Recheck its assumptions on resume. A temporary snapshot may expire independently of the project evidence.
+Link the test, decision or [lesson](../documentation/quality.md#lessons) that prevents repeated trials. On resume, verify changed assumptions. Skip disproved steps. [Reassess](../reassessment.md) only if the plan still leads back to a dead end. Snapshots may expire independently of the evidence.
 
 Capture unresolved choices, failed assumptions, pending effects or hypotheses only if losing them would affect recovery. Preserve restrictions. Omit transcripts, secrets and personal data. Use accessible references or a sanitized excerpt. A local path is not a cross-device transfer.
 

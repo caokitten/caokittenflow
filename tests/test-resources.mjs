@@ -26,16 +26,19 @@ function routes(file,...targets){
   const source=read(join(root,file));
   for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
 }
-routes('standards/INDEX.md','alignment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
 routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standards/INDEX.md',
   '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
 routes('standards/alignment.md','files.md#agent-instructions');
-routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md');
+routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md','../../standards/reassessment.md');
 routes('skills/ck-rethink/SKILL.md','../../standards/reassessment.md','../../standards/engineering/development.md');
 routes('standards/reassessment.md','../skills/ck-grill/SKILL.md#decide-and-hand-back',
   'engineering/testing.md','engineering/maintenance.md','documentation/quality.md#lessons');
 routes('standards/engineering/testing.md','../files.md');
 routes('tests/cases/rethink.md','../../skills/ck-maintain-skills/references/evaluate.md');
+// The decision guidance reused by reassessment must not route straight back to it.
+const decision=read(join(root,'skills/ck-grill/SKILL.md')).split(/^## /m).find(s=>s.startsWith('Decide and hand back'));
+assert.doesNotMatch(decision,/\]\([^)]*\/(?:reassessment\.md|ck-rethink\/SKILL\.md)[)#]/,'Recursive reassessment');
 routes('skills/ck-review/SKILL.md','../../standards/INDEX.md','../../standards/engineering/testing.md');
 routes('skills/cks/SKILL.md','../../standards/collaboration.md');
 routes('skills/cks-review/SKILL.md','../cks/SKILL.md','../ck-review/SKILL.md');
@@ -44,7 +47,7 @@ for(const skill of ['ck-develop','cks-develop']){
   routes('skills/'+skill+'/SKILL.md','../../standards/engineering/development.md');
 }
 routes('standards/engineering/api.md','testing.md');
-routes('standards/engineering/development.md','../alignment.md','../INDEX.md','../files.md#agent-instructions',
+routes('standards/engineering/development.md','../alignment.md','../reassessment.md','../INDEX.md','../files.md#agent-instructions',
   'testing.md','../../skills/ck-grill/SKILL.md','../../skills/ck-git/SKILL.md','../../skills/ck-review/SKILL.md',
   '../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
 routes('standards/reuse.md','../workflows/INDEX.md');
@@ -54,7 +57,7 @@ routes('skills/ck-files/SKILL.md','../../standards/files.md','../ck-docs/SKILL.m
 routes('standards/documentation/placement.md','../files.md#agent-instructions','quality.md#lessons');
 routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md');
 routes('skills/ck-maintain-skills/references/evaluate.md','#compare-only-the-variable-in-question');
-routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md');
+routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md','../reassessment.md');
 routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md',
   '../../standards/engineering/development.md#evidence-and-delivery','../ck-review/SKILL.md','../ck-develop/SKILL.md');
 routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');

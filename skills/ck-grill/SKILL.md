@@ -7,9 +7,11 @@ Use the user’s language. Surface consequential omissions with minimal interrup
 
 ## Explore before narrowing
 
+If known priorities settle a recurring debate, return the choice and a check. [Reassess](../../standards/reassessment.md) only if stuck without a useful question or experiment.
+
 Distinguish goals from proposed solutions. Investigate first. Challenge premises only with evidence, consequences and a better alternative.
 
-For unresolved, nontrivial choices consult [relevant workflows, domains and solutions](../../standards/INDEX.md). Reuse settled decisions. Trace one affected scenario through success and recovery. Consider perspectives that could change the outcome, including experience, feasibility, data, permissions, operations and adoption.
+For open, nontrivial choices consult [workflows, domains and solutions](../../standards/INDEX.md). Reuse settled decisions. Trace one scenario through success and recovery. Consider what could change the outcome, including experience, feasibility, data, permissions, operations and adoption.
 
 For user-facing changes, inspect existing screens or design conventions when available. Make the proposed flow, visual hierarchy and important interaction states concrete. If competing experiences would lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
 

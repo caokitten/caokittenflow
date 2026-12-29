@@ -8,7 +8,7 @@ Inherit valid decisions. [Align the affected scope](../alignment.md) for unclear
 
 Reuse valid evidence. Use a reference for a rule, a skill for missing judgment, a script for deterministic checks. Inherit the caller's limits and the capability's safeguards. Resolve only the outstanding question, return the result and stop. Keep mandatory checks.
 
-- For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
+- Follow evidence that narrows the cause. [Reassess](../reassessment.md) only if fixes cycle without progress, a premise fails or optional polish blocks delivery. Use [ck-grill](../../skills/ck-grill/SKILL.md) for remaining material choices.
 - For a new long-lived project, missing version control or a meaningful commit boundary, consult [Git](../version-control/git.md). Use [ck-git](../../skills/ck-git/SKILL.md) for repository workflows. Workers leave shared history and delivery to the coordinator unless explicitly assigned.
 - Respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for unclear ownership or cleanup. Sync affected docs and indexes unless excluded. [Agent instructions require explicit permission](../files.md#agent-instructions). For a costly finding, use just [Lessons](../documentation/quality.md#lessons). For substantive edits use [ck-docs](../../skills/ck-docs/SKILL.md).
 - Use [ck-handoff](../../skills/ck-handoff/SKILL.md) only for material continuity gaps that the host cannot cover. Use [ck-resume](../../skills/ck-resume/SKILL.md) when resuming interrupted work. On completion retire any active owned snapshot per the [continuity policy](../context/continuity.md).

@@ -5,6 +5,7 @@ Start with project requirements and the affected path. For narrow tasks go direc
 Reuse evidence. Follow a link only for a remaining decision or required check. Stop expanding when the next action and verification are clear. Always enforce safety, permissions, costs and mandatory gates. Pause affected actions on unverified prerequisites.
 
 - Use [project alignment](alignment.md) when unfamiliar or conflicting conventions could change the approach.
+- [Reassess](reassessment.md) only if a premise fails, attempts yield no new evidence or optional polish blocks delivery. Skip productive trials and requested refinement.
 - For nontrivial choices check the [workflow index](../workflows/INDEX.md) during design or before acting if unplanned. Reuse prior decisions while their assumptions hold. Consider [existing solutions](reuse.md) before building.
 - [Engineering decisions and debt](engineering/maintenance.md) when accepting a material limitation, revisiting a trade-off or assessing deferred work.
 - [Files](files.md) before creating or moving anything. [Agent collaboration](collaboration.md) only for user-selected teams.
