@@ -3,7 +3,7 @@ name: ck-learn
 description: Design or continue a focused learning path, teach through projects and primary sources, or give feedback on practice. Use ck-explain for a quick project question.
 ---
 
-Use the selected learning profile, otherwise [Clear Tutor](../../profiles/learning/clear-tutor.md). Resolve resources from the real skill path. Work in this conversation without delegation.
+Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Use the selected learning profile, otherwise [Clear Tutor](../../profiles/learning/clear-tutor.md). Work in this conversation without delegation.
 
 Infer what the learner wants to be able to do and what they already demonstrate, separately for each relevant concept. Ask only if the answer changes the learning path. Offer the shortest useful route. Respect a request for an outline only.
 

@@ -3,7 +3,7 @@ name: ck-docs
 description: Maintain concise, safe, current documentation in the active project. Use for plans, progress, decisions, tests, indexes and documentation affected by development changes.
 ---
 
-Use the user's project or selected module. Resolve only skill references against the real skill path. Read local conventions, relevant diffs, indexes and .ck/docs.json if present. Respect [file lifetimes](../../standards/files.md). Never delegate.
+Use the user's project or selected module. Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Read local conventions, relevant diffs, indexes and .ck/docs.json if present. Respect [file lifetimes](../../standards/files.md). Never delegate.
 
 A bare invocation or audit is read-only. Only an explicit ck-docs request for comprehensive cleanup expands to project-wide edits. Normal development includes synchronizing directly affected documentation and indexes. Condense or split a document by topic when needed for this change, preserving intent, examples and inbound links. Leave unrelated debt alone. Respect any narrower user scope. Do not silently delete, relocate or archive material.
 

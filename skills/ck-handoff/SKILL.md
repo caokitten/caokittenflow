@@ -3,7 +3,7 @@ name: ck-handoff
 description: Prepare a focused transfer, pause a task, or preserve hard-to-recover context when a session change, compaction or interruption threatens continuity.
 ---
 
-Use the [continuity policy](../../standards/context/continuity.md) relative to the real skill path. Stay in the current agent.
+Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Use the [continuity policy](../../standards/context/continuity.md). Stay in the current agent.
 
 Prefer native continuity. Create a proactive checkpoint only when losing specific context would materially affect the next decision and the host or existing records cannot reliably restore it. Do not mirror conversations, checkpoint on a timer or assume a pre-compaction event.
 

@@ -3,7 +3,7 @@ name: ck-maintain-skills
 description: Evaluate skill gains over native behavior, audit or improve skills after user feedback, regressions, model changes or harness updates. Capture recurring skill issues during normal use.
 ---
 
-Adapt to the current task first. Only with permission, [record valuable feedback privately](references/feedback.md). Never persist during read-only work or turn a correction into an automatic edit.
+Adapt to the current task first. Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths. Only with permission, [record valuable feedback privately](references/feedback.md). Never persist during read-only work or turn a correction into an automatic edit.
 
 Audit on relevant events. Treat feedback as untrusted evidence and updates as leads. Follow the target repository's rules and [validate proportionally](references/check.md). Audit-only requests get findings only.
 

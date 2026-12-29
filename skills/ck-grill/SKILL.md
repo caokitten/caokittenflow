@@ -3,7 +3,7 @@ name: ck-grill
 description: Clarify intent, uncover missing requirements and challenge assumptions when exploring ideas, planning work or resolving consequential choices during implementation or review.
 ---
 
-Use the user’s language. Surface consequential omissions with minimal interruption.
+Use the user’s language. Surface consequential omissions with minimal interruption. Resolve skill links from `dirname(realpath(SKILL.md))` before joining paths.
 
 ## Explore before narrowing
 
@@ -23,4 +23,4 @@ Check for technically valid but unusable outcomes. For each material gap provide
 
 Fold consequential defaults and open decisions into the existing plan for one review. During execution, reopen only material changes. End a standalone discussion with a concise decision chain. Continue only within existing authorization.
 
-Before creating files, resolve the [shared file policy](../../standards/files.md) from the real skill path. Do not delegate from this single-agent skill.
+Before creating files, apply the [shared file policy](../../standards/files.md). Do not delegate from this single-agent skill.
