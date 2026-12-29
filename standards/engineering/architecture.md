@@ -1,1 +1,0 @@
-Judge boundaries, state and coupling against actual deployment, expected load and credible changes. State material assumptions. Apply DRY, KISS, YAGNI and SOLID selectively. Distinguish duplicated knowledge from similar code. Justify restructuring with a concrete failure, cost or change scenario.

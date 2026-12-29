@@ -1,1 +1,1 @@
-Assess the supplied artifact against the brief, composition, legibility, continuity, timing and export constraints as applicable. Inspect actual material. Report unavailable views, frames or audio and separate style preferences from defects.
+Inspect the supplied artifact against the brief and delivery format. Check legibility and composition at the intended size. For time-based media, inspect transitions, continuity, timing and sync where relevant. Stills alone cannot establish motion or audio quality. Report missing evidence and separate taste from defects.

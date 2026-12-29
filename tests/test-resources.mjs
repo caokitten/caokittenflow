@@ -18,7 +18,7 @@ function checkLinks(path){
   }
 }
 for(const file of ['README.md','README.zh-CN.md','CHANGELOG.md','AGENTS.md'])checkLinks(join(root,file));
-for(const area of ['skills','standards','workflows','profiles','adapters','docs']){
+for(const area of ['skills','standards','workflows','profiles','adapters','docs','tests/cases']){
   const dir=join(root,area);
   for(const file of readdirSync(dir,{recursive:true}))if(file.endsWith('.md'))checkLinks(join(dir,file));
 }
@@ -26,7 +26,18 @@ function routes(file,...targets){
   const source=read(join(root,file));
   for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
 }
+function sectionRoutes(file,title,...targets){
+  const section=read(join(root,file)).split(/^## /m).find(s=>s.split(/\r?\n/,1)[0]===title);
+  assert.ok(section,file+' missing '+title);
+  for(const target of targets)assert.ok(section.includes(']('+target+')'),title+' -> '+target);
+}
 routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('standards/INDEX.md','engineering/quality.md','design/interface.md','design/accessibility.md',
+  'design/microcopy.md','documentation/quality.md#verify-a-claim','writing/content.md','media/quality.md');
+routes('standards/engineering/frontend.md','testing.md','../design/interface.md','../design/accessibility.md','../design/microcopy.md');
+routes('standards/design/microcopy.md','accessibility.md');
+routes('standards/design/interface.md','../../profiles/INDEX.md');
+sectionRoutes('standards/documentation/quality.md','Verify a claim','../engineering/testing.md');
 routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standards/INDEX.md',
   '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
 routes('standards/alignment.md','files.md#agent-instructions');
@@ -40,6 +51,10 @@ routes('tests/cases/rethink.md','../../skills/ck-maintain-skills/references/eval
 const decision=read(join(root,'skills/ck-grill/SKILL.md')).split(/^## /m).find(s=>s.startsWith('Decide and hand back'));
 assert.doesNotMatch(decision,/\]\([^)]*\/(?:reassessment\.md|ck-rethink\/SKILL\.md)[)#]/,'Recursive reassessment');
 routes('skills/ck-review/SKILL.md','../../standards/INDEX.md','../../standards/engineering/testing.md');
+routes('skills/ck-review/SKILL.md','../../standards/engineering/api.md','../../standards/engineering/frontend.md');
+for(const skill of ['ck-docs','ck-review']){
+  routes('skills/'+skill+'/SKILL.md','../../standards/documentation/quality.md#verify-a-claim');
+}
 routes('skills/cks/SKILL.md','../../standards/collaboration.md');
 routes('skills/cks-review/SKILL.md','../cks/SKILL.md','../ck-review/SKILL.md');
 routes('skills/cks-develop/SKILL.md','../cks/SKILL.md');
@@ -47,7 +62,7 @@ for(const skill of ['ck-develop','cks-develop']){
   routes('skills/'+skill+'/SKILL.md','../../standards/engineering/development.md');
 }
 routes('standards/engineering/api.md','testing.md');
-routes('standards/engineering/development.md','../alignment.md','../reassessment.md','../INDEX.md','../files.md#agent-instructions',
+routes('standards/engineering/development.md','api.md','frontend.md','../alignment.md','../reassessment.md','../INDEX.md','../files.md#agent-instructions',
   'testing.md','../../skills/ck-grill/SKILL.md','../../skills/ck-git/SKILL.md','../../skills/ck-review/SKILL.md',
   '../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
 routes('standards/reuse.md','../workflows/INDEX.md');

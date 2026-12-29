@@ -1,1 +1,1 @@
-Check author intent, audience, argument, evidence, sources, omissions and redundant phrasing. Preserve voice and uncertainty. Separate factual corrections from editorial preferences. Consult [profiles](../../profiles/INDEX.md) if supplied.
+Preserve the author's intent, voice and degree of certainty. Check consequential claims against their sources. Flag missing context that could change a reader's conclusion. Distinguish factual corrections from optional edits. Use a [profile](../../profiles/INDEX.md) when applicable.

@@ -1,10 +1,16 @@
 # Maintain meaning with less text
 
+## Verify a claim
+
+Check the example, path, setting or migration step against the contract and available evidence. A command can succeed without checking anything. If execution is necessary, inspect indirect effects and apply [test isolation](../engineering/testing.md) first. If unsafe, report the gap. Resolve conflicting intent before proposing a correction.
+
+## Document types
+
 Write for the intended reader. One topic per document, one owner per fact. Remove repeated meaning and filler, preserve rationale, warnings and examples that change outcomes. Link to stable source material. Redact secrets, private data and unnecessary logs.
 
 - Plan: goal, approach, dependencies, acceptance and open questions. Reference the spec. Avoid transcripts and speculative code.
 - Progress: replace the current snapshot with verified state, blockers, next action and references. Keep history in commits or issues.
-- Specs and guides: describe observable behavior, boundaries, prerequisites and usable steps. Check commands and update public examples after interface changes.
+- Specs and guides: describe observable behavior, boundaries, prerequisites and usable steps. Update public examples after interface changes.
 - Testing: keep durable instructions near the test suite or docs/testing/. Record setup, isolation, command, expected result, coverage and known gaps. Keep temporary tests, screenshots and execution logs outside the project during review.
 - Handoffs: preserve only the [missing context](../context/continuity.md) needed for recovery. Link to Progress.
 - Reviews: order findings by impact, cite evidence, distinguish unresolved concerns and unverified paths. Avoid duplicating the plan.

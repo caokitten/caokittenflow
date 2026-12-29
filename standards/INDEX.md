@@ -1,21 +1,14 @@
-# Select by target
+# Select by impact
 
-Start with project requirements and the affected path. For narrow tasks go directly to the needed rule. Expand into shared dependencies or recovery only when relevant. Reserve exhaustive inventories for full reviews or explicit requests.
+Start with project rules and the affected path. Go straight to known guidance. Use this index for coverage gaps. Follow only links that could change the next decision or a required check. Reuse evidence and stop when action and verification are clear. Preserve permissions, safety and cost limits. Pause only actions with unmet prerequisites.
 
-Reuse evidence. Follow a link only for a remaining decision or required check. Stop expanding when the next action and verification are clear. Always enforce safety, permissions, costs and mandatory gates. Pause affected actions on unverified prerequisites.
+- [Align](alignment.md) on unfamiliar or conflicting conventions. [Reassess](reassessment.md) a failed premise, repeated dead end or polish blocking delivery.
+- For open, nontrivial choices check [workflows](../workflows/INDEX.md) at design time or before unplanned work. Consider [existing solutions](reuse.md) before building.
+- [Files](files.md) before creation or moves. [Collaboration](collaboration.md) only for user-selected teams. [Git](version-control/git.md) for history, contributions and releases.
+- [Development](engineering/development.md) for changes. [Architecture and code](engineering/quality.md) for defects and boundaries. [Maintenance](engineering/maintenance.md) for debt and trade-offs.
+- [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for contracts and [frontend](engineering/frontend.md) for browser behavior. Full reviews inventory in-scope endpoints, pages and journeys.
+- [UI and UX](design/interface.md), [accessibility](design/accessibility.md) or [microcopy](design/microcopy.md) by impact. Use [profiles](../profiles/INDEX.md) for preferences.
+- [Verify a claim](documentation/quality.md#verify-a-claim), check [document types](documentation/quality.md#document-types), [placement](documentation/placement.md) or [limits](../docs/doc-check.md) as needed. [Continuity](context/continuity.md) for handoff and recovery.
+- [Writing](writing/content.md), [media](media/quality.md) and [skill instructions](prompting/skills.md).
 
-- Use [project alignment](alignment.md) when unfamiliar or conflicting conventions could change the approach.
-- [Reassess](reassessment.md) only if a premise fails, attempts yield no new evidence or optional polish blocks delivery. Skip productive trials and requested refinement.
-- For nontrivial choices check the [workflow index](../workflows/INDEX.md) during design or before acting if unplanned. Reuse prior decisions while their assumptions hold. Consider [existing solutions](reuse.md) before building.
-- [Engineering decisions and debt](engineering/maintenance.md) when accepting a material limitation, revisiting a trade-off or assessing deferred work.
-- [Files](files.md) before creating or moving anything. [Agent collaboration](collaboration.md) only for user-selected teams.
-- [Git](version-control/git.md) for repository ownership, history, branches, contributions and releases.
-- [Development](engineering/development.md) for implementing changes and reusing evidence. [Architecture](engineering/architecture.md) for boundaries and evolution. [Code](engineering/code-quality.md) for implementation and comments. [Documentation](engineering/documentation.md) for maintenance and public contracts.
-- [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for endpoints and service contracts. [Frontend](engineering/frontend.md) for browser paths. For full software reviews inventory applicable interfaces, pages and user journeys.
-- [UI](design/ui.md), [UX](design/ux.md), [accessibility](design/accessibility.md) and [microcopy](design/microcopy.md) for user-visible surfaces. Select [profiles](../profiles/INDEX.md) separately for style.
-- [Writing](writing/content.md) for articles. [Prompts](prompting/skills.md) for agent instructions. [Media](media/quality.md) for images, video and audio.
-
-- [Document ownership](documentation/placement.md) and [quality](documentation/quality.md) when knowledge changes. Use [character budgets](../docs/doc-check.md) for length checks.
-- [Continuity](context/continuity.md) for context loss, transfers, recovery and snapshot retirement.
-
-Apply relevant expertise even without a match. For recurring or high-impact gaps suggest [maintenance](../skills/ck-maintain-skills/SKILL.md) within its feedback rules.
+Use relevant expertise beyond this list. Suggest [maintenance](../skills/ck-maintain-skills/SKILL.md) for recurring or high-impact gaps within feedback rules.

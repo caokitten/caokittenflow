@@ -1,1 +1,0 @@
-Check correctness, error paths and naming. Before calling code dead, check registrations, configuration, dynamic references and public consumers. Flag uncertainty where usage is unknown. Cut redundant commentary while preserving rationale, invariants, public contracts, license notices and tooling directives. Keep suggestions separate from defects.

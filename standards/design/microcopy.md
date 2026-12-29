@@ -1,1 +1,1 @@
-Propose removing every redundant label, instruction or greeting whose absence costs users nothing. Keep information needed for decisions, accessibility, consent, irreversible effects and actionable recovery. Show concise alternatives in the user's language.
+Cut wording only if users can still decide, consent, anticipate irreversible effects and recover from errors. When shortening a control label, verify its [accessible name](accessibility.md). Suggest concise alternatives in the user's language.

@@ -1,1 +1,0 @@
-Walk the primary task, discovery, feedback, recovery and irreversible actions. Identify unnecessary steps or ambiguous defaults. When instructions explain a routine action, check if the interaction itself is unclear.
