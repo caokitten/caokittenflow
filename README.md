@@ -35,6 +35,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 
 | Task | Antigravity | Codex |
 |---|---|---|
+| [Take over an existing project](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [Clarify decisions](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
 | [Review independently](skills/ck-review/SKILL.md) | /ck-review | $ck-review |
 | [Coordinate agents](skills/cks/SKILL.md) | /cks | $cks |
@@ -56,6 +57,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 Pick the steps you need. In Antigravity, replace the leading `$` with `/`.
 
 ```text
+$ck-align I'm taking over this blog. What should I preserve and verify before changing search?
 $ck-grill Compare a local index with hosted search. Consider mobile use and empty results.
 $ck-develop Build the agreed title search. Verify that body-only matches are excluded.
 $ck-explain Explain an inverted index using this feature. Leave the plan unchanged.
@@ -72,6 +74,7 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 
 ## Design principles
 
+- **Adapt to the project.** `ck-align` starts read-only. Routine work reuses [local conventions](standards/alignment.md) without a separate onboarding step. Wider assessment never grants editing rights.
 - **Ask about consequential choices.** Trace a real user journey, surface omissions and explain the trade-offs behind a recommendation.
 - **Reuse before building.** During design or before unplanned work, compare [relevant workflows](workflows/INDEX.md) with native and [upstream options](standards/reuse.md). Carry decisions forward while assumptions hold.
 - **Preserve useful evidence.** `ck-docs` uses [Lessons](standards/documentation/quality.md#lessons) for gaps in project records. Request `ck-distill` for a sanitized draft across sessions. [Check transfer](skills/ck-maintain-skills/references/evaluate.md#workflow-admission) before adding a method. Saving and publishing require separate authorization.

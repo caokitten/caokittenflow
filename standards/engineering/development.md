@@ -2,7 +2,7 @@
 
 Establish intended behavior, constraints and observable acceptance evidence. Respect prior decisions. Trace affected callers, contracts, configuration and tests in proportion to risk. Fix the cause with the smallest complete change, preserving safeguards and unrelated behavior.
 
-Inherit valid decisions. Before implementation, consult [relevant domains and workflows](../INDEX.md) for open, nontrivial choices. Apply relevant checks even when the plan is settled.
+Inherit valid decisions. [Align the affected scope](../alignment.md) for unclear or changed constraints. Check [domains and workflows](../INDEX.md) for open, nontrivial choices. Apply relevant checks even with a settled plan.
 
 ## Compose by need
 

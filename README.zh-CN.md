@@ -38,6 +38,7 @@ node scripts/install.mjs
 
 | 任务 | Antigravity | Codex |
 |---|---|---|
+| [接手已有项目与适配规范](skills/ck-align/SKILL.md) | /ck-align | $ck-align |
 | [澄清关键决策](skills/ck-grill/SKILL.md) | /ck-grill | $ck-grill |
 | [单 Agent 审查](skills/ck-review/SKILL.md) | /ck-review | $ck-review |
 | [通用多 Agent 协作](skills/cks/SKILL.md) | /cks | $cks |
@@ -60,6 +61,7 @@ node scripts/install.mjs
 
 | 阶段 | 在 Codex 中输入 |
 |---|---|
+| 接手 | `$ck-align 今后由我维护这个博客。改搜索前，哪些约定需要保留，哪些需要核实？` |
 | 讨论方案 | `$ck-grill 对比本地索引与搜索服务，考虑移动端交互、空结果和部署限制。` |
 | 实施 | `$ck-develop 按已确认的本地索引方案实现标题搜索，验证正文不会命中。` |
 | 临时提问 | `$ck-explain 用当前搜索功能解释什么是倒排索引，先不改变开发计划。` |
@@ -78,6 +80,7 @@ node scripts/install.mjs
 
 ## 设计原则
 
+- **适应已有项目。** `ck-align` 默认只读。日常任务按需复用[项目对齐规范](standards/alignment.md)，无需额外执行接入流程。扩大评估范围不会扩大写入权限。
 - **只追问关键决策。** 先查已有信息，沿真实使用路径寻找盲区。质疑需求时提供依据、影响和替代方案。
 - **先复用，再实现。** 设计或执行前仍需选方案时，结合宿主能力和[开源方案](standards/reuse.md)比较[相关工作流](workflows/INDEX.md)。有收益才推荐，条件未变就沿用。
 - **按需保留经验。** `ck-docs` 用 [Lessons](standards/documentation/quality.md#lessons) 补足项目记录。按需调用 `ck-distill` 跨会话提炼脱敏草稿，入库前先[评估迁移价值](skills/ck-maintain-skills/references/evaluate.md#workflow-admission)。入库与公开分别授权。

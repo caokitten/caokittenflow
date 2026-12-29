@@ -26,14 +26,21 @@ function routes(file,...targets){
   const source=read(join(root,file));
   for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
 }
-routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('standards/INDEX.md','alignment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md');
+routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standards/INDEX.md',
+  '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
+routes('standards/alignment.md','files.md#agent-instructions');
 routes('skills/ck-grill/SKILL.md','../../standards/INDEX.md');
-routes('standards/engineering/development.md','../INDEX.md','../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
+routes('skills/ck-review/SKILL.md','../../standards/INDEX.md','../../standards/engineering/testing.md');
+for(const skill of ['ck-develop','cks-develop']){
+  routes('skills/'+skill+'/SKILL.md','../../standards/engineering/development.md');
+}
+routes('standards/engineering/development.md','../alignment.md','../INDEX.md','../files.md#agent-instructions',
+  '../../skills/ck-docs/SKILL.md','../documentation/quality.md#lessons','../../skills/ck-distill/SKILL.md');
 routes('standards/reuse.md','../workflows/INDEX.md');
 routes('skills/ck-distill/SKILL.md','../../workflows/INDEX.md','../ck-maintain-skills/references/evaluate.md#workflow-admission','../../standards/documentation/quality.md#lessons');
 routes('skills/ck-docs/SKILL.md','../../standards/documentation/quality.md#lessons','../../standards/files.md#agent-instructions');
 routes('skills/ck-files/SKILL.md','../../standards/files.md','../ck-docs/SKILL.md');
-routes('standards/engineering/development.md','../files.md#agent-instructions');
 routes('standards/documentation/placement.md','../files.md#agent-instructions');
 routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md');
 routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md');
