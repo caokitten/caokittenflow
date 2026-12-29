@@ -1,11 +1,12 @@
 # Preferences
 
-Honor explicit user requirements and project constraints. Surface material conflicts. Use the selected profile, then an applicable project or user default. Without a match use professional judgment and label recommendations. Do not impose personal tastes as universal defects.
+Honor explicit requests and project constraints. Surface material conflicts. Use selected profiles before applicable defaults. Temporary overrides stay local. Combine compatible profiles by role. If none fit, use judgment. Do not flag taste differences as defects.
 
-Examples include [minimal](design/minimal.md) for restrained interfaces, [editorial](design/editorial.md) for reading and [concise](writing/concise.md) for prose. Combine compatible domains.
+- Writing: [Caokitten](writing/caokitten.md) for work authored as caokitten, [Concise](writing/concise.md) for brevity.
+- Learning: [Clear Tutor](learning/clear-tutor.md) for teaching.
+- Design: [Editorial](design/editorial.md) for reading, [Minimal](design/minimal.md) for restrained UI.
+- [Document budgets and checks](../docs/doc-check.md)
 
-Only [extract preferences](../adapters/profiles/import.md) from intended style references. Apply them in memory. For repeated corrections the lead may [offer](../standards/INDEX.md#offering-options) a reusable profile. Save only on explicit request, outside the shared library by default.
+[Adapt](../adapters/profiles/adapt.md) for intended references, unclear preferences, costly style choices or repeated mismatches. [Offer reuse](../standards/INDEX.md#offering-options) only when useful.
 
-Saving does not enable automatic loading or sync. Reuse by supplying the file or path. Automatic selection needs a configured host or project default. Never search for private profiles without permission.
-
-[Clear Tutor](learning/clear-tutor.md) is the default for ck-learn and ck-explain. Keep only confirmed teaching preferences. Knowledge and tentative inferences stay in session.
+Private access, saving and default changes each need explicit permission. Saving does not enable automatic loading or sync.

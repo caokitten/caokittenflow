@@ -90,7 +90,7 @@ node scripts/install.mjs
 - **按需保留经验。** `ck-docs` 用 [Lessons](standards/documentation/quality.md#lessons) 补足项目记录。按需调用 `ck-distill` 跨会话提炼脱敏草稿，入库前先[评估迁移价值](skills/ck-maintain-skills/references/evaluate.md#workflow-admission)。入库与公开分别授权。
 - **按影响选择领域。** 简单修正可直达相关规则。涉及多个领域时，从[领域索引](standards/INDEX.md)选择所需规范。修复移动端遮挡也应考虑浏览器验证，无需为此启动完整审查。
 - **复用已有证据。** 同一版本、环境和覆盖范围内的有效验证可以沿用。独立审查、需求变化或证据不足时补查。TDD 和额外审查由任务需要决定。
-- **按需提示可选能力。** 有明显收益时，相关技能可[简短建议](standards/INDEX.md#offering-options)导入设计、写作或教学[偏好](profiles/INDEX.md)。偏好与质量要求分开，用户要求和项目约束优先。保存需授权，下次可指定文件或另行配置默认项。
+- **按需选用[偏好](profiles/INDEX.md)。** 以 caokitten 身份创作或审阅中文作品时，[写作规范](standards/writing/content.md)默认选用作者档案。说不清喜欢哪种文风时，可以说“用同一段素材试写几版，我来挑”。相关技能也可[按需建议](standards/INDEX.md#offering-options)试写。保存偏好和更改默认项需分别授权。
 
 ## 权限、隐私与费用
 
@@ -119,7 +119,7 @@ skills/
 standards/                   跨技能共享的领域规范
 workflows/                   轻量索引与可复用方法
 profiles/                    可选择的个人偏好与文档预算
-adapters/                    模型 CLI、Git、GitHub 和偏好导入
+adapters/                    模型 CLI、Git、GitHub 和偏好适配
 scripts/                     安装等仓库级工具
 tests/                       离线回归与行为案例
 docs/                        维护指南与项目文档检查

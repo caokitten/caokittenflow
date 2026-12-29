@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- [写作规范](standards/writing/content.md)接入 [caokitten 中文作者档案](profiles/writing/caokitten.md)。[偏好](profiles/INDEX.md)支持用同一素材比较选项，保存与更改默认项分别授权。自定义引用请从 `adapters/profiles/import.md` 改指 [adapt.md](adapters/profiles/adapt.md)。命令不变，已链接的技能无需重装。离线检查覆盖引用与授权提示，[行为案例](tests/cases/help.md)另行验证。
+
 - 新增只读 `ck-help`，区分技能、工作流、偏好和项目配置。日常任务按需提示，普通审计不查私有反馈。保存偏好不会自动配置加载。重跑 `node scripts/install.mjs` 后刷新。修订后仅做离线回归。
 - GPT 与 Gemini 对照区分文件发现、正文交付、宿主用量和结果，未证明普遍增益。[适配器](adapters/agents/invoke.md)支持 Gemini 选型与标准输入，新增 DSH 离线预检与预算保护，付费关闭。异常轮次不计读取，传输错误停止实验。修复经离线回归，无需迁移。
 - 修复 Windows 短路径和大小写差异造成的安装、文档与反馈误判。反馈助手和本库提交检查也拦截以短目录名暂存的反馈。排除或未匹配的文件继续跳过，命中的链接仍拒绝。无需改配置。

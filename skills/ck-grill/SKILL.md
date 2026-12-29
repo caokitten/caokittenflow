@@ -13,7 +13,9 @@ Distinguish goals from proposed solutions. Investigate first. Challenge premises
 
 For open, nontrivial choices consult [workflows, domains and solutions](../../standards/INDEX.md). Reuse settled decisions. Trace one scenario through success and recovery. Consider what could change the outcome, including experience, feasibility, data, permissions, operations and adoption.
 
-For user-facing changes, inspect existing screens or conventions. Consult [profiles](../../profiles/INDEX.md) only for intended style references. Skip them for fault reports. Make the flow, visual hierarchy and key states concrete. If alternatives lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
+Use [profiles](../../profiles/INDEX.md) for intended style references or unclear preferences. Skip them for fault reports.
+
+For user-facing changes, inspect existing screens or conventions. Make the flow, visual hierarchy and key states concrete. If alternatives lead to different products, show a short walkthrough or sketch before settling on a layout. Silence about UI is not approval of a default.
 
 Probe uncertain, costly or hard-to-reverse choices with a counterexample. Explain user consequences.
 

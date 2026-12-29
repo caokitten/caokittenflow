@@ -35,10 +35,14 @@ routes('skills/ck-help/SKILL.md','../../README.md#skills','../../standards/INDEX
 routes('tests/cases/help.md','../../skills/ck-help/SKILL.md');
 routes('standards/INDEX.md','alignment.md','reassessment.md','engineering/maintenance.md','version-control/git.md','reuse.md','../workflows/INDEX.md',
   '../profiles/INDEX.md','../docs/doc-check.md','collaboration.md','../skills/ck-maintain-skills/SKILL.md');
-routes('profiles/INDEX.md','../adapters/profiles/import.md','learning/clear-tutor.md');
-routes('standards/writing/content.md','../../profiles/INDEX.md');
+routes('profiles/INDEX.md','../adapters/profiles/adapt.md','writing/caokitten.md','writing/concise.md',
+  'learning/clear-tutor.md','design/editorial.md','design/minimal.md','../docs/doc-check.md');
+routes('adapters/profiles/adapt.md','../../standards/files.md');
+routes('docs/doc-check.md','../profiles/documentation/default.json');
+routes('standards/writing/content.md','../../profiles/INDEX.md','../../profiles/writing/caokitten.md');
 routes('skills/ck-review/SKILL.md','../../standards/writing/content.md');
-routes('skills/ck-learn/SKILL.md','../../profiles/INDEX.md');
+routes('skills/ck-learn/SKILL.md','../../profiles/INDEX.md','../../profiles/learning/clear-tutor.md');
+routes('skills/ck-explain/SKILL.md','../../profiles/learning/clear-tutor.md');
 routes('workflows/INDEX.md','../skills/ck-distill/SKILL.md');
 routes('skills/ck-docs/SKILL.md','../../docs/doc-check.md');
 routes('standards/collaboration.md','../adapters/agents/invoke.md');
@@ -47,13 +51,13 @@ routes('skills/ck-maintain-skills/SKILL.md','references/feedback.md');
 for(const file of ['skills/ck-maintain-skills/SKILL.md','skills/ck-maintain-skills/references/feedback.md']){
   assert.match(read(join(root,file)),/explicit permission to list or read private feedback/i,file);
 }
-for(const file of ['profiles/INDEX.md','adapters/profiles/import.md']){
+for(const file of ['profiles/INDEX.md','adapters/profiles/adapt.md']){
   assert.match(read(join(root,file)),/saving does not enable automatic loading or sync/i,file);
 }
 // Direct entry points share the recommendation boundary without running help.
 for(const [file,base] of [
   ['standards/prompting/skills.md','../'],['standards/engineering/development.md','../'],['profiles/INDEX.md','../standards/'],
-  ['workflows/INDEX.md','../standards/'],['standards/collaboration.md',''],
+  ['adapters/profiles/adapt.md','../../standards/'],['workflows/INDEX.md','../standards/'],['standards/collaboration.md',''],
   ['skills/ck-docs/SKILL.md','../../standards/'],['skills/ck-maintain-skills/SKILL.md','../../standards/']
 ]){
   routes(file,base+'INDEX.md#offering-options');

@@ -84,7 +84,7 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 - **Reuse before building.** During design or before unplanned work, compare [relevant workflows](workflows/INDEX.md) with native and [upstream options](standards/reuse.md). Carry decisions forward while assumptions hold.
 - **Preserve useful evidence.** `ck-docs` uses [Lessons](standards/documentation/quality.md#lessons) for gaps in project records. Request `ck-distill` for a sanitized draft across sessions. [Check transfer](skills/ck-maintain-skills/references/evaluate.md#workflow-admission) before adding a method. Saving and publishing require separate authorization.
 - **Load guidance on demand.** A mobile layout fix may need a browser check without a full review. Select relevant [domains](standards/INDEX.md) and reuse evidence while the revision, environment and coverage still match.
-- **Discover options as needed.** Skills can [suggest](standards/INDEX.md#offering-options) importing [style or teaching preferences](profiles/INDEX.md). Project constraints and explicit instructions take priority. Saving requires permission. Supply the file next time or configure a default separately.
+- **Choose [preferences](profiles/INDEX.md) as needed.** [Writing guidance](standards/writing/content.md) selects the author profile for Chinese work by caokitten. Unsure of your style? Ask to compare versions of the same passage. Skills can [offer](standards/INDEX.md#offering-options) this when useful. Saving and changing defaults need separate permission.
 
 ## Permissions, privacy and cost
 
@@ -109,7 +109,7 @@ skills/<name>/SKILL.md   Purpose, instructions and permissions
 standards/               Shared domain guidance
 workflows/              Short index and reusable methods
 profiles/                Preferences and document budgets
-adapters/                Model CLIs, Git, GitHub and profile imports
+adapters/                Model CLIs, Git, GitHub and preference adaptation
 scripts/                 Installation
 tests/                   Offline tests and behavior cases
 docs/                    Maintenance and document checks

@@ -7,9 +7,10 @@ Follow project rules and the affected path. Go direct when possible. Fill only g
 - [Files](files.md) before creation or moves. [Roles and models](collaboration.md) for user-selected teams. [Git](version-control/git.md) for history, contributions and releases.
 - [Development](engineering/development.md), [architecture and code](engineering/quality.md), [debt and trade-offs](engineering/maintenance.md).
 - [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for contracts and [frontend](engineering/frontend.md) for browser behavior. Full reviews inventory in-scope endpoints, pages and journeys.
-- [UI and UX](design/interface.md), [accessibility](design/accessibility.md), [microcopy](design/microcopy.md). [Profiles](../profiles/INDEX.md) for style references or lasting preferences.
+- [UI and UX](design/interface.md), [accessibility](design/accessibility.md), [microcopy](design/microcopy.md).
 - [Verify claims](documentation/quality.md#verify-a-claim), [document types](documentation/quality.md#document-types), [placement](documentation/placement.md), [custom limits and commit checks](../docs/doc-check.md), [handoff and recovery](context/continuity.md).
 - [Writing](writing/content.md), [media](media/quality.md) and [skill instructions](prompting/skills.md).
+- [Profiles](../profiles/INDEX.md) for style references, unclear preferences or repeated mismatches.
 
 Use expertise beyond this list. For repeated or serious skill failures see [skill maintenance](../skills/ck-maintain-skills/SKILL.md).
 
