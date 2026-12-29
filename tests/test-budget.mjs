@@ -18,6 +18,17 @@ const write=(p,s)=>writeFileSync(join(cwd,p),s);
 const commit=()=>git('-c','user.email=test@example.invalid','-c','user.name=test','commit','-m','example');
 try{
   ok(git('init','-q'));
+  // A clean checkout has no staged diff, even with an oversized tracked file.
+  write('README.md','x'.repeat(9001));
+  ok(git('add','README.md'));
+  ok(commit());
+  const check=file=>call(process.execPath,fileURLToPath(new URL('../skills/ck-docs/scripts/check-docs.mjs',import.meta.url)),file);
+  const clean=check('--staged');
+  ok(clean);
+  assert.equal(clean.stdout,'');
+  const explicit=check('README.md');
+  assert.equal(explicit.status,1);
+  assert.match(explicit.stdout,/ERROR.*9001\/9000/);
   const alias=shortPath(cwd);
   ok(install(alias));
   assert.notEqual(install().status,0);
@@ -25,10 +36,9 @@ try{
   mkdirSync(join(cwd,'.ck','handoffs'));
   write('.gitignore','/.ck/handoffs/\n');
   const snapshot='.ck/handoffs/search.md';
-  const check=(file=snapshot)=>call(process.execPath,fileURLToPath(new URL('../skills/ck-docs/scripts/check-docs.mjs',import.meta.url)),file);
   write(snapshot,'甲'.repeat(2401));
   ok(git('check-ignore',snapshot));
-  const over=check();
+  const over=check(snapshot);
   assert.equal(over.status,1);
   assert.match(over.stdout,/handoff 2401\/2400/);
   const byAlias=check(join(alias,snapshot));
@@ -36,10 +46,10 @@ try{
   assert.equal(byAlias.stdout,over.stdout);
   assert.equal(check(join(shortPath(join(cwd,'.ck','handoffs')),'search.md')).stdout,over.stdout);
   write(snapshot,'甲'.repeat(1200));
-  ok(check());
+  ok(check(snapshot));
   assert.equal(git('ls-files',snapshot).stdout,'');
   write('.ck/docs.json','{"limits":{"handoff":[5,10]}}');
-  assert.match(check().stdout,/handoff 1200\/10/);
+  assert.match(check(snapshot).stdout,/handoff 1200\/10/);
   mkdirSync(join(cwd,'docs'));
   assert.match(install(join(alias,'docs')).stderr,/Select repository root/);
   const redirected=join(cwd,'redirected');

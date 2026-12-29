@@ -10,6 +10,8 @@ node "$ck/skills/ck-docs/scripts/check-docs.mjs" --staged
 
 文件模式读取工作树。提交模式只检查暂存的新增、改动、改名后文件和暂存版配置。删除文件不检查。只改配置不会触发历史文档全面整改。
 
+CI 在干净检出后应显式传入待查文件路径。此时 `--staged` 没有暂存差异，即使退出码为零也没有检查任何文档。
+
 ## 项目覆盖
 
 默认检查 Markdown 和 MDX。详见[默认值](../profiles/documentation/default.json)。按需创建 .ck/docs.json，建议共享这一个配置，忽略 .ck/ 内的任务材料。
