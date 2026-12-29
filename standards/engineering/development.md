@@ -9,6 +9,7 @@ For nontrivial work consult [relevant domains](../INDEX.md) and weigh existing s
 Reuse context, decisions and valid evidence. Use a reference for a rule, a skill for additional judgment, and a script for a deterministic check. Follow only relevant links. In an embedded task, inherit the caller's scope and permissions, fill the gap and return the useful delta. Avoid restarting discovery, planning or reporting.
 
 - For material uncertainty use [ck-grill](../../skills/ck-grill/SKILL.md). Reopen only affected decisions.
+- For a new long-lived project, missing version control or a meaningful commit boundary, consult [Git](../version-control/git.md). Use [ck-git](../../skills/ck-git/SKILL.md) for repository workflows. Workers leave shared history and delivery to the coordinator unless explicitly assigned.
 - For writes respect [file lifetimes](../files.md). Use [ck-files](../../skills/ck-files/SKILL.md) for ambiguous ownership or cleanup. Sync directly affected docs and indexes unless excluded. Use [ck-docs](../../skills/ck-docs/SKILL.md) for substantive maintenance.
 - Use [ck-handoff](../../skills/ck-handoff/SKILL.md) only for material continuity gaps that the host cannot cover. Use [ck-resume](../../skills/ck-resume/SKILL.md) when resuming interrupted work. On completion retire any active owned snapshot per the [continuity policy](../context/continuity.md).
 
