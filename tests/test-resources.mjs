@@ -23,6 +23,7 @@ function routes(file,...targets){
   for(const target of targets)assert.ok(source.includes(']('+target+')'),file+' -> '+target);
 }
 routes('standards/INDEX.md','engineering/maintenance.md','version-control/git.md');
+routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md');
 routes('standards/version-control/git.md','branching.md','contribution.md','release.md','../../adapters/github/workflow.md');
 for(const name of readdirSync(join(root,'skills'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)){
   const base=join(root,'skills',name);

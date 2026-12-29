@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [MIT](LICENSE)
 
-一套面向 AI Agent 的 Markdown 技能集。13 个技能可独立使用，也可按需组合，涵盖需求讨论、开发、审查、学习与协作。
+一套面向 AI Agent 的 Markdown 技能集。各技能可独立使用，也可按需组合，涵盖需求讨论、开发、审查、学习与协作。
 
 在 Codex 中试试这条请求。
 
@@ -43,6 +43,7 @@ node scripts/install.mjs
 | [通用多 Agent 协作](skills/cks/SKILL.md) | /cks | $cks |
 | [多 Agent 审查](skills/cks-review/SKILL.md) | /cks-review | $cks-review |
 | [按风险开发、维护或扩展插件](skills/ck-develop/SKILL.md) | /ck-develop | $ck-develop |
+| [管理 Git、社区贡献与版本发布](skills/ck-git/SKILL.md) | /ck-git | $ck-git |
 | [管理项目文件和生命周期](skills/ck-files/SKILL.md) | /ck-files | $ck-files |
 | [管理当前项目文档](skills/ck-docs/SKILL.md) | /ck-docs | $ck-docs |
 | [多 Agent 协作开发](skills/cks-develop/SKILL.md) | /cks-develop | $cks-develop |
@@ -62,11 +63,13 @@ node scripts/install.mjs
 | 实施 | `$ck-develop 按已确认的本地索引方案实现标题搜索，验证正文不会命中。` |
 | 临时提问 | `$ck-explain 用当前搜索功能解释什么是倒排索引，先不改变开发计划。` |
 | 独立复核 | `$cks-review 只审查这次变更，重点检查移动端和索引更新，不修改项目。` |
+| 准备贡献 | `$ck-git 核对目标分支，在对话里起草 PR，先不推送或发表。` |
 | 暂停 | `$ck-handoff 留下明天接手搜索模块需要的上下文。` |
 | 继续 | `$ck-resume 恢复搜索模块，仅汇报现状，先不继续开发。` |
 
 单人复核用 `$ck-review`。在 Antigravity CLI 中将前缀换成 `/`。
 
+- **版本与协作**　`ck-git` 按[仓库规范](standards/version-control/git.md)核对交付条件。获准开发时，可为新建的独立长期项目初始化本地 Git，按需提交已验证的阶段成果。已有项目初始化、远程写入、合并和发布需有相应授权。
 - **学习与解释**　两者共享 [Clear Tutor](profiles/learning/clear-tutor.md)。若要隔离上下文，先打开宿主的旁路会话。
 - **文件与文档**　`ck-files` 管位置与生命周期，`ck-docs` 管内容和索引。默认只盘点，全面整改需明确提出。见[字符预算与 Git 检查](docs/doc-check.md)。
 - **交接与恢复**　优先原生续接，必要时才保存[交接快照](standards/context/continuity.md)。恢复时核实状态与授权。
@@ -104,7 +107,7 @@ skills/
     scripts/                 技能专属的确定性操作
 standards/                   跨技能共享的领域规范
 profiles/                    可选择的个人偏好与文档预算
-adapters/                    模型 CLI、Git 和偏好导入
+adapters/                    模型 CLI、Git、GitHub 和偏好导入
 scripts/                     安装等仓库级工具
 tests/                       离线回归与行为案例
 docs/                        维护指南与项目文档检查

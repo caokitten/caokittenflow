@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
-A collection of 13 composable Markdown skills for AI agents. Use one for a quick question or combine them to plan, build, review and hand off a project.
+A collection of composable Markdown skills for AI agents. Use one for a quick question or combine them to plan, build, review and hand off a project.
 
 Try this in Codex when you know the goal but haven't chosen an approach.
 
@@ -40,6 +40,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 | [Coordinate agents](skills/cks/SKILL.md) | /cks | $cks |
 | [Review as a team](skills/cks-review/SKILL.md) | /cks-review | $cks-review |
 | [Build or extend software](skills/ck-develop/SKILL.md) | /ck-develop | $ck-develop |
+| [Manage Git, contributions and releases](skills/ck-git/SKILL.md) | /ck-git | $ck-git |
 | [Organize project files](skills/ck-files/SKILL.md) | /ck-files | $ck-files |
 | [Maintain documentation](skills/ck-docs/SKILL.md) | /ck-docs | $ck-docs |
 | [Develop as a team](skills/cks-develop/SKILL.md) | /cks-develop | $cks-develop |
@@ -58,11 +59,14 @@ $ck-grill Compare a local index with hosted search. Consider mobile use and empt
 $ck-develop Build the agreed title search. Verify that body-only matches are excluded.
 $ck-explain Explain an inverted index using this feature. Leave the plan unchanged.
 $cks-review Review the diff for stale results and mobile issues. Keep it read-only.
+$ck-git Check the target branch and draft a PR in chat. Don't push or post.
 $ck-handoff Save only what tomorrow's developer will need.
 $ck-resume Check the current state and report back without resuming development.
 ```
 
 For a solo review use `$ck-review`. Open a native side conversation first to keep explanations out of the main thread. Handoffs prefer native continuity and use [snapshots](standards/context/continuity.md) only for gaps.
+
+Under the [Git policy](standards/version-control/git.md), authorized development may include local initialization for a new standalone long-term project and verified milestone commits. Initializing existing projects, remote writes, merges and releases need corresponding permission.
 
 ## Design principles
 
@@ -92,7 +96,7 @@ skills/<name>/SKILL.md   Purpose, instructions and permissions
               scripts/     Skill-specific checks
 standards/               Shared domain guidance
 profiles/                Preferences and document budgets
-adapters/                Model CLIs, Git and profile imports
+adapters/                Model CLIs, Git, GitHub and profile imports
 scripts/                 Installation
 tests/                   Offline tests and behavior cases
 docs/                    Maintenance and document checks
