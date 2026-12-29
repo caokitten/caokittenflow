@@ -95,14 +95,15 @@ node scripts/install.mjs
 
 审查默认只读，允许在隔离环境中创建临时测试。永久改动、保存报告和添加长期测试需要明确授权。选择多 Agent 不自动授权外发材料或修改项目。Skill 提供行为指引，实际隔离依赖宿主权限与运行环境。
 
-跨模型文本审查是可选能力。使用前请阅读[调用与费用边界](adapters/agents/invoke.md)，准备对应 CLI 和已登录的订阅账号。以下命令分别检查额度与账号条件，不发送推理请求。
+可选的 [CLI 适配器](adapters/agents/invoke.md)支持通过 Codex 和 Gemini 订阅进行文本审查。以下预检分别运行，不发起推理。DSH 仅检查本机兼容性，付费执行关闭。
 
 ```sh
 node adapters/agents/review.mjs codex --check
 node adapters/agents/review.mjs gemini --check
+node adapters/agents/review.mjs dsh --check
 ```
 
-两个额度窗口均需至少剩余 20%。Codex 要求 ChatGPT Plus 或 Pro 且无额外积分。Gemini 需手动确认关闭 Use AI Credits。预检标志单独使用。实际调用消耗额度，失败不回退到付费 API。保护仅限适配器。
+订阅审查要求两个额度窗口均至少剩余 20%。Codex 要求 ChatGPT Plus 或 Pro 且无额外积分。Gemini 需手动确认关闭 Use AI Credits，可从预检列表选择模型。实际调用消耗额度，失败不回退到付费 API。[跨模型与跨宿主评测](skills/ck-maintain-skills/references/evaluate.md#cross-model-and-host-checks)按每个组合各自的基线比较。
 
 ## 仓库结构
 

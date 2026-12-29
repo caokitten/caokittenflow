@@ -89,14 +89,15 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 
 Reviews default to read-only. Temporary tests belong in isolation. Saving reports, making lasting changes or sending material to another service requires permission. Host controls enforce isolation.
 
-Optional [cross-model text reviews](adapters/agents/invoke.md) need the target CLI and a subscription. Run either check alone without requesting inference.
+Optional [CLI adapters](adapters/agents/invoke.md) support Codex and Gemini subscription reviews. These checks run without inference. DSH only checks local compatibility. Paid execution is disabled.
 
 ```sh
 node adapters/agents/review.mjs codex --check
 node adapters/agents/review.mjs gemini --check
+node adapters/agents/review.mjs dsh --check
 ```
 
-The adapter requires at least 20% remaining in both quota windows. Codex requires ChatGPT Plus or Pro with no extra credits. For Gemini, confirm manually that Use AI Credits is off. Live calls consume quota. These checks apply only to the adapter, which stops on failure without a paid API fallback.
+Both quota windows must have at least 20% left. Codex requires ChatGPT Plus or Pro with no extra credits. For Gemini, manually confirm Use AI Credits is off. Live reviews consume quota without paid fallback. [Compare each model and host pairing with its own baseline](skills/ck-maintain-skills/references/evaluate.md#cross-model-and-host-checks).
 
 ## Repository layout
 

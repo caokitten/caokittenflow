@@ -75,10 +75,13 @@ routes('skills/ck-maintain-skills/SKILL.md','../../standards/prompting/skills.md
 routes('skills/ck-maintain-skills/references/check.md','../../../standards/prompting/skills.md','agent-hooks.md',
   'evaluate.md#targeted-ablation','evaluate.md#workflow-admission');
 const evaluation='skills/ck-maintain-skills/references/evaluate.md';
-for(const title of ['Targeted ablation','Workflow admission']){
+for(const title of ['Targeted ablation','Workflow admission','Cross-model and host checks']){
   sectionRoutes(evaluation,title,'#compare-only-the-variable-in-question','#decide-from-outcomes');
 }
-sectionRoutes(evaluation,'Compare only the variable in question','../../../standards/engineering/testing.md','#decide-from-outcomes');
+sectionRoutes(evaluation,'Compare only the variable in question','../../../standards/engineering/testing.md',
+  '#decide-from-outcomes','#cross-model-and-host-checks','../../../adapters/agents/invoke.md#dsh');
+sectionRoutes(evaluation,'Cross-model and host checks','../../../adapters/agents/invoke.md');
+routes('adapters/agents/invoke.md','dsh.mjs','gemini.mjs','reads.mjs');
 sectionRoutes(evaluation,'Decide from outcomes','feedback.md');
 routes('standards/context/continuity.md','../documentation/quality.md#lessons','../INDEX.md','../reassessment.md');
 routes('skills/ck-git/SKILL.md','../../standards/version-control/git.md','../../workflows/INDEX.md',

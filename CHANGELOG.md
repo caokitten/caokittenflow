@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- GPT 与 Gemini 对照区分文件发现、正文交付、宿主用量和结果，未证明普遍增益。[适配器](adapters/agents/invoke.md)支持 Gemini 选型与标准输入，新增 DSH 离线预检与预算保护，付费关闭。异常轮次不计读取，传输错误停止实验。修复经离线回归，无需迁移。
 - 修复 Windows 短路径和大小写差异造成的安装、文档与反馈误判。反馈助手和本库提交检查也拦截以短目录名暂存的反馈。排除或未匹配的文件继续跳过，命中的链接仍拒绝。无需改配置。
 - [领域索引](standards/INDEX.md)支持按影响直达。原有架构与代码、UI 与 UX、工程文档核验的自定义引用请分别改指[工程质量](standards/engineering/quality.md)、[界面](standards/design/interface.md)和[事实核验](standards/documentation/quality.md#verify-a-claim)。核验命令前先隔离副作用。技能命令不变。
 - ck-maintain-skills 按任务收益判断指令和拆分。按需查阅宿主实验、[消融对照](skills/ck-maintain-skills/references/evaluate.md#targeted-ablation)与入库依据。各评估入口共享授权、盲测和结果判定规则。补充[验收案例](tests/cases/maintenance.md)，本轮修复做离线验证。
