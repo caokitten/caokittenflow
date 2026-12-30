@@ -9,7 +9,8 @@ Follow project rules and the affected path. Go direct when possible. Fill only g
 - [Testing](engineering/testing.md) before execution. [API](engineering/api.md) for contracts and [frontend](engineering/frontend.md) for browser behavior. Full reviews inventory in-scope endpoints, pages and journeys.
 - [UI and UX](design/interface.md), [accessibility](design/accessibility.md), [microcopy](design/microcopy.md).
 - [Verify claims](documentation/quality.md#verify-a-claim), [document types](documentation/quality.md#document-types), [placement](documentation/placement.md), [custom limits and commit checks](../docs/doc-check.md), [handoff and recovery](context/continuity.md).
-- [Writing](writing/content.md), [media](media/quality.md) and [skill instructions](prompting/skills.md).
+- [Writing](writing/content.md) for drafting, revising and reviewing reader-facing content. [Explanation](writing/explanation.md) for conceptual gaps, reasoning, worked examples and transfer.
+- [Media](media/quality.md) and [skill instructions](prompting/skills.md).
 - [Profiles](../profiles/INDEX.md) for style references, unclear preferences or repeated mismatches.
 
 Use expertise beyond this list. For repeated or serious skill failures see [skill maintenance](../skills/ck-maintain-skills/SKILL.md).

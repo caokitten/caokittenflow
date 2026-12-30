@@ -39,12 +39,20 @@ routes('profiles/INDEX.md','../adapters/profiles/adapt.md','writing/caokitten.md
   'learning/clear-tutor.md','design/editorial.md','design/minimal.md','../docs/doc-check.md');
 routes('adapters/profiles/adapt.md','../../standards/files.md');
 routes('docs/doc-check.md','../profiles/documentation/default.json');
-routes('standards/writing/content.md','../../profiles/INDEX.md','../../profiles/writing/caokitten.md');
+routes('standards/writing/content.md','../../profiles/INDEX.md','../../profiles/writing/caokitten.md',
+  'explanation.md','../design/microcopy.md');
+routes('skills/ck-write/SKILL.md','../../standards/files.md','../../standards/writing/content.md',
+  '../../adapters/profiles/adapt.md');
+routes('tests/cases/writing.md','../../skills/ck-write/SKILL.md',
+  '../../skills/ck-maintain-skills/references/evaluate.md#compare-only-the-variable-in-question');
 routes('skills/ck-review/SKILL.md','../../standards/writing/content.md');
 routes('skills/ck-learn/SKILL.md','../../profiles/INDEX.md','../../profiles/learning/clear-tutor.md');
 routes('skills/ck-explain/SKILL.md','../../profiles/learning/clear-tutor.md');
 routes('workflows/INDEX.md','../skills/ck-distill/SKILL.md');
-routes('skills/ck-docs/SKILL.md','../../docs/doc-check.md');
+routes('skills/ck-docs/SKILL.md','../../docs/doc-check.md','../../standards/writing/content.md');
+for(const skill of ['ck-learn','ck-explain']){
+  routes('skills/'+skill+'/SKILL.md','../../standards/writing/explanation.md');
+}
 routes('standards/collaboration.md','../adapters/agents/invoke.md');
 routes('skills/ck-maintain-skills/SKILL.md','references/feedback.md');
 // Critical boundaries must be visible on both direct and embedded paths.
@@ -64,11 +72,12 @@ for(const [file,base] of [
   assert.doesNotMatch(read(join(root,file)),/ck-help\/SKILL\.md/);
 }
 routes('standards/INDEX.md','engineering/quality.md','design/interface.md','design/accessibility.md',
-  'design/microcopy.md','documentation/quality.md#verify-a-claim','writing/content.md','media/quality.md');
+  'design/microcopy.md','documentation/quality.md#verify-a-claim','writing/content.md','writing/explanation.md','media/quality.md');
 routes('standards/engineering/frontend.md','testing.md','../design/interface.md','../design/accessibility.md','../design/microcopy.md');
-routes('standards/design/microcopy.md','accessibility.md');
+routes('standards/design/microcopy.md','accessibility.md','../writing/content.md');
 routes('standards/design/interface.md','../../profiles/INDEX.md');
 sectionRoutes('standards/documentation/quality.md','Verify a claim','../engineering/testing.md');
+sectionRoutes('standards/documentation/quality.md','Document types','../writing/content.md');
 routes('skills/ck-align/SKILL.md','../../standards/alignment.md','../../standards/INDEX.md',
   '../../standards/engineering/testing.md','../ck-grill/SKILL.md','../ck-develop/SKILL.md','../ck-docs/SKILL.md');
 routes('standards/alignment.md','files.md#agent-instructions');

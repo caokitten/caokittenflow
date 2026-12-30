@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [MIT](LICENSE)
 
-一套面向 AI Agent 的 Markdown 技能集。各技能可独立使用，也可按需组合，涵盖需求讨论、开发、审查、学习与协作。
+一套面向 AI Agent 的 Markdown 技能集。各技能可独立使用，也可按需组合，涵盖需求讨论、开发、写作、审查、学习与协作。
 
 在 Codex 中试试这条请求。
 
@@ -48,6 +48,7 @@ node scripts/install.mjs
 | [按风险开发、维护或扩展插件](skills/ck-develop/SKILL.md) | /ck-develop | $ck-develop |
 | [管理 Git、社区贡献与版本发布](skills/ck-git/SKILL.md) | /ck-git | $ck-git |
 | [管理项目文件和生命周期](skills/ck-files/SKILL.md) | /ck-files | $ck-files |
+| [构思、创作与修改文章](skills/ck-write/SKILL.md) | /ck-write | $ck-write |
 | [管理当前项目文档](skills/ck-docs/SKILL.md) | /ck-docs | $ck-docs |
 | [多 Agent 协作开发](skills/cks-develop/SKILL.md) | /cks-develop | $cks-develop |
 | [系统学习和练习](skills/ck-learn/SKILL.md) | /ck-learn | $ck-learn |
@@ -72,6 +73,7 @@ node scripts/install.mjs
 | 准备贡献 | `$ck-git 核对目标分支，在对话里起草 PR，先不推送或发表。` |
 | 暂停 | `$ck-handoff 留下明天接手搜索模块需要的上下文。` |
 | 继续 | `$ck-resume 恢复搜索模块，仅汇报现状，先不继续开发。` |
+| 写作 | `$ck-write 用我的搜索功能开发记录写一篇复盘，先在对话里试写两种开头。` |
 | 提炼 | `$ck-distill 这次搜索修复为什么有效？在对话中提炼可复用的方法和适用边界。` |
 
 单人复核用 `$ck-review`。在 Antigravity CLI 中将前缀换成 `/`。
@@ -79,6 +81,7 @@ node scripts/install.mjs
 - **重新审视**　即使已授权修复，主动调用 `$ck-rethink` 也默认暂停实施，只读讨论。若希望判断后接着做，在本次请求中说明即可。
 - **版本与协作**　`ck-git` 按[仓库规范](standards/version-control/git.md)核对交付条件。获准开发时，可为新建的独立长期项目初始化本地 Git，按需提交已验证的阶段成果。已有项目初始化、远程写入、合并和发布需有相应授权。
 - **学习与解释**　两者共享 [Clear Tutor](profiles/learning/clear-tutor.md)。若要隔离上下文，先打开宿主的旁路会话。
+- **文章创作**　`ck-write` 从构思、素材或已有草稿开始，可以只讨论方向、共同试写，也可以直接成稿。写作和审阅关注读者能否跟上思路，复杂推导、算例与知识迁移按需参考[解释规范](standards/writing/explanation.md)。发布需明确授权。
 - **文件与文档**　`ck-files` 管位置与生命周期，`ck-docs` 管内容和索引。默认只盘点，全面整改需明确提出。见[字符预算与 Git 检查](docs/doc-check.md)。
 - **交接与恢复**　优先原生续接，必要时才保存[交接快照](standards/context/continuity.md)。恢复时核实状态与授权。
 

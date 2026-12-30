@@ -2,9 +2,9 @@
 
 English · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
-A collection of composable Markdown skills for AI agents. Use one for a quick question or combine them to plan, build, review and hand off a project.
+Composable Markdown skills for AI agents. Plan, build, write, review and hand off projects.
 
-Try this in Codex when you know the goal but haven't chosen an approach.
+Try this in Codex.
 
 ```text
 $ck-grill I want search on my blog. Check what we can reuse and recommend a plan.
@@ -14,7 +14,7 @@ Don't change any files yet.
 
 ## Quick start
 
-Clone the repository into a directory you intend to keep. With Git and Node.js 20+ installed, run these commands. No npm dependencies are required.
+Clone into a directory you intend to keep. You need Git and Node.js 20+. No npm dependencies are required.
 
 ```sh
 git clone https://github.com/caokitten/caokittenflow.git
@@ -45,6 +45,7 @@ The installer links each skill into `~/.agents/skills/` using junctions on Windo
 | [Build or extend software](skills/ck-develop/SKILL.md) | /ck-develop | $ck-develop |
 | [Manage Git, contributions and releases](skills/ck-git/SKILL.md) | /ck-git | $ck-git |
 | [Organize project files](skills/ck-files/SKILL.md) | /ck-files | $ck-files |
+| [Plan, draft or revise an article](skills/ck-write/SKILL.md) | /ck-write | $ck-write |
 | [Maintain documentation](skills/ck-docs/SKILL.md) | /ck-docs | $ck-docs |
 | [Develop as a team](skills/cks-develop/SKILL.md) | /cks-develop | $cks-develop |
 | [Learn and practice](skills/ck-learn/SKILL.md) | /ck-learn | $ck-learn |
@@ -68,6 +69,7 @@ $cks-review Review the diff for stale results and mobile issues. Keep it read-on
 $ck-git Check the target branch and draft a PR in chat. Don't push or post.
 $ck-handoff Save only what tomorrow's developer will need.
 $ck-resume Check the current state and report back without resuming development.
+$ck-write Turn my search notes into a retrospective. Start with two possible openings in chat.
 $ck-distill What made our search fix work? Draft a reusable method and its limits in chat.
 ```
 
@@ -84,7 +86,7 @@ Under the [Git policy](standards/version-control/git.md), authorized development
 - **Reuse before building.** During design or before unplanned work, compare [relevant workflows](workflows/INDEX.md) with native and [upstream options](standards/reuse.md). Carry decisions forward while assumptions hold.
 - **Preserve useful evidence.** `ck-docs` uses [Lessons](standards/documentation/quality.md#lessons) for gaps in project records. Request `ck-distill` for a sanitized draft across sessions. [Check transfer](skills/ck-maintain-skills/references/evaluate.md#workflow-admission) before adding a method. Saving and publishing require separate authorization.
 - **Load guidance on demand.** A mobile layout fix may need a browser check without a full review. Select relevant [domains](standards/INDEX.md) and reuse evidence while the revision, environment and coverage still match.
-- **Choose [preferences](profiles/INDEX.md) as needed.** [Writing guidance](standards/writing/content.md) selects the author profile for Chinese work by caokitten. Unsure of your style? Ask to compare versions of the same passage. Skills can [offer](standards/INDEX.md#offering-options) this when useful. Saving and changing defaults need separate permission.
+- **Write for readers.** [Writing guidance](standards/writing/content.md) covers continuity and selects the author profile for Chinese work by caokitten. See [explanations](standards/writing/explanation.md) for difficult reasoning. Skills can [offer](standards/INDEX.md#offering-options) contrasting passages to explore [preferences](profiles/INDEX.md). Saving and changing defaults need separate permission.
 
 ## Permissions, privacy and cost
 
@@ -116,7 +118,7 @@ docs/                    Maintenance and document checks
 experiments/             Earlier workflow prototypes
 ```
 
-For example, [cks-review](skills/cks-review/SKILL.md) combines the coordination rules of [cks](skills/cks/SKILL.md) with the review method of [ck-review](skills/ck-review/SKILL.md).
+[cks-review](skills/cks-review/SKILL.md) combines [cks](skills/cks/SKILL.md) coordination and [ck-review](skills/ck-review/SKILL.md) methods.
 
 ## Maintenance
 

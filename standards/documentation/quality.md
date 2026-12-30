@@ -6,7 +6,9 @@ Check the example, path, setting or migration step against the contract and avai
 
 ## Document types
 
-Write for the intended reader. One topic per document, one owner per fact. Remove repeated meaning and filler, preserve rationale, warnings and examples that change outcomes. Link to stable source material. Redact secrets, private data and unnecessary logs.
+Write for the intended reader. For substantive drafting, restructuring or comprehension issues, use [writing guidance](../writing/content.md).
+
+Keep one topic per document and one owner per fact. Remove filler and redundant explanations. Preserve useful repetition, rationale, warnings and examples when readers need them to enter a section directly, make a decision or act safely. Link to stable source material. Redact secrets, private data and unnecessary logs.
 
 - Plan: goal, approach, dependencies, acceptance and open questions. Reference the spec. Avoid transcripts and speculative code.
 - Progress: replace the current snapshot with verified state, blockers, next action and references. Keep history in commits or issues.

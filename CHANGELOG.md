@@ -1,5 +1,10 @@
 # 变更记录
 
+## 2026-12-30
+
+- 新增 [ck-write](skills/ck-write/SKILL.md)，支持从构思、素材与原稿开始协作写作。更新后重跑 `node scripts/install.mjs` 并刷新技能。已有命令不变。
+- [写作规范](standards/writing/content.md)补充读者视角审阅与必要重复，文档和交互文案按需引用。[解释规范](standards/writing/explanation.md)支持技术写作和教学。[作者档案](profiles/writing/caokitten.md)补充知识组织与阅读目标，适用范围不变。离线检查覆盖引用、命令和安装，[行为案例](tests/cases/writing.md)另行验证。
+
 ## 2026-12-29
 
 - [写作规范](standards/writing/content.md)接入 [caokitten 中文作者档案](profiles/writing/caokitten.md)。[偏好](profiles/INDEX.md)支持用同一素材比较选项，保存与更改默认项分别授权。自定义引用请从 `adapters/profiles/import.md` 改指 [adapt.md](adapters/profiles/adapt.md)。命令不变，已链接的技能无需重装。离线检查覆盖引用与授权提示，[行为案例](tests/cases/help.md)另行验证。
